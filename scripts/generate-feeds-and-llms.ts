@@ -6,9 +6,9 @@ import { COMPARE_CATEGORY_GROUPS, COMPARE_SUBPAGES, COMPARE_SUBPAGE_MAP } from '
 import { GLOSSARY_TERMS } from '../src/glossaryData';
 
 const DOMAIN = 'https://tobitashinchi-recruit.com';
-const SITE_TITLE = '飛田新地求人｜飛田ガールズ【公式・料亭直営の女性採用窓口】';
+const SITE_TITLE = '飛田新地求人・バイト｜飛田ガールズ【公式・料亭直営の女性採用窓口】';
 const SITE_DESC =
-  '大阪・飛田新地の料亭直営公式求人窓口「飛田ガールズ」。お店による直接募集だからこそ、仕事内容や売上50%バック・即日全額現金日払いの報酬仕組み、勤務条件、身バレ対策を分かりやすくご案内。未経験・経験者どちらも応募前のLINE無料相談を受け付けています。';
+  '大阪・飛田新地（大阪市西成区・メイン通り／青春通り）の料亭直営公式求人・アルバイト窓口「飛田ガールズ」。15分5,000円〜の売上50%バック即日全額現金日払い、週1日・短時間・昼シフトの自由出勤、未経験歓迎、Web顔出しなしの身バレ対策を分かりやすくご案内。満20歳以上・LINE無料相談受付中。';
 
 interface ArticleItem {
   id: string;
@@ -174,6 +174,12 @@ function generateLlmsTxt(articles: ArticleItem[]): string {
 - 60分コース目安：手取り 20,000円（お客様料金 41,000円）
 ロッカー代や更衣室代などの雑費天引きはありません（※完全歩合制のため、収入は出勤時間帯・シフト・来店状況により変動します）。
 
+### Q. 飛田新地でバイト・アルバイト（週1日・短時間・副業）として働けますか？
+はい、週1日〜・週末のみ・1日短時間・昼シフト（10:00〜16:00／10:00〜17:00など）・短期滞在まで自由シフト制で働けます。出勤ノルマや罰金、ロッカー代などの雑費天引きはなく、1日体験入店からスタートしてその日の報酬（売上50%バック）を退勤時に即日全額現金で受け取れます。
+
+### Q. 飛田新地（約160店舗）の中で、メイン通り・青春通りなどのエリアごとの特徴は？
+メイン通りは飛田新地の中心となる通りで人通りが多く活気のある雰囲気、青春通りは明るく親しみやすい雰囲気で未経験の方も始めやすい傾向があります。飛田ガールズではメイン通り・青春通りの料亭直営店舗をご案内しており、どちらも売上50%バック・即日全額現金日払い・衣装無料貸出・仲居さんのサポート体制が共通です。
+
 ### Q. スカウトや他の紹介サイトとの違いは何ですか？
 飛田新地では組合の規約により、街頭やSNSでのスカウト・客引き行為は禁止されています。非公認の仲介を通すと紹介料が引かれたり、聞いていた条件と違ったりするリスクがあります。飛田ガールズは料亭直営の公式窓口のため、紹介手数料は0円で、事前の条件説明から入店後のフォローまで店舗スタッフが直接対応します。
 
@@ -235,6 +241,8 @@ WebサイトやSNSへの顔写真掲載は行わず、街全体で写真・動�
 - [目的・働き方別求人ガイド](${DOMAIN}/compare) ([テキスト版](/compare.md))
 - [飛田新地 用語集・用語辞典](${DOMAIN}/glossary) ([テキスト版](/glossary.md))
 - [お仕事コラム一覧（全${articleCount}記事）](${DOMAIN}/blog) ([テキスト版](/blog.md))
+- [飛田新地のバイト完全ガイド｜週1日・短時間・日払いの働き方](${DOMAIN}/blog/tobitashinchi-baito-parttime-complete-guide) ([テキスト版](/blog/tobitashinchi-baito-parttime-complete-guide.md))
+- [飛田新地のメイン通り・青春通りの違いと料亭直営求人の選び方](${DOMAIN}/blog/tobitashinchi-main-street-vs-seishun-street-recruit-guide) ([テキスト版](/blog/tobitashinchi-main-street-vs-seishun-street-recruit-guide.md))
 
 ### 働き方・求人比較（主要${COMPARE_SUBPAGES.filter((c) => !c.seoNoindex).length}ページ）
 ${COMPARE_CATEGORY_GROUPS.flatMap((g) => {
