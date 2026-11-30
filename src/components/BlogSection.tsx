@@ -277,6 +277,9 @@ export default function BlogSection({
 
   // Dynamic SEO head & JSON-LD synchronization
   useEffect(() => {
+    // Do not overwrite prerendered indexable meta tags with 404/noindex while articles are loading
+    if (isLoading) return;
+
     let jsonLdScript = document.getElementById('article-jsonld') as HTMLScriptElement | null;
     const canonicalLink = document.querySelector('link[rel="canonical"]');
 
@@ -610,7 +613,7 @@ export default function BlogSection({
         ],
       });
     }
-  }, [currentArticle, currentAuthorProfile, selectedSlug, publicArticles]);
+  }, [currentArticle, currentAuthorProfile, selectedSlug, publicArticles, isLoading]);
 
   const handleBackToList = () => {
     onSelectSlug(null);
@@ -659,10 +662,6 @@ export default function BlogSection({
 
     return candidates.slice(0, 3).map((c) => c.article);
   }, [publicArticles, currentArticle]);
-
-  const handleCtaInArticle = (articleTitle: string) => {
-    onInjectedScroll(`コラム「${articleTitle}」を読みました。求人について詳しく話を聞きたいです。`);
-  };
 
   const renderFormattedText = (text: string) => {
     if (!text) return null;
@@ -1266,14 +1265,15 @@ export default function BlogSection({
                     <ArrowRight size={16} />
                   </a>
 
-                  <button
-                    type="button"
-                    onClick={onCtaclick}
+                  <a
+                    href={OFFICIAL_LINE_URL}
+                    target="_blank"
+                    rel="noopener noreferrer"
                     className="min-h-[48px] px-7 py-3.5 rounded-xl bg-white hover:bg-[#FFF0F4] text-[#2B2326] border border-[#D64572]/40 font-bold text-sm sm:text-[15px] transition-colors inline-flex items-center justify-center gap-2 whitespace-nowrap cursor-pointer"
                   >
                     <MessageCircle size={17} className="text-[#06C755]" />
                     <span>LINEで相談・お問い合わせ</span>
-                  </button>
+                  </a>
                 </div>
 
                 <p className="mt-4 text-xs text-[#5E4D53]">
@@ -1648,14 +1648,15 @@ export default function BlogSection({
                 <FileText size={16} />
                 <span>募集要項を見る</span>
               </a>
-              <button
-                type="button"
-                onClick={() => handleCtaInArticle(currentArticle.title)}
+              <a
+                href={OFFICIAL_LINE_URL}
+                target="_blank"
+                rel="noopener noreferrer"
                 className="min-h-[46px] px-6 py-3 rounded-xl bg-white hover:bg-[#FFF0F4] text-[#2B2326] border border-[#D64572]/40 font-bold text-sm transition-colors inline-flex items-center justify-center gap-2 whitespace-nowrap cursor-pointer"
               >
                 <MessageCircle size={16} className="text-[#06C755]" />
                 <span>LINEで相談・お問い合わせ</span>
-              </button>
+              </a>
             </div>
             <p className="mt-3 text-xs text-[#5E4D53]">
               LINEメッセージ受付：24時間 ／ スタッフ返信：10:00〜24:00（

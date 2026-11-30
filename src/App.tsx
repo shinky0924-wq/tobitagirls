@@ -275,6 +275,8 @@ export default function App() {
       'tobitashinchi-safety-rules-faq': '/blog/tobita-safe-recruitment',
       'tobitashinchi-main-vs-seishun-street': '/blog/tobita-street-compare',
       'tobitashinchi-salary-system-breakdown': '/blog/tobitashinchi-official-salary-formula-breakdown',
+      'tobitashinchi-recruiter-qa': '/blog/recruiter-direct-interview',
+      'tobitashinchi-interview-records': '/blog/cast-direct-interview',
     };
     if (selectedSlug && slugRedirectMap[selectedSlug]) {
       navigate(slugRedirectMap[selectedSlug], true);
@@ -293,10 +295,10 @@ export default function App() {
     if (typeof document === 'undefined') return;
     trackAiSearchPageView(cleanPath || '/');
 
-    let pageTitle = '飛田新地求人｜飛田ガールズ【公式・料亭直営の女性採用窓口】';
-    let pageDesc = '大阪・飛田新地の料亭直営公式求人窓口「飛田ガールズ」。お店による直接募集だからこそ、仕事内容や売上50%バック・即日全額現金日払いの報酬仕組み、勤務条件、身バレ対策を分かりやすくご案内。未経験・経験者どちらも応募前のLINE無料相談を受け付けています。';
-    let ogTitleText: string | null = '飛田新地求人｜飛田ガールズ公式採用サイト【料亭直営】';
-    let ogDescText: string | null = '大阪・飛田新地の料亭が直接募集する公式求人窓口「飛田ガールズ」。仕事内容・売上50%バック・即日全額日払い・未経験や移籍のサポート体制をご案内しています。';
+    let pageTitle = '飛田新地求人・バイト｜飛田ガールズ【公式・料亭直営の女性採用窓口】';
+    let pageDesc = '大阪・飛田新地（メイン通り・青春通り）の料亭直営公式求人・アルバイト窓口「飛田ガールズ」。15分5,000円〜・売上50%バック即日全額現金日払い、週1日・短時間・昼シフトの自由出勤、未経験歓迎、Web顔出しなしの身バレ対策を分かりやすくご案内。満20歳以上・LINE無料相談受付中。';
+    let ogTitleText: string | null = '飛田新地求人・バイト｜飛田ガールズ公式採用サイト【料亭直営】';
+    let ogDescText: string | null = '大阪・飛田新地（メイン通り・青春通り）の料亭直営公式求人・アルバイト窓口「飛田ガールズ」。15分5,000円〜・売上50%バック即日全額日払い・週1日自由シフト・未経験歓迎・Web顔出しなしのサポート体制をご案内しています。';
     let canonicalUrl = 'https://tobitashinchi-recruit.com/';
     const defaultOgImg = 'https://tobitashinchi-recruit.com/images/home_hero_ryotei_1795337037663.jpg';
 
@@ -360,10 +362,10 @@ export default function App() {
       pageDesc = '飛田新地で働く前に知っておきたい仕事内容・給料・応募条件・身バレ対策などの疑問をQ&A形式で分かりやすくまとめました。未経験・経験者どちらも確認できます。';
       canonicalUrl = selectedFaqCategory ? `https://tobitashinchi-recruit.com/faq/${selectedFaqCategory}` : 'https://tobitashinchi-recruit.com/faq';
     } else if (currentTab === 'recruit') {
-      pageTitle = '飛田新地求人｜飛田ガールズ【公式・料亭直営の女性採用窓口】';
-      pageDesc = '大阪・飛田新地の料亭直営公式求人窓口「飛田ガールズ」。お店による直接募集だからこそ、仕事内容や売上50%バック・即日全額現金日払いの報酬仕組み、勤務条件、身バレ対策を分かりやすくご案内。未経験・経験者どちらも応募前のLINE無料相談を受け付けています。';
-      ogTitleText = '飛田新地求人｜飛田ガールズ公式採用サイト【料亭直営】';
-      ogDescText = '大阪・飛田新地の料亭が直接募集する公式求人窓口「飛田ガールズ」。仕事内容・売上50%バック・即日全額日払い・未経験や移籍のサポート体制をご案内しています。';
+      pageTitle = '飛田新地求人・バイト｜飛田ガールズ【公式・料亭直営の女性採用窓口】';
+      pageDesc = '大阪・飛田新地（メイン通り・青春通り）の料亭直営公式求人・アルバイト窓口「飛田ガールズ」。15分5,000円〜・売上50%バック即日全額現金日払い、週1日・短時間・昼シフトの自由出勤、未経験歓迎、Web顔出しなしの身バレ対策を分かりやすくご案内。満20歳以上・LINE無料相談受付中。';
+      ogTitleText = '飛田新地求人・バイト｜飛田ガールズ公式採用サイト【料亭直営】';
+      ogDescText = '大阪・飛田新地（メイン通り・青春通り）の料亭直営公式求人・アルバイト窓口「飛田ガールズ」。15分5,000円〜・売上50%バック即日全額日払い・週1日自由シフト・未経験歓迎・Web顔出しなしのサポート体制をご案内しています。';
       canonicalUrl = 'https://tobitashinchi-recruit.com/';
     } else if (currentTab === 'admin') {
       pageTitle = '管理パネル｜飛田ガールズ';
@@ -496,6 +498,12 @@ export default function App() {
 
   const fetchArticles = async () => {
     const blogMod = await import('./blogData');
+    // Immediately hydrate from bundled/stored articles so Googlebot and users never wait on Firestore network I/O
+    const localArticles = blogMod.getStoredArticles();
+    if (localArticles.length > 0) {
+      setBlogArticles(localArticles);
+    }
+
     try {
       const fbMod = await import('./firebase');
       const firestoreData = await fbMod.getBlogArticlesFromFirestore();
@@ -506,15 +514,16 @@ export default function App() {
       }
 
       const res = await fetch('/api/cms/articles');
-      if (res.ok) {
+      const ct = (res.headers.get('content-type') || '').toLowerCase();
+      if (res.ok && ct.includes('application/json')) {
         const data = await res.json();
         const { merged } = blogMod.mergeWithDefaultArticles(data);
         setBlogArticles(merged);
-      } else {
-        setBlogArticles(blogMod.getStoredArticles());
       }
     } catch (e) {
-      setBlogArticles(blogMod.getStoredArticles());
+      if (localArticles.length === 0) {
+        setBlogArticles(blogMod.getStoredArticles());
+      }
     }
   };
 

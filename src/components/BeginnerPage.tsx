@@ -1138,13 +1138,13 @@ const FEATURED_BEGINNER_ARTICLES = [
   },
   {
     title: '【独占取材】飛田新地で働いた女性インタビュー！年齢・前職・未経験からの対話記録',
-    slug: 'tobitashinchi-interview-records',
+    slug: 'cast-direct-interview',
     readTime: '5分で読める',
     summary: 'アパレル店員、現役大学生、一般事務OLなど、実在キャスト3名が語る初日の本音とリアルな給与。'
   },
   {
     title: '【公式インタビュー】飛田新地料亭の求人担当者に本音直撃！初日の不安と採用基準',
-    slug: 'tobitashinchi-recruiter-qa',
+    slug: 'recruiter-direct-interview',
     readTime: '4分で読める',
     summary: '採用担当者と女性相談スタッフが答える、未経験の割合、面接での質問、初日のサポート体制。'
   }

@@ -33,7 +33,7 @@ const coreAndLlmUrls = [
   `https://${HOST}/about`,
   `https://${HOST}/glossary`,
   `https://${HOST}/compare`,
-  `https://${HOST}/compare/age-40s`,
+  `https://${HOST}/compare/40s`,
   `https://${HOST}/faq`,
   `https://${HOST}/faq/qualification`,
   `https://${HOST}/faq/beginner`,

@@ -97,10 +97,10 @@ function getJpegOrImageDimensions(imgUrl: string): { width: number; height: numb
   return { width: 1376, height: 768, mimeType: 'image/jpeg' };
 }
 
-const DEFAULT_TITLE = '飛田新地求人｜飛田ガールズ【公式・料亭直営の女性採用窓口】';
-const DEFAULT_DESC = '大阪・飛田新地の料亭直営公式求人窓口「飛田ガールズ」。お店による直接募集だからこそ、仕事内容や売上50%バック・即日全額現金日払いの報酬仕組み、勤務条件、身バレ対策を分かりやすくご案内。未経験・経験者どちらも応募前のLINE無料相談を受け付けています。';
-const DEFAULT_OG_TITLE = '飛田新地求人｜飛田ガールズ公式採用サイト【料亭直営】';
-const DEFAULT_OG_DESC = '大阪・飛田新地の料亭が直接募集する公式求人窓口「飛田ガールズ」。仕事内容・売上50%バック・即日全額日払い・未経験や移籍のサポート体制をご案内しています。';
+const DEFAULT_TITLE = '飛田新地求人・バイト｜飛田ガールズ【公式・料亭直営の女性採用窓口】';
+const DEFAULT_DESC = '大阪・飛田新地（メイン通り・青春通り）の料亭直営公式求人・アルバイト窓口「飛田ガールズ」。15分5,000円〜・売上50%バック即日全額現金日払い、週1日・短時間・昼シフトの自由出勤、未経験歓迎、Web顔出しなしの身バレ対策を分かりやすくご案内。満20歳以上・LINE無料相談受付中。';
+const DEFAULT_OG_TITLE = '飛田新地求人・バイト｜飛田ガールズ公式採用サイト【料亭直営】';
+const DEFAULT_OG_DESC = '大阪・飛田新地（メイン通り・青春通り）の料亭直営公式求人・アルバイト窓口「飛田ガールズ」。15分5,000円〜・売上50%バック即日全額日払い・週1日自由シフト・未経験歓迎・Web顔出しなしのサポート体制をご案内しています。';
 const DEFAULT_IMAGE = 'https://tobitashinchi-recruit.com/images/home_hero_ryotei_1795337037663.jpg';
 
 function buildHomeNoscript(): string {
@@ -340,14 +340,6 @@ function buildHomeJsonLd(): string {
         'inLanguage': 'ja-JP',
         'publisher': {
           '@id': `${OFFICIAL_DOMAIN}/#organization`
-        },
-        'potentialAction': {
-          '@type': 'SearchAction',
-          'target': {
-            '@type': 'EntryPoint',
-            'urlTemplate': `${OFFICIAL_DOMAIN}/faq?search={search_term_string}`
-          },
-          'query-input': 'required name=search_term_string'
         }
       },
       {
@@ -766,7 +758,7 @@ function buildCompareNoscript(slug?: string): string {
           <section>
             <h2>${escapeHtml(COMPARE_LINE_CTA.heading)}</h2>
             <p>${escapeHtml(COMPARE_LINE_CTA.description)}</p>
-            <p><a href="https://line.me">${escapeHtml(COMPARE_LINE_CTA.buttonLabel)}</a></p>
+            <p><a href="${OFFICIAL_LINE_URL}">${escapeHtml(COMPARE_LINE_CTA.buttonLabel)}</a></p>
             <p>${escapeHtml(COMPARE_LINE_CTA.footnote)}</p>
           </section>
         </article>
@@ -822,7 +814,7 @@ function buildCompareNoscript(slug?: string): string {
         <section>
           <h2>${escapeHtml(COMPARE_LINE_CTA.heading)}</h2>
           <p>${escapeHtml(COMPARE_LINE_CTA.description)}</p>
-          <p><a href="https://line.me">${escapeHtml(COMPARE_LINE_CTA.buttonLabel)}</a></p>
+          <p><a href="${OFFICIAL_LINE_URL}">${escapeHtml(COMPARE_LINE_CTA.buttonLabel)}</a></p>
           <p>${escapeHtml(COMPARE_LINE_CTA.footnote)}</p>
         </section>
       </article>
@@ -1320,6 +1312,8 @@ export function injectSeoMetadata(originalHtml: string, reqUrl: string): { html:
     '/blog/tobitashinchi-safety-rules-faq': '/blog/tobita-safe-recruitment',
     '/blog/tobitashinchi-main-vs-seishun-street': '/blog/tobita-street-compare',
     '/blog/tobitashinchi-salary-system-breakdown': '/blog/tobitashinchi-official-salary-formula-breakdown',
+    '/blog/tobitashinchi-recruiter-qa': '/blog/recruiter-direct-interview',
+    '/blog/tobitashinchi-interview-records': '/blog/cast-direct-interview',
     '/comparison': '/compare',
     '/target-categories': '/compare',
     '/target-jobs': '/compare',

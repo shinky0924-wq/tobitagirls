@@ -132,6 +132,8 @@ async function runPrerender() {
     '/blog/tobitashinchi-safety-rules-faq',
     '/blog/tobitashinchi-main-vs-seishun-street',
     '/blog/tobitashinchi-salary-system-breakdown',
+    '/blog/tobitashinchi-recruiter-qa',
+    '/blog/tobitashinchi-interview-records',
     '/comparison',
     '/target-categories',
     '/target-jobs',

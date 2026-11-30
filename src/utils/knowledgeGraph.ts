@@ -6,7 +6,7 @@
 import { GLOSSARY_TERMS } from '../glossaryData';
 
 export const OFFICIAL_DOMAIN = 'https://tobitashinchi-recruit.com';
-export const OFFICIAL_LINE_URL = 'https://line.me/R/ti/p/@836gukxh';
+export const OFFICIAL_LINE_URL = 'https://lin.ee/phFZoea';
 
 /**
  * 公式サイトおよび公式外部アカウントの同一実体（sameAs）リスト
