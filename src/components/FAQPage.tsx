@@ -762,7 +762,7 @@ export default function FAQPage({
                 {
                   num: 'POINT 02',
                   title: '12カテゴリー別・キーワード検索可',
-                  desc: '全119問をテーマ別・気になる単語からすぐ検索'
+                  desc: '全129問をテーマ別・気になる単語からすぐ検索'
                 },
                 {
                   num: 'POINT 03',

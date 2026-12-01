@@ -64,6 +64,12 @@ const HOME_FAQ_CATEGORIES: HomeFaqCategory[] = [
         answer:
           '飛田新地では料理組合の規約により外部スカウトや仲介業者の利用が禁止されています。外部仲介を通すと紹介料や条件の食い違いが起きるリスクがありますが、料亭直営の公式窓口「飛田ガールズ」なら紹介手数料0円・雑費天引きなしで、実際の勤務条件や報酬計算をそのままご案内します。',
       },
+      {
+        id: 'hf-26',
+        question: '面接で落ちることはありますか？顔レベルや普通の子・ぽっちゃりでも受かるか不安です。',
+        answer:
+          'モデルのような容姿でなくても、清潔感・親しみやすい笑顔・丁寧な挨拶があれば十分に採用対象となります。在籍女性の多くは普通の大学生・OL・主婦の方々で、ぽっちゃり体型や30代の方も時期の募集枠やご希望に合わせて個別にご案内しています。',
+      },
     ],
   },
   {
@@ -99,6 +105,12 @@ const HOME_FAQ_CATEGORIES: HomeFaqCategory[] = [
         question: '体験入店のお給料も当日もらえますか？',
         answer:
           'はい、1日体験入店のみで終了される場合でも、その日の勤務終了後に手取り額の全額を現金でお支払いします。',
+      },
+      {
+        id: 'hf-27',
+        question: '1日いくらくらい稼げますか？時給換算や手取りの目安は？',
+        answer:
+          '時給制ではなく完全歩合制（売上50%バック・15分5,000円〜60分20,000円）です。たとえば6時間シフトで15分5,000円換算5本なら25,000円（時給換算約4,166円）、10本なら50,000円（時給換算約8,333円）の試算になります（※時間帯・来店状況により変動します）。',
       },
     ],
   },
@@ -148,6 +160,12 @@ const HOME_FAQ_CATEGORIES: HomeFaqCategory[] = [
         answer:
           'メイン通りは飛田新地の中心で人通りが多く活気のある雰囲気、青春通りは親しみやすく未経験の方も始めやすい雰囲気があります。飛田ガールズではメイン通り・青春通りの直営料亭をご案内しており、どちらも売上50%バック・即日全額日払い・衣装無料貸出・仲居さんのサポートが共通です。',
       },
+      {
+        id: 'hf-28',
+        question: '「怖い・やばい・客トラブル」やシャワーなしの衛生面が心配です。安全ですか？',
+        answer:
+          '泥酔客やマナーの悪いお客様は玄関の時点で仲居さんがお断りし、2階個室にも内線・防犯ブザーがあり仲居さんが廊下に常駐して見守っています。客室にシャワーはありませんが、接客前のおしぼり・アルコール清拭、キス禁止・コンドーム着用徹底、1組ごとの清掃で衛生管理を行っています。',
+      },
     ],
   },
   {
@@ -178,6 +196,12 @@ const HOME_FAQ_CATEGORIES: HomeFaqCategory[] = [
         answer:
           '会社にお勤めで副業の知られにくさを優先したい場合は、確定申告時に住民税の納付方法を「普通徴収（自分で納付）」に選択する方法など、基本的な注意点もご相談いただけます。',
       },
+      {
+        id: 'hf-29',
+        question: '親バレ・会社バレを防ぎながら大学生や副業OLでも働けますか？',
+        answer:
+          'はい、満20歳以上の大学生・副業OLの方も両立しています。Web顔写真非掲載・自宅への郵便物なし・全額現金手渡し・衣装店舗保管で知られにくく、副業の住民税普通徴収や大学生の扶養範囲を意識したシフト計画も事前にご相談いただけます。',
+      },
     ],
   },
   {
@@ -201,6 +225,12 @@ const HOME_FAQ_CATEGORIES: HomeFaqCategory[] = [
         question: '交通費や条件は応募前に確認できますか？',
         answer:
           'はい、遠方からの交通費サポート条件や支給上限は、出発地や予定日数によって基準が異なります。来阪される前にLINEで条件をご確認いただけますのでご安心ください。',
+      },
+      {
+        id: 'hf-30',
+        question: '体入（体験入店）だけ・住民票がすぐ用意できない場合でも応募できますか？',
+        answer:
+          'はい、1日だけの体入で終了しても無理な引き止めはなく当日全額現金日払いです。住民票原本をすぐ用意できない場合は、有効期限内の日本国パスポート1点で体入・勤務時の年齢確認に対応できます（※満20歳以上・高校生不可）。',
       },
     ],
   },
@@ -242,7 +272,7 @@ export default function HomeFaqSection({ onNavigateFaq }: HomeFaqSectionProps) {
             よくある質問
           </h2>
           <p className="text-sm sm:text-base text-on-surface-variant leading-relaxed">
-            応募前によくいただく25の疑問を5つのジャンルに分けてまとめました。気になるテーマを選んでご確認ください。
+            応募前によくいただく30の疑問を5つのジャンルに分けてまとめました。気になるテーマを選んでご確認ください。
           </p>
         </div>
 
@@ -257,9 +287,11 @@ export default function HomeFaqSection({ onNavigateFaq }: HomeFaqSectionProps) {
             return (
               <button
                 key={cat.id}
+                id={`faq-tab-${cat.id}`}
                 type="button"
                 role="tab"
                 aria-selected={isActive}
+                aria-controls={`faq-panel-${cat.id}`}
                 onClick={() => handleTabChange(cat.id)}
                 className={`shrink-0 px-3.5 py-2.5 rounded-xl text-xs sm:text-[13px] font-bold transition-colors cursor-pointer ${
                   isActive
@@ -273,50 +305,68 @@ export default function HomeFaqSection({ onNavigateFaq }: HomeFaqSectionProps) {
           })}
         </div>
 
-        {/* Accordion List */}
-        <div className="space-y-3">
-          {currentCategory.items.map((faq) => {
-            const isOpen = openId === faq.id;
-            return (
-              <div
-                key={faq.id}
-                className="bg-white rounded-2xl border border-outline-variant overflow-hidden"
-              >
-                <button
-                  type="button"
-                  onClick={() => setOpenId(isOpen ? '' : faq.id)}
-                  aria-expanded={isOpen}
-                  className="w-full text-left px-5 py-4 flex items-center justify-between gap-4 cursor-pointer hover:bg-surface-container/40 transition-colors"
-                >
-                  <div className="flex items-start gap-3">
-                    <span className="w-6 h-6 rounded-lg bg-primary text-white text-xs font-bold flex items-center justify-center shrink-0 mt-0.5">
-                      Q
-                    </span>
-                    <span className="font-bold text-sm sm:text-base text-on-surface leading-snug">
-                      {faq.question}
-                    </span>
-                  </div>
-                  <LucideIcon
-                    name={isOpen ? 'ChevronUp' : 'ChevronDown'}
-                    size={18}
-                    className="text-primary shrink-0"
-                  />
-                </button>
+        {/* Accessible Accordion Panels (All 5 categories mounted with WAI-ARIA hidden for indexability) */}
+        {HOME_FAQ_CATEGORIES.map((cat) => {
+          const isCatActive = cat.id === currentCategory.id;
+          return (
+            <div
+              key={cat.id}
+              id={`faq-panel-${cat.id}`}
+              role="tabpanel"
+              aria-labelledby={`faq-tab-${cat.id}`}
+              hidden={!isCatActive}
+              className="space-y-3"
+            >
+              {cat.items.map((faq) => {
+                const isOpen = openId === faq.id;
+                return (
+                  <div
+                    key={faq.id}
+                    className="bg-white rounded-2xl border border-outline-variant overflow-hidden"
+                  >
+                    <button
+                      id={`faq-btn-${faq.id}`}
+                      type="button"
+                      onClick={() => setOpenId(isOpen ? '' : faq.id)}
+                      aria-expanded={isOpen}
+                      aria-controls={`faq-ans-${faq.id}`}
+                      className="w-full text-left px-5 py-4 flex items-center justify-between gap-4 cursor-pointer hover:bg-surface-container/40 transition-colors"
+                    >
+                      <div className="flex items-start gap-3">
+                        <span className="w-6 h-6 rounded-lg bg-primary text-white text-xs font-bold flex items-center justify-center shrink-0 mt-0.5">
+                          Q
+                        </span>
+                        <span className="font-bold text-sm sm:text-base text-on-surface leading-snug">
+                          {faq.question}
+                        </span>
+                      </div>
+                      <LucideIcon
+                        name={isOpen ? 'ChevronUp' : 'ChevronDown'}
+                        size={18}
+                        className="text-primary shrink-0"
+                      />
+                    </button>
 
-                {isOpen && (
-                  <div className="px-5 py-4 bg-surface/60 border-t border-outline-variant/80 flex items-start gap-3">
-                    <span className="w-6 h-6 rounded-lg bg-secondary-container text-on-secondary-container text-xs font-bold flex items-center justify-center shrink-0 mt-0.5">
-                      A
-                    </span>
-                    <p className="text-xs sm:text-sm text-on-surface-variant leading-relaxed whitespace-pre-line flex-1">
-                      {faq.answer}
-                    </p>
+                    <div
+                      id={`faq-ans-${faq.id}`}
+                      role="region"
+                      aria-labelledby={`faq-btn-${faq.id}`}
+                      hidden={!isOpen}
+                      className="px-5 py-4 bg-surface/60 border-t border-outline-variant/80 flex items-start gap-3"
+                    >
+                      <span className="w-6 h-6 rounded-lg bg-secondary-container text-on-secondary-container text-xs font-bold flex items-center justify-center shrink-0 mt-0.5">
+                        A
+                      </span>
+                      <p className="text-xs sm:text-sm text-on-surface-variant leading-relaxed whitespace-pre-line flex-1">
+                        {faq.answer}
+                      </p>
+                    </div>
                   </div>
-                )}
-              </div>
-            );
-          })}
-        </div>
+                );
+              })}
+            </div>
+          );
+        })}
 
         {/* Full FAQ Page CTA */}
         <div className="mt-8 bg-white rounded-2xl border border-outline-variant p-5 sm:p-6 flex flex-col sm:flex-row items-center justify-between gap-4">

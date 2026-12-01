@@ -1030,7 +1030,7 @@ export default function FlowPage({
                 }}
                 className="text-[14px] font-bold text-[#D94B7A] hover:underline inline-flex items-center gap-1 cursor-pointer"
               >
-                <span>よくある質問一覧（全119問）を見る</span>
+                <span>よくある質問一覧（全129問）を見る</span>
                 <LucideIcon name="ChevronRight" size={15} />
               </a>
             </div>

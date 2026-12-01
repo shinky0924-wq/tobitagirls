@@ -301,8 +301,14 @@ function buildHomeNoscript(): string {
             <dd>A. 応募資格は満20歳以上の女性です（20歳未満・高校生不可）。面接・見学時は履歴書不要・私服OK、体験入店・勤務開始時は本籍地記載の住民票原本（発行3ヶ月以内・マイナンバー記載なし）＋顔写真付き公的身分証、または有効期限内の日本国パスポートが必要です。</dd>
             <dt>Q. 報酬はいつもらえますか？計算の仕組みは？</dt>
             <dd>A. 完全歩合制（売上50％バック）で、15分5,000円・20分7,500円・30分10,000円・45分15,000円・60分20,000円が目安です。雑費天引きやノルマはなく、退勤時にその日の分を全額現金でお渡しします。</dd>
-            <dt>Q. 顔出しやネットへの写真掲載はありますか？</dt>
-            <dd>A. WebやSNSへの顔写真掲載は一切行いません。エリア全体で撮影禁止ルールがあり、完全源氏名・私服通勤・住民税普通徴収の案内などでプライバシーに配慮しています。</dd>
+            <dt>Q. 顔出しやネットへの写真掲載はありますか？親バレ・会社バレ対策は？</dt>
+            <dd>A. WebやSNSへの顔写真掲載は一切行いません。エリア全体で撮影禁止ルールがあり、完全源氏名・私服通勤・自宅への郵便物なし・全額現金手渡し・住民税普通徴収の案内などで親バレ・会社バレに配慮しています。</dd>
+            <dt>Q. 面接で落ちることはありますか？顔レベルや普通の子・ぽっちゃりでも受かりますか？</dt>
+            <dd>A. モデルのような容姿でなくても、清潔感・親しみやすい笑顔・丁寧な挨拶があれば採用対象となります。在籍女性の多くは普通の大学生・OL・主婦の方々で、ぽっちゃり体型や30代の方も個別にご相談いただけます。</dd>
+            <dt>Q. 飛田新地で働くのは怖い・やばい？客トラブルやシャワーなしの衛生面は大丈夫ですか？</dt>
+            <dd>A. 泥酔客やマナー違反のお客様は玄関の時点で仲居さんが入店をお断りし、2階個室にも内線・防犯ブザーがあり仲居さんが廊下に常駐して見守っています。客室にシャワーはありませんが、接客前のおしぼり・アルコール清拭、キス禁止・コンドーム着用徹底、1組ごとの清掃で衛生管理を行っています。</dd>
+            <dt>Q. 体入（体験入店）だけで辞めてもいいですか？住民票がないときはパスポートでも大丈夫？</dt>
+            <dd>A. はい、1日だけの体入で終了しても無理な引き止めはなく当日全額現金日払いです。住民票原本をすぐ用意できない場合は、有効期限内の日本国パスポート1点で体入・勤務時の年齢確認に対応できます。</dd>
           </dl>
           <p><a href="/faq">よくある質問（全${FAQ_100_LIST.length}問）を見る</a></p>
         </section>
@@ -313,7 +319,7 @@ function buildHomeNoscript(): string {
         </section>
 
         <section id="recruit-guide">
-          <h2>飛田新地求人｜知りたい情報から探せる詳細ガイド</h2>
+          <h2>飛田新地求人・バイト｜知りたい情報から探せる詳細ガイド</h2>
           <ul>
             <li><a href="/job">01｜仕事内容</a></li>
             <li><a href="/salary">02｜給料・待遇</a></li>
@@ -328,6 +334,12 @@ function buildHomeNoscript(): string {
             <li><a href="/faq">11｜よくある質問（全${FAQ_100_LIST.length}問）</a></li>
             <li><a href="/blog">12｜お仕事コラム</a></li>
             <li><a href="/blog/tobitashinchi-baito-parttime-complete-guide">飛田新地のバイト完全ガイド（週1日・短時間・日払い）</a></li>
+            <li><a href="/blog/tobitashinchi-beginner-what-do-you-do-guide">飛田新地の未経験バイトは何する？仕事内容・1日の流れ・きつい点</a></li>
+            <li><a href="/blog/tobitashinchi-baito-hourly-pay-daily-income-guide">飛田新地バイトは1日いくら稼げる？時給換算・手取り・親バレ会社バレ対策</a></li>
+            <li><a href="/blog/tobitashinchi-interview-pass-face-level-guide">飛田新地の面接は落ちる？受かる基準・顔レベル・ぽっちゃりや30代のリアル</a></li>
+            <li><a href="/blog/tobitashinchi-tainyu-only-items-age-guide">飛田新地の体入（体験入店）だけでもOK？持ち物・住民票なし対策・何歳から</a></li>
+            <li><a href="/blog/tobitashinchi-safety-illegal-scary-trouble-truth">飛田新地で働くのは違法？怖い・やばい噂と客トラブル対策・衛生面の真実</a></li>
+            <li><a href="/blog/tobitashinchi-recruit-site-recommended-direct-guide">飛田新地のおすすめ求人窓口の選び方｜口コミ・直営とスカウトの違い</a></li>
             <li><a href="/blog/tobitashinchi-main-street-vs-seishun-street-recruit-guide">メイン通り・青春通りの違いと料亭直営求人の選び方</a></li>
           </ul>
         </section>
@@ -398,13 +410,15 @@ function buildHomeJsonLd(): string {
         'publishingPrinciples': `${OFFICIAL_DOMAIN}/about`,
         'areaServed': '大阪府大阪市西成区（飛田新地・メイン通り・青春通り）',
         'knowsAbout': [
-          '飛田新地の求人・アルバイト・バイトの働き方',
-          'メイン通り・青春通りの料亭エリア別特徴',
-          '飛田新地の仕事内容・1日の流れ・仲居さんのサポート',
-          '料亭直営の女性向け直接採用案内（スカウト・仲介なし）',
-          '15分5,000円・20分7,500円・30分10,000円・60分20,000円の売上50%バック即日全額現金日払い',
-          'Web顔出しなし・身バレ対策・プライバシー配慮',
-          '未経験・週1日・短時間・地方出稼ぎ・経験者移籍のサポート体制'
+          '飛田新地の求人・アルバイト・バイトの働き方（週1日・短時間・大学生・副業）',
+          '飛田新地の未経験バイトの仕事内容・1日の流れ・仲居さんのサポート',
+          'メイン通り・青春通りの料亭エリア別特徴とおすすめ求人窓口の選び方',
+          '料亭直営の女性向け直接採用案内（外部スカウト・仲介なし）',
+          '15分5,000円・20分7,500円・30分10,000円・60分20,000円の売上50%バック即日全額現金日払い・時給換算目安',
+          '体入（体験入店）の持ち物・住民票原本または日本国パスポート確認・満20歳以上限定ルール',
+          '面接の採用基準・清潔感・ぽっちゃり体型や30代40代の相談対応',
+          'Web顔出しなし・親バレ会社バレ防止・住民税普通徴収・衛生管理と客トラブル安全対策',
+          '地方からの短期出稼ぎ・個室寮・交通費サポートの事前確認案内'
         ],
         'address': {
           '@type': 'PostalAddress',
@@ -591,6 +605,46 @@ function buildHomeJsonLd(): string {
             'acceptedAnswer': {
               '@type': 'Answer',
               'text': 'はい、大歓迎です。無理な勧誘や強要は一切ございません。条件や雰囲気を聞いて納得できなかった場合は、その場でお断りいただいて問題ありません。'
+            }
+          },
+          {
+            '@type': 'Question',
+            'name': '飛田新地の面接は落ちることがありますか？顔レベルや普通の子・ぽっちゃりでも受かりますか？',
+            'acceptedAnswer': {
+              '@type': 'Answer',
+              'text': 'モデルのような容姿でなくても、清潔感・親しみやすい笑顔・丁寧な挨拶があれば十分に採用対象となります。在籍女性の多くは普通の大学生・OL・主婦の方々で、ぽっちゃり体型や30代・40代の方も時期の募集枠やご希望に合わせて個別にご案内しています。'
+            }
+          },
+          {
+            '@type': 'Question',
+            'name': '飛田新地バイトは1日いくら稼げますか？時給換算や手取りの目安は？',
+            'acceptedAnswer': {
+              '@type': 'Answer',
+              'text': '時給制ではなく接客本数に応じた完全歩合制（売上50%バック・15分5,000円〜60分20,000円・雑費天引き0円）です。たとえば6時間シフトで15分5,000円換算5本なら25,000円（時給換算約4,166円）、10本なら50,000円（時給換算約8,333円）の試算になります（※時間帯・来店状況により変動します）。'
+            }
+          },
+          {
+            '@type': 'Question',
+            'name': '飛田新地で働くのは怖い・やばい？客トラブル対策やシャワーなしの衛生面が不安です。',
+            'acceptedAnswer': {
+              '@type': 'Answer',
+              'text': '泥酔客やマナーの悪いお客様は玄関の時点で仲居さんが入店をお断りし、2階個室も内線・防犯ブザーと仲居さん常駐で守られています。客室にシャワーはありませんが、接客前のおしぼり・アルコール清拭、キス禁止・コンドーム着用徹底、1組ごとの清掃で衛生管理を行っています。'
+            }
+          },
+          {
+            '@type': 'Question',
+            'name': '飛田新地は体入（体験入店）だけでも大丈夫ですか？住民票がないときはパスポートで代用できますか？',
+            'acceptedAnswer': {
+              '@type': 'Answer',
+              'text': 'はい、1日だけの体入のみで終了されても無理な引き止めはなく、当日の手取り全額を退勤時に現金でお渡しします。住民票原本をすぐ用意できない場合は、有効期限内の日本国パスポート1点で体入・勤務時の年齢確認に対応できます（満20歳以上・高校生不可）。'
+            }
+          },
+          {
+            '@type': 'Question',
+            'name': '親バレ・会社バレを防ぎながら大学生や副業OLとしてバイトできますか？',
+            'acceptedAnswer': {
+              '@type': 'Answer',
+              'text': 'はい、満20歳以上の大学生・副業OLの方も週1日・昼シフト等で両立しています。Web顔写真非掲載・自宅への郵便物なし・全額現金手渡し・衣装店舗保管に加え、確定申告時の住民税「普通徴収（自分で納付）」や大学生の扶養範囲を意識したシフト計画もご相談いただけます。'
             }
           }
         ]
@@ -2120,6 +2174,15 @@ export function injectSeoMetadata(originalHtml: string, reqUrl: string): { html:
       ogImageAlt = cluster.title;
       customNoscript = buildTopicNoscript(topicKey);
 
+      const clusterTextForGraph = [
+        cluster.seoTitle,
+        cluster.metaDescription,
+        cluster.title,
+        ...(cluster.faqs ? cluster.faqs.map((f) => `${f.q} ${f.a}`) : []),
+      ].join(' ');
+      const clusterGlossaryMentions = buildGlossaryMentions(clusterTextForGraph);
+      const clusterCitations = buildArticleCitations(clusterTextForGraph);
+
       const graphItems: any[] = [
         {
           '@type': 'WebPage',
@@ -2135,12 +2198,23 @@ export function injectSeoMetadata(originalHtml: string, reqUrl: string): { html:
             'name': '飛田ガールズ',
             'url': 'https://tobitashinchi-recruit.com/'
           },
+          'author': resolveAuthorPersonNode('さくら', '女性サポート統括スタッフ'),
+          'reviewedBy': {
+            '@type': 'Organization',
+            '@id': 'https://tobitashinchi-recruit.com/#organization',
+            'name': '飛田ガールズ（料亭直営の公式求人窓口）',
+            'url': 'https://tobitashinchi-recruit.com/about'
+          },
           'publisher': {
             '@type': 'Organization',
             '@id': 'https://tobitashinchi-recruit.com/#organization',
-            'name': '飛田ガールズ（料亭直営求人・女性採用サポート）',
+            'name': '飛田ガールズ（料亭直営の公式求人窓口）',
             'url': 'https://tobitashinchi-recruit.com/'
           },
+          ...(clusterGlossaryMentions.length > 0
+            ? { 'mentions': clusterGlossaryMentions, 'about': clusterGlossaryMentions.slice(0, 3) }
+            : {}),
+          'citation': clusterCitations,
           'speakable': {
             '@type': 'SpeakableSpecification',
             'cssSelector': ['h1', '#points-section', '#details-section', '#faq-section']

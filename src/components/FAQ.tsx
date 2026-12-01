@@ -469,14 +469,14 @@ export default function FAQ({ content, onCtaclick, onNavigateToFaq }: FAQProps) 
         </div>
 
         {/* ==========================================
-            PART 3: 8大カテゴリ全119問への案内リンク
+            PART 3: 8大カテゴリ全129問への案内リンク
            ========================================== */}
         <div className="bg-gradient-to-r from-rose-500 to-pink-500 rounded-3xl p-6 sm:p-8 text-white shadow-md text-center">
           <h3 className="text-lg sm:text-xl font-bold font-display mb-2">
             もっと詳しい質問や、テーマ別の疑問を調べたい方へ
           </h3>
           <p className="text-xs sm:text-sm text-white/90 max-w-xl mx-auto leading-relaxed mb-6">
-            「面接の服装」「寮の設備」「副業の確定申告」「退店のルール」など、全119問のQ&Aを8つの専門テーマ別にご用意しています。
+            「面接の服装」「寮の設備」「副業の確定申告」「退店のルール」など、全129問のQ&Aを8つの専門テーマ別にご用意しています。
           </p>
 
           <div className="grid grid-cols-2 sm:grid-cols-4 gap-2 mb-6 max-w-2xl mx-auto">
@@ -499,7 +499,7 @@ export default function FAQ({ content, onCtaclick, onNavigateToFaq }: FAQProps) 
               onClick={() => handleNavigateFaq()}
               className="w-full sm:w-auto px-6 py-3 rounded-full bg-white text-secondary font-bold text-xs sm:text-sm shadow-md hover:bg-rose-50 transition-all cursor-pointer"
             >
-              よくある質問（全119問）をすべて見る
+              よくある質問（全129問）をすべて見る
             </button>
             {onCtaclick && (
               <button

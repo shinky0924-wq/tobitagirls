@@ -645,7 +645,7 @@ export default function TopicClusterPage({
               }}
               className="text-xs font-bold text-[#D94B7A] hover:underline flex items-center gap-1 cursor-pointer"
             >
-              <span>よくある質問（全119問）を見る</span>
+              <span>よくある質問（全129問）を見る</span>
               <LucideIcon name="ChevronRight" size={14} />
             </a>
           </div>
@@ -697,7 +697,7 @@ export default function TopicClusterPage({
               }}
               className="text-xs font-bold text-[#D94B7A] hover:underline inline-flex items-center gap-1 cursor-pointer"
             >
-              <span>もっと疑問を解消したい方はこちら（FAQ全119問一覧へ）</span>
+              <span>もっと疑問を解消したい方はこちら（FAQ全129問一覧へ）</span>
               <LucideIcon name="ChevronRight" size={14} />
             </a>
           </div>

@@ -52,7 +52,7 @@ const EIGHT_WORKSTYLE_TYPES: WorkstyleType[] = [
     title: '週1日・土日のみで働きたい',
     subtitle: '学業やご家庭を優先できる自由出勤',
     description:
-      '週末だけ・月数日だけといったペースでも、出勤強制やノルマはありません。予定に合わせて柔軟に調整できます。',
+      '週末だけ・月数日だけのアルバイト感覚でも、出勤強制やノルマはありません。予定に合わせて柔軟に調整できます。',
     path: '/compare/one-day-week',
     icon: 'Calendar',
   },
@@ -61,7 +61,7 @@ const EIGHT_WORKSTYLE_TYPES: WorkstyleType[] = [
     title: '短時間・Wワークで働きたい',
     subtitle: '本業や他のお仕事と無理なく両立',
     description:
-      '10:00〜24:00の営業時間内で、本業の前後や休日を活用した短時間勤務・Wワーク向けの働き方をまとめています。',
+      '10:00〜24:00の営業時間内で、本業の前後や休日を活用した短時間バイト・Wワーク向けの働き方をまとめています。',
     path: '/compare/short-time',
     icon: 'Briefcase',
   },

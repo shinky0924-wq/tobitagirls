@@ -279,7 +279,7 @@ export const FAQ_8_CATEGORIES: FAQCategoryDef[] = [
     label: 'すべての質問',
     shortLabel: 'すべて',
     icon: 'Layers',
-    description: '119問すべての疑問と回答を一覧で確認できます'
+    description: '129問すべての疑問と回答を一覧で確認できます'
   },
   {
     id: 'recruit',
@@ -493,7 +493,7 @@ const cat12LabelMap: Record<FAQ12Category, string> = FAQ_12_CATEGORIES.reduce((a
 }, {} as Record<FAQ12Category, string>);
 
 /**
- * Complete List of 119 Questions enriched with 12-category + 8-category classifications
+ * Complete List of 129 Questions enriched with 12-category + 8-category classifications
  */
 export const FAQ_100_LIST: FAQ100Item[] = (faq100Json as any[]).map(item => {
   const { eightCategory, eightCategoryLabel } = categorizeFAQItem(item);

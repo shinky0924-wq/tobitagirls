@@ -162,6 +162,9 @@ function renderHomeMarkdown(): string {
     `### Q. 外部スカウト・紹介サイトと、料亭直営の公式窓口の違いは？`,
     `飛田新地では料理組合規約により外部スカウト・仲介業者の利用が禁止されています。料亭直営の公式窓口「飛田ガールズ」なら紹介手数料0円・雑費天引きなしで、実際の勤務条件や報酬計算をそのままご案内します。`,
     ``,
+    `### Q. 未経験バイトは何する？面接の顔レベル・体入の持ち物・安全性は？`,
+    `玄関でお迎えし2階個室で15〜20分のおもてなし接客（呼び込み・清掃・時間管理は仲居さん担当、お酒・連絡先交換なし）。モデル級でなくても清潔感と笑顔があれば採用対象です。満20歳以上（18歳・19歳・高校生不可）、体入時は本籍地記載住民票原本＋顔写真付き身分証または日本国パスポートが必要で、1日だけの体入終了も即日全額現金日払いです。`,
+    ``,
     `## 主要トピック別ガイド（詳細インデックス）`,
     `- [お仕事内容と1日の流れ](/job): 玄関でのお迎え・15〜20分接客・お酒や雑用なし`,
     `- [給料システムと日払い計算](/salary): 売上50%バック・即日全額現金手渡し・歩合の仕組み`,
@@ -174,8 +177,14 @@ function renderHomeMarkdown(): string {
     `- [寮・出稼ぎガイド](/dekasegi): 滞在先手配や交通費条件の確認ポイント`,
     `- [安心・身バレ配慮対策](/safety): WEB顔写真非掲載・撮影禁止・完全源氏名・住民税普通徴収の案内`,
     `- [飛田新地 用語集](/glossary): 上がり框・仲居さん・清拭などの公式定義`,
-    `- [よくある質問（FAQ全119問・12カテゴリー）](/faq): 応募前の疑問への回答`,
+    `- [よくある質問（FAQ全129問・12カテゴリー）](/faq): 応募前の疑問への回答`,
     `- [飛田新地のバイト完全ガイド](/blog/tobitashinchi-baito-parttime-complete-guide): 週1日・短時間・Wワーク・日払いの詳細`,
+    `- [飛田新地の未経験バイトは何する？仕事内容・1日の流れ・きつい点](/blog/tobitashinchi-beginner-what-do-you-do-guide): 仕事内容4ステップと対策`,
+    `- [飛田新地バイトは1日いくら稼げる？時給換算・親バレ会社バレ対策](/blog/tobitashinchi-baito-hourly-pay-daily-income-guide): 手取り計算例と住民税・扶養対策`,
+    `- [飛田新地の面接は落ちる？受かる基準・顔レベル・ぽっちゃりや30代](/blog/tobitashinchi-interview-pass-face-level-guide): 採用基準と準備ポイント`,
+    `- [飛田新地の体入（体験入店）だけでもOK？持ち物・住民票なし対策・何歳から](/blog/tobitashinchi-tainyu-only-items-age-guide): パスポート代用と20歳以上ルール`,
+    `- [飛田新地で働くのは違法？怖い・やばい噂と客トラブル・衛生面の真実](/blog/tobitashinchi-safety-illegal-scary-trouble-truth): 仲居さん見守りとおしぼり清拭`,
+    `- [飛田新地のおすすめ求人窓口の選び方｜口コミ・直営とスカウトの違い](/blog/tobitashinchi-recruit-site-recommended-direct-guide): 直営窓口の比較基準`,
     `- [メイン通り・青春通りの違いと料亭直営求人の選び方](/blog/tobitashinchi-main-street-vs-seishun-street-recruit-guide): エリア別特徴と安全な窓口の見分け方`,
     getMarkdownMetaFooter()
   ].join('\n');
@@ -675,7 +684,7 @@ export function renderRouteMarkdown(urlPath: string): { markdown: string; status
       `- [募集要項・採用条件](/requirements)`,
       `- [給料・待遇ガイド](/salary)`,
       `- [ブログ記事一覧](/blog)`,
-      `- [よくある質問（FAQ全119問）](/faq)`,
+      `- [よくある質問（FAQ全129問）](/faq)`,
       getMarkdownMetaFooter()
     ].join('\n')
   };

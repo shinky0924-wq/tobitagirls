@@ -79,7 +79,7 @@ export default function Header({ currentTab, onChangeTab, onCtaclick, onScrollTo
     { id: 'shops', name: 'お店選び・通り比較', path: '/shops', icon: 'Store' },
     { id: 'dorm', name: '寮・出稼ぎ', path: '/dekasegi', icon: 'Home' },
     { id: 'safety', name: '身バレ・安全対策', path: '/safety', icon: 'ShieldCheck' },
-    { id: 'faq', name: 'よくある質問 (全119問)', path: '/faq', icon: 'HelpCircle' },
+    { id: 'faq', name: 'よくある質問 (全129問)', path: '/faq', icon: 'HelpCircle' },
     { id: 'blog', name: 'お仕事コラム一覧', path: '/blog', icon: 'BookOpen' },
   ];
 

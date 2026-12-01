@@ -2808,5 +2808,260 @@
       "faq-trouble-11"
     ],
     "needsVerification": false
+  },
+  {
+    "id": "faq-llmo-1",
+    "category": "job",
+    "categoryLabel": "仕事内容・接客",
+    "question": "飛田新地の未経験バイトは具体的に何をする仕事ですか？きついと感じる点はありますか？",
+    "answer": "無料貸出衣装にお仕度したあと、玄関（上がり框）に座って通りのお客様に笑顔でお迎えし、ご来店されたお客様を2階和室個室へご案内して15〜20分中心のおもてなし接客を行うお仕事です。通りへの呼び込み・時間管理・お見送り後の清掃はすべて仲居さんが担当し、お酒の飲酒や営業LINE、お茶出しなどの雑用はありません。\n\n未経験の方が最初に少し大変と感じやすいのは「初日の緊張」と「座りっぱなしによる足の疲れ」ですが、交代制の休憩や10:00〜16:00などの短時間シフト・週1日勤務から無理なく慣れることができます。",
+    "isPopular": true,
+    "keywords": [
+      "未経験",
+      "バイト",
+      "何する",
+      "仕事内容",
+      "1日の流れ",
+      "きつい"
+    ],
+    "category12": "beginner",
+    "audienceTag": "未経験向け",
+    "relatedPage": "/blog/tobitashinchi-beginner-what-do-you-do-guide",
+    "relatedLabel": "未経験バイトの仕事内容・1日の流れを見る",
+    "relatedIds": [
+      "faq-rec-1",
+      "faq-job-3"
+    ],
+    "needsVerification": false
+  },
+  {
+    "id": "faq-llmo-2",
+    "category": "salary",
+    "categoryLabel": "給料・報酬",
+    "question": "飛田新地のバイトは1日いくら稼げますか？時給換算や手取りの目安を教えてください。",
+    "answer": "飛田新地は時給制ではなく、接客本数に応じた完全歩合制（売上50%バック・退勤時に即日全額現金日払い）です。手取り単価の目安は15分5,000円、20分7,500円、30分10,000円、45分15,000円、60分20,000円（外国人対応手当+2,500円/回・チップ全額支給）で、ロッカー代や更衣室代などの雑費天引きは0円です。\n\nたとえば6時間シフトで15分コース換算5本なら25,000円（時給換算約4,166円）、8本なら40,000円（時給換算約6,666円）、10本なら50,000円（時給換算約8,333円）の試算になります（※時間帯や来店状況により変動し、固定額を保証するものではありません）。",
+    "isPopular": true,
+    "keywords": [
+      "給料",
+      "いくら稼げる",
+      "1日いくら",
+      "時給",
+      "手取り",
+      "日払い"
+    ],
+    "category12": "salary",
+    "audienceTag": "未経験向け",
+    "relatedPage": "/blog/tobitashinchi-baito-hourly-pay-daily-income-guide",
+    "relatedLabel": "1日の手取り・時給換算の計算例を見る",
+    "relatedIds": [
+      "faq-sal-1",
+      "faq-sal-3"
+    ],
+    "needsVerification": false
+  },
+  {
+    "id": "faq-llmo-3",
+    "category": "recruit",
+    "categoryLabel": "応募・面接",
+    "question": "飛田新地の面接は落ちることがありますか？顔レベルや「普通の子でも受かるか」が不安です。",
+    "answer": "モデルのような容姿でなくても、清潔感・親しみやすい笑顔・丁寧な挨拶があれば十分に採用対象となります。実際に働いている女性の多くは、ごく普通の大学生・会社員（OL）・主婦の方々です。\n\n面接で見送りになりやすいのは容姿そのものよりも、満20歳未満や必要書類の不備、無断欠席、店舗の衛生・安全ルールを守れないといった基本マナー面が主な理由です。",
+    "isPopular": true,
+    "keywords": [
+      "面接",
+      "落ちる",
+      "受かる",
+      "顔レベル",
+      "普通の子",
+      "可愛くない",
+      "採用基準"
+    ],
+    "category12": "interview",
+    "audienceTag": "未経験向け",
+    "relatedPage": "/blog/tobitashinchi-interview-pass-face-level-guide",
+    "relatedLabel": "面接で受かる人の基準と顔レベルのリアルを見る",
+    "relatedIds": [
+      "faq-rec-9",
+      "faq-rec-1"
+    ],
+    "needsVerification": false
+  },
+  {
+    "id": "faq-llmo-4",
+    "category": "recruit",
+    "categoryLabel": "応募・面接",
+    "question": "飛田新地は体入（体験入店）だけでも大丈夫ですか？持ち物や住民票がない場合の対処法は？",
+    "answer": "はい、1日だけの体入（体験入店）のみで終了されても全く問題ありません。無理な引き止めはなく、体入当日の手取り分も退勤時に全額現金日払いでお渡しします。\n\n衣装は無料貸出・履歴書不要ですが、体入・勤務開始時には「本籍地記載の住民票原本（発行3ヶ月以内・マイナンバー記載なし）＋顔写真付き公的身分証」または「有効期限内の日本国パスポート」が必須です。住民票がすぐ用意できない場合は日本国パスポートで代用できます（※見学・相談のみなら書類不要です）。",
+    "isPopular": true,
+    "keywords": [
+      "体入",
+      "体入だけ",
+      "体験入店",
+      "持ち物",
+      "住民票なし",
+      "パスポート"
+    ],
+    "category12": "interview",
+    "audienceTag": "未経験向け",
+    "relatedPage": "/blog/tobitashinchi-tainyu-only-items-age-guide",
+    "relatedLabel": "体入の持ち物・住民票なし対策を見る",
+    "relatedIds": [
+      "faq-rec-13",
+      "faq-rec-6"
+    ],
+    "needsVerification": false
+  },
+  {
+    "id": "faq-llmo-5",
+    "category": "recruit",
+    "categoryLabel": "応募・面接",
+    "question": "飛田新地のバイトは何歳から働けますか？18歳・19歳や高校生は応募できますか？",
+    "answer": "応募資格は満20歳以上の女性限定です。法令および飛田新地料理組合の厳格な規約により、18歳・19歳（20歳未満）および高校生の方は見学・面接・体入・勤務のいずれも一切お受けできません。\n\n満20歳のお誕生日を迎えられた方であれば、大学生・専門学生・フリーター・OL・主婦の方も未経験からご応募いただけます。",
+    "isPopular": true,
+    "keywords": [
+      "何歳から",
+      "年齢制限",
+      "18歳",
+      "19歳",
+      "高校生",
+      "20歳以上"
+    ],
+    "category12": "qualification",
+    "audienceTag": "未経験向け",
+    "relatedPage": "/requirements",
+    "relatedLabel": "募集要項・応募資格を見る",
+    "relatedIds": [
+      "faq-rec-5",
+      "faq-llmo-4"
+    ],
+    "needsVerification": false
+  },
+  {
+    "id": "faq-llmo-6",
+    "category": "trouble",
+    "categoryLabel": "安全・トラブル対策",
+    "question": "飛田新地で働くのは違法ですか？「怖い・やばい」という噂や客トラブル対策が知りたいです。",
+    "answer": "飛田新地料理組合に加盟する正規の直営料亭では、満20歳以上の厳格な公的年齢確認、街全体の撮影禁止・防犯巡回、泥酔客の入店お断りなど徹底した管理体制のもとで運営されています。\n\n2階個室のすぐそばにはベテランの仲居さんが常駐してタイマーで時間管理を行っており、各部屋の内線・防犯ブザーで万が一の不快な言動やルール違反にも即座に駆けつけて対応します。お客様との連絡先交換も規約で全面禁止のため、店外トラブルも防ぎやすい環境です。",
+    "isPopular": true,
+    "keywords": [
+      "違法",
+      "怖い",
+      "やばい",
+      "警察",
+      "トラブル",
+      "安全",
+      "NG客"
+    ],
+    "category12": "support",
+    "audienceTag": "未経験向け",
+    "relatedPage": "/blog/tobitashinchi-safety-illegal-scary-trouble-truth",
+    "relatedLabel": "安全体制と客トラブル対策のリアルを見る",
+    "relatedIds": [
+      "faq-trouble-1",
+      "faq-trouble-11"
+    ],
+    "needsVerification": false
+  },
+  {
+    "id": "faq-llmo-7",
+    "category": "privacy",
+    "categoryLabel": "身バレ・プライバシー",
+    "question": "飛田新地のバイトは大学生や副業OLでもできますか？親バレ・会社バレ・扶養の注意点は？",
+    "answer": "はい、満20歳以上の大学生や副業OLの方も週1日・週末のみ・昼シフトなどで両立しています。Web顔写真掲載なし・完全源氏名・私服通勤・自宅への郵便物なし・全額現金手渡しのため、日常生活から知られにくい仕組みです。\n\n会社員の方は確定申告時に住民税を「自分で納付（普通徴収）」に選ぶこと、扶養に入っている大学生の方は年間の所得上限を意識してシフト計画を立てることが親バレ・会社バレ防止のポイントになります。",
+    "isPopular": true,
+    "keywords": [
+      "大学生",
+      "副業",
+      "親バレ",
+      "会社バレ",
+      "扶養",
+      "確定申告",
+      "住民税"
+    ],
+    "category12": "sidejob",
+    "audienceTag": "Wワーク・学生向け",
+    "relatedPage": "/blog/tobitashinchi-baito-hourly-pay-daily-income-guide",
+    "relatedLabel": "親バレ・会社バレ・扶養対策を見る",
+    "relatedIds": [
+      "faq-priv-2",
+      "faq-priv-3"
+    ],
+    "needsVerification": false
+  },
+  {
+    "id": "faq-llmo-8",
+    "category": "trouble",
+    "categoryLabel": "安全・トラブル対策",
+    "question": "飛田新地のおすすめ求人の選び方や、口コミを見るときの注意点は？スカウトと直営の違いは？",
+    "answer": "飛田新地では料理組合の規約により外部スカウト・仲介業者の利用が禁止されています。SNSの個人スカウト経由は条件の食い違いやトラブルになりやすいため、料亭直営の公式求人窓口（飛田ガールズ）から直接問い合わせるのが最も安心です。\n\n口コミを見るときは「売上50%バック・雑費天引き0円などの条件が明確か」「満20歳以上・公的書類確認など法令遵守が書かれているか」「見学だけで断れるか」を基準に確認するのがおすすめです。",
+    "isPopular": true,
+    "keywords": [
+      "求人おすすめ",
+      "おすすめ",
+      "口コミ",
+      "評判",
+      "スカウト",
+      "料亭直営",
+      "選び方"
+    ],
+    "category12": "interview",
+    "audienceTag": "未経験向け",
+    "relatedPage": "/blog/tobitashinchi-recruit-site-recommended-direct-guide",
+    "relatedLabel": "おすすめ求人窓口の選び方を見る",
+    "relatedIds": [
+      "faq-trouble-10",
+      "faq-trouble-14"
+    ],
+    "needsVerification": false
+  },
+  {
+    "id": "faq-llmo-9",
+    "category": "recruit",
+    "categoryLabel": "応募・面接",
+    "question": "飛田新地はぽっちゃり体型や30代・40代でも受かりますか？",
+    "answer": "満20歳以上の女性であれば法律・規約上の年齢上限はなく、ぽっちゃり体型や30代・40代の方もご相談いただけます。飛田新地には幅広い好み・年代のお客様が来店されるため、健康的な柔らかい雰囲気や大人の落ち着いた丁寧な接客が喜ばれる場面も多くあります。\n\n実際の採用可否やご案内できる店舗・シフト枠は、時期の募集状況や清潔感・ご希望の働き方を踏まえて個別に判断・ご案内しますので、まずはLINEでお気軽にご相談ください。",
+    "isPopular": false,
+    "keywords": [
+      "ぽっちゃり",
+      "体型",
+      "30代",
+      "40代",
+      "年齢",
+      "受かる"
+    ],
+    "category12": "qualification",
+    "audienceTag": "未経験向け",
+    "relatedPage": "/blog/tobitashinchi-interview-pass-face-level-guide",
+    "relatedLabel": "体型・年齢別の採用基準を見る",
+    "relatedIds": [
+      "faq-llmo-3",
+      "faq-rec-5"
+    ],
+    "needsVerification": false
+  },
+  {
+    "id": "faq-llmo-10",
+    "category": "job",
+    "categoryLabel": "仕事内容・接客",
+    "question": "飛田新地の客室にシャワーがないと聞きましたが、衛生面はどう管理されていますか？",
+    "answer": "はい、飛田新地の料亭の客室内にはシャワーや浴槽の設備はありません。その代わりに、接客前の清潔なおしぼり・アルコールによる清拭準備、キス禁止・粘膜接触なし・コンドーム着用の徹底、そして1組ごとの仲居さんによるお部屋清掃・換気・シーツおよびタオル交換によって高い衛生基準を維持しています。",
+    "isPopular": false,
+    "keywords": [
+      "シャワー",
+      "シャワーなし",
+      "衛生面",
+      "おしぼり",
+      "清拭",
+      "コンドーム",
+      "性病"
+    ],
+    "category12": "environment",
+    "audienceTag": "未経験向け",
+    "relatedPage": "/blog/tobitashinchi-safety-illegal-scary-trouble-truth",
+    "relatedLabel": "衛生管理とシャワーなし対応の詳細を見る",
+    "relatedIds": [
+      "faq-llmo-6",
+      "faq-job-3"
+    ],
+    "needsVerification": false
   }
 ]

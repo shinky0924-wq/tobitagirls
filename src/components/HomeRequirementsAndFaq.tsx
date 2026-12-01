@@ -220,7 +220,7 @@ export function HomeFaqPreview({ onNavigateFaq }: Pick<HomeRequirementsAndFaqPro
             className="inline-flex items-center gap-2 bg-white hover:bg-rose-50 text-secondary font-extrabold text-xs sm:text-sm px-6 py-3 rounded-full border border-rose-200 shadow-xs hover:shadow-md transition-all"
           >
             <LucideIcon name="HelpCircle" size={16} />
-            <span>よくある質問（FAQ全119問）を見る</span>
+            <span>よくある質問（FAQ全129問）を見る</span>
             <LucideIcon name="ChevronRight" size={15} />
           </a>
         </div>

@@ -52,8 +52,8 @@ export const TOPIC_CLUSTERS: Record<string, TopicClusterData> = {
     id: 'job',
     path: '/job',
     title: 'お仕事内容',
-    seoTitle: '飛田新地の仕事内容と1日の流れ｜お酒・呼び込み不要｜飛田ガールズ',
-    metaDescription: '飛田新地求人のお仕事内容を徹底解説。料亭の玄関（上がり框）に座って笑顔で手を振って、お部屋で15〜20分のサービス！呼び込みや声掛けはお隣の仲居さんが担当。お酒一切不要、営業連絡禁止の安心接客です。',
+    seoTitle: '飛田新地の仕事内容は何する？未経験バイトの1日の流れ｜お酒・呼び込みなし｜飛田ガールズ',
+    metaDescription: '「飛田新地バイトは何する？未経験でも大丈夫？」という女性へ。料亭の玄関（上がり框）でお迎えし、2階個室で15〜20分のおもてなし接客。呼び込み・清掃・時間管理は仲居さんが担当し、お酒・連絡先交換なしで安心です。',
     emoji: '🍵',
     icon: 'HeartHandshake',
     badge: '手を振ってサービス・お酒不要',
@@ -147,15 +147,15 @@ export const TOPIC_CLUSTERS: Record<string, TopicClusterData> = {
       }
     ],
     relatedTopicIds: ['salary', 'workstyle', 'beginner', 'shops', 'faq'],
-    featuredArticleSlugs: ['tobita-job-guide', 'tobitashinchi-non-alcoholic', 'tobitashinchi-popular-cast-tips']
+    featuredArticleSlugs: ['tobitashinchi-beginner-what-do-you-do-guide', 'tobita-job-guide', 'tobitashinchi-non-alcoholic']
   },
 
   salary: {
     id: 'salary',
     path: '/salary',
     title: '給料・待遇',
-    seoTitle: '飛田新地の給料・収入は？報酬・日払いの仕組みを解説｜飛田ガールズ',
-    metaDescription: '飛田新地で働くことを検討している女性へ。飛田新地の給料・売上50%バック・即日日払いの仕組みや収入例、待遇・福利厚生を分かりやすく解説。収入シミュレーターで目安も確認できます。',
+    seoTitle: '飛田新地の給料・1日いくら稼げる？時給換算・15分5,000円〜日払い解説｜飛田ガールズ',
+    metaDescription: '飛田新地求人・バイトの給料は1日いくら稼げる？15分5,000円・20分7,500円・30分10,000円・60分20,000円の売上50%バック・即日全額現金日払い、時給換算の試算例や雑費天引きなしの明朗会計を解説。',
     emoji: '💰',
     icon: 'Coins',
     badge: '売上50%即日日払い',
@@ -216,18 +216,22 @@ export const TOPIC_CLUSTERS: Record<string, TopicClusterData> = {
       {
         q: 'チップをもらった場合、お店に取られますか？',
         a: 'お客様から直接いただいたチップはお店に納める必要はなく、100%あなたのものです。気配り上手なキャストさんはチップだけで1日数万円になることもあります。'
+      },
+      {
+        q: '飛田新地バイトは時給換算だといくら？1日いくら稼げる目安ですか？',
+        a: '時給制ではなく完全歩合制（15分5,000円〜・売上50%バック）です。6時間シフトで15分5,000円換算5本なら25,000円（時給換算約4,166円）、10本なら50,000円（時給換算約8,333円）の試算になります（※時間帯や来店状況により変動します）。'
       }
     ],
     relatedTopicIds: ['job', 'requirements', 'beginner', 'flow', 'faq'],
-    featuredArticleSlugs: ['tobitashinchi-salary-system', 'tobitashinchi-short-term-work', 'tobitashinchi-10million-savings']
+    featuredArticleSlugs: ['tobitashinchi-baito-hourly-pay-daily-income-guide', 'tobitashinchi-salary-system', 'tobitashinchi-short-term-work']
   },
 
   beginner: {
     id: 'beginner',
     path: '/beginner',
     title: '未経験',
-    seoTitle: '未経験から飛田新地で働くガイド｜初日の流れ・サポート｜飛田ガールズ',
-    metaDescription: '初めて夜職を検討する20代女性へ。在籍キャストの多くが未経験スタート。女性専任スタッフ常駐、お酒不要、営業連絡なし、初日の口頭研修の流れまで、安心して判断できる具体的な情報を分かりやすく解説します。',
+    seoTitle: '飛田新地の未経験バイトは何する？初日の流れ・きつい点・仲居さんサポート｜飛田ガールズ',
+    metaDescription: '未経験から飛田新地の求人・バイトを検討する20歳以上の女性向けガイド。具体的に何する仕事か、きついと言われる理由と対策、実技講習なし・お酒不要・仲居さんによる初日サポートや体入の流れを分かりやすく解説します。',
     emoji: '🔰',
     icon: 'Sparkles',
     badge: '在籍9割が未経験',
@@ -279,10 +283,14 @@ export const TOPIC_CLUSTERS: Record<string, TopicClusterData> = {
       {
         q: '面接当日にそのまま体験入店（体入）することはできますか？',
         a: 'はい、身分証をお持ちいただければ当日の体験入店も大歓迎です。もちろん見学とお話だけで後日決めていただいても構いません。'
+      },
+      {
+        q: '未経験だと「きつい」と感じることはありますか？',
+        a: '初日の緊張や座りっぱなしによる足の疲れを感じる方はいますが、交代制の休憩や10:00〜16:00などの短時間・週1日シフトから慣らすことができます。呼び込み・清掃・時間管理は仲居さんが担当します。'
       }
     ],
     relatedTopicIds: ['job', 'flow', 'safety', 'salary', 'faq'],
-    featuredArticleSlugs: ['tobitashinchi-beginner-guide', 'tobitashinchi-age-and-looks', 'tobita-beginner-guide']
+    featuredArticleSlugs: ['tobitashinchi-beginner-what-do-you-do-guide', 'tobitashinchi-interview-pass-face-level-guide', 'tobitashinchi-beginner-guide']
   },
 
   experienced: {
@@ -368,8 +376,8 @@ export const TOPIC_CLUSTERS: Record<string, TopicClusterData> = {
     id: 'requirements',
     path: '/requirements',
     title: '募集要項',
-    seoTitle: '飛田新地の募集要項・採用条件｜20歳以上・履歴書不要｜飛田ガールズ',
-    metaDescription: '飛田新地求人の募集要項・採用条件まとめ。応募資格（20歳以上の女性・本籍地記載住民票原本）、給与形態（売上50%完全即日現金日払い）、自由シフト、個室寮完備、完全身バレ防止対策など公式募集条件を完全網羅。',
+    seoTitle: '飛田新地の募集要項・採用基準｜何歳から・顔レベル・受かる条件・住民票｜飛田ガールズ',
+    metaDescription: '飛田新地求人・バイトの公式募集要項と採用基準。何歳から働ける？（満20歳以上限定・18歳/19歳/高校生不可）、面接は落ちる？顔レベルや普通の子・ぽっちゃり・30代の基準、住民票やパスポートなど必要書類を解説。',
     emoji: '📋',
     icon: 'FileText',
     badge: '20歳以上女性限定',
@@ -435,10 +443,14 @@ export const TOPIC_CLUSTERS: Record<string, TopicClusterData> = {
       {
         q: '30代ですが年齢制限で落とされることはありますか？',
         a: '満20歳以上であれば法律・規約上の年齢上限はありませんが、実際の採用可否やご案内できるシフトは時期の募集枠や清潔感・ご希望の働き方を踏まえて個別に判断・ご案内しています。30代の女性も落ち着きや丁寧な接客を活かしてご相談いただけます。'
+      },
+      {
+        q: '面接は落ちることがありますか？顔レベルや普通の子でも受かるか不安です。',
+        a: 'モデルのような容姿でなくても、清潔感・親しみやすい笑顔・丁寧な挨拶があれば十分に採用対象となります。在籍女性の多くはごく普通の大学生・OL・主婦の方々で、ぽっちゃり体型の方もご相談いただけます。'
       }
     ],
     relatedTopicIds: ['salary', 'flow', 'beginner', 'safety'],
-    featuredArticleSlugs: ['tobitashinchi-resident-record-requirement-checklist', 'tobitashinchi-age-and-looks', 'tobitashinchi-interview-guide']
+    featuredArticleSlugs: ['tobitashinchi-interview-pass-face-level-guide', 'tobitashinchi-tainyu-only-items-age-guide', 'tobitashinchi-resident-record-requirement-checklist']
   },
 
   benefits: {
@@ -524,8 +536,8 @@ export const TOPIC_CLUSTERS: Record<string, TopicClusterData> = {
     id: 'flow',
     path: '/flow',
     title: '面接・体験入店までの流れ',
-    seoTitle: '飛田新地の面接・体験入店の流れ｜服装・持ち物を解説｜飛田ガールズ',
-    metaDescription: '飛田新地の求人に応募する前に知っておきたい、面接・店舗見学・体験入店までの流れを解説。服装や持ち物、当日の確認事項、体験後の判断についても分かりやすく紹介します。',
+    seoTitle: '飛田新地の面接・体入（体験入店）の流れ｜体入だけOK・持ち物・住民票なし対策｜飛田ガールズ',
+    metaDescription: '飛田新地の面接・体入（体験入店）の流れと持ち物を解説。履歴書不要・私服見学OK、体入だけで辞めても即日全額現金日払い。住民票がすぐ用意できない場合のパスポート代用や満20歳以上の年齢確認ルールも案内。',
     emoji: '🌸',
     icon: 'Calendar',
     badge: '履歴書不要・私服見学OK',
@@ -567,18 +579,22 @@ export const TOPIC_CLUSTERS: Record<string, TopicClusterData> = {
       {
         q: '体験入店だけで「やっぱり辞めます」となったら嫌な顔をされませんか？',
         a: '全くされません。体験入店はお互いの相性を確かめるための制度ですので、合わないと感じられたら遠慮なくお伝えください。その日働いた分のお給料もきっちり全額お渡しします。'
+      },
+      {
+        q: '体入（体験入店）の持ち物は何が必要ですか？住民票がないときはパスポートでも大丈夫？',
+        a: '履歴書や衣装は不要ですが、体入・勤務時は「本籍地記載の住民票原本（発行3ヶ月以内・マイナンバー記載なし）＋顔写真付き公的身分証」または「有効期限内の日本国パスポート」が必要です。住民票がすぐ取れない場合はパスポート1点で対応できます。'
       }
     ],
     relatedTopicIds: ['requirements', 'beginner', 'salary', 'job'],
-    featuredArticleSlugs: ['tobitashinchi-interview-guide', 'tobitashinchi-trial-guide', 'tobitashinchi-no-resume-quick-trial']
+    featuredArticleSlugs: ['tobitashinchi-tainyu-only-items-age-guide', 'tobitashinchi-interview-guide', 'tobitashinchi-trial-guide']
   },
 
   workstyle: {
     id: 'workstyle',
     path: '/workstyle',
     title: '働き方・勤務シフト',
-    seoTitle: '飛田新地の勤務時間・シフト・働き方｜飛田ガールズ',
-    metaDescription: '飛田新地で働くことを検討している女性へ。勤務時間や出勤日数、昼間・夕方・夜のシフトなど、さまざまな働き方をご紹介。自分に合う勤務スタイルをLINEで相談できます。',
+    seoTitle: '飛田新地のバイト・勤務時間・シフト｜週1日・短時間・昼シフト解説｜飛田ガールズ',
+    metaDescription: '飛田新地でバイト・副業・Wワークを検討する女性へ。10:00〜24:00の選べる5大シフト（昼10:00〜16:00／17:00・夜17:00〜24:00等）、週1日・土日のみ・短期勤務まで自由出勤制の働き方を分かりやすく解説します。',
     emoji: '⏰',
     icon: 'Clock',
     badge: '5つのシフトパターン（A〜E）',
@@ -662,8 +678,8 @@ export const TOPIC_CLUSTERS: Record<string, TopicClusterData> = {
     id: 'shops',
     path: '/shops',
     title: 'お店選び',
-    seoTitle: '飛田新地のお店選びガイド｜通りの特徴・求人の見分け方｜飛田ガールズ',
-    metaDescription: '飛田新地で働くことを検討している女性へ。主な通りの特徴やお店選びのポイント、求人やスカウトを確認する際の注意点を分かりやすく解説します。',
+    seoTitle: '飛田新地メイン通り・青春通りの求人比較｜おすすめ直営店の選び方と口コミ見極め｜飛田ガールズ',
+    metaDescription: '大阪市西成区・飛田新地（約160店舗）のメイン通り・青春通り・大門通り・裏通りの特徴や客層を比較。おすすめ求人窓口の選び方や口コミの見方、外部スカウトを避けて料亭直営窓口を見分けるポイントを詳しく解説します。',
     emoji: '🏮',
     icon: 'Store',
     badge: '通りの比較と確認ポイント',
@@ -753,15 +769,15 @@ export const TOPIC_CLUSTERS: Record<string, TopicClusterData> = {
       }
     ],
     relatedTopicIds: ['job', 'experienced', 'workstyle', 'safety'],
-    featuredArticleSlugs: ['tobita-street-compare', 'avoid-shop-selection-mistakes-in-tobitashinchi', 'tobitashinchi-scout-fraud-avoidance-safe-recruitment']
+    featuredArticleSlugs: ['tobitashinchi-recruit-site-recommended-direct-guide', 'tobitashinchi-main-street-vs-seishun-street-recruit-guide', 'tobita-street-compare']
   },
 
   dorm: {
     id: 'dorm',
     path: '/dekasegi',
     title: '寮・出稼ぎ',
-    seoTitle: '飛田新地の寮完備・出稼ぎサポート｜個室寮・交通費支給｜飛田ガールズ',
-    metaDescription: '飛田新地の個室マンション寮・地方出稼ぎ求人ガイド。家具家電・Wi-Fi完備のオートロックマンション寮について、空き状況や日額条件・往復交通費支給（規定あり）を事前に明確にご案内します。',
+    seoTitle: '飛田新地の寮・出稼ぎ求人ガイド｜短期滞在・交通費の事前確認｜飛田ガールズ',
+    metaDescription: '遠方からの短期出稼ぎ・滞在バイトを検討する方向けの飛田新地求人ガイド。個室寮の空き状況や利用料、交通費サポートの支給条件は時期・出発地により異なるため、来阪前にLINEで事前確認できます。',
     emoji: '🏠',
     icon: 'Home',
     badge: '家具家電付き個室寮',
@@ -821,8 +837,8 @@ export const TOPIC_CLUSTERS: Record<string, TopicClusterData> = {
     id: 'safety',
     path: '/safety',
     title: '身バレ・安全',
-    seoTitle: '飛田新地の身バレ防止・税金対策・安全管理｜写真ゼロ｜飛田ガールズ',
-    metaDescription: '飛田新地求人の身バレ防止・安全対策ガイド。ネットやSNSへの写真掲載ゼロ、完全源氏名制、会社にバレない住民税の普通徴収申告、キス禁止・衛生管理など女の子を守る厳格な安全基準を解説。',
+    seoTitle: '飛田新地の身バレ（親バレ・会社バレ）・安全・衛生対策｜違法や怖い噂の真実｜飛田ガールズ',
+    metaDescription: '飛田新地で働くのは違法・怖い？客トラブル対策やシャワーなしの衛生管理、ネット顔出しゼロ・親バレ・会社バレ防止（確定申告・住民税普通徴収・扶養注意点）まで、女性を守る安全ルールを正直に解説します。',
     emoji: '🤫',
     icon: 'EyeOff',
     badge: '秘密厳守・写真ゼロ',
@@ -882,10 +898,14 @@ export const TOPIC_CLUSTERS: Record<string, TopicClusterData> = {
       {
         q: 'マイナンバーの提出で会社にバレることはありますか？',
         a: 'マイナンバー制度によって勤務先同士が副業収入を自動で共有したり、会社に通知されたりする仕組みはありません。住民税（普通徴収）の基本を押さえておくことで安心して両立しやすくなります。'
+      },
+      {
+        q: '「怖い・やばい・客トラブル」やシャワーなしの衛生面は本当に大丈夫ですか？',
+        a: '泥酔客やマナーの悪いお客様は玄関の時点で仲居さんが入店をお断りし、2階個室も内線・防犯ブザーと仲居さん常駐で守られています。客室にシャワーはありませんが、接客前のおしぼり・アルコール清拭、キス禁止・コンドーム着用徹底、1組ごとの清掃で衛生管理を行っています。'
       }
     ],
     relatedTopicIds: ['beginner', 'shops', 'workstyle', 'faq'],
-    featuredArticleSlugs: ['tobitashinchi-privacy-guide', 'tobitashinchi-tax-guide', 'tobitashinchi-rules-hygiene-safety']
+    featuredArticleSlugs: ['tobitashinchi-safety-illegal-scary-trouble-truth', 'tobitashinchi-baito-hourly-pay-daily-income-guide', 'tobitashinchi-privacy-guide']
   }
 };
 
@@ -904,8 +924,8 @@ export const ALL_CLUSTER_NODES = [
   { id: 'shops', path: '/shops', title: 'お店選び', emoji: '🏮', desc: '青春・メイン・大門・裏通りの違いと当直営料亭のご案内', badge: '直営安心' },
   { id: 'dorm', path: '/dekasegi', title: '寮・出稼ぎ', emoji: '🏠', desc: '家具家電付き個室マンション寮・往復交通費支給（規定あり）', badge: '個室寮相談可' },
   { id: 'safety', path: '/safety', title: '身バレ・安全', emoji: '🤫', desc: '写真ネット掲載ゼロ・源氏名・普通徴収税金対策', badge: '秘密厳守' },
-  { id: 'faq', path: '/faq', title: 'よくある質問 FAQ', emoji: '💡', desc: '応募前の疑問がすぐ見つかる・全119問・12カテゴリーQ&A', badge: '全119問' },
-  { id: 'blog', path: '/blog', title: 'お仕事コラム', emoji: '📚', desc: '128本の厳選解説記事・給与や体験談の実務ノウハウ', badge: '128本' }
+  { id: 'faq', path: '/faq', title: 'よくある質問 FAQ', emoji: '💡', desc: '応募前の疑問がすぐ見つかる・全129問・12カテゴリーQ&A', badge: '全129問' },
+  { id: 'blog', path: '/blog', title: 'お仕事コラム', emoji: '📚', desc: '330本以上の厳選解説記事・給与や体験談・選ばれるテクニック', badge: 'コラム一覧' }
 ];
 
 // Fallback alias for benefits -> salary (給料・待遇)

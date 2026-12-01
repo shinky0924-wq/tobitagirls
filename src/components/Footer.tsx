@@ -53,7 +53,7 @@ export default function Footer({
     { name: 'サポート体制', action: 'section', target: '/#support' },
     { name: '応募〜勤務開始の流れ', action: 'section', target: '/#flow' },
     { name: '募集要項・アクセス', action: 'section', target: '/#requirements' },
-    { name: 'よくある質問（全119問）', action: 'faq', target: '/faq' },
+    { name: 'よくある質問（全129問）', action: 'faq', target: '/faq' },
   ];
 
   const targetCategoryLinks = [

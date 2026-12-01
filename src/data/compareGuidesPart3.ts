@@ -334,7 +334,7 @@ export const COMPARE_GUIDES_PART3: CompareSubpageItem[] = [
     ],
     relatedCompareSlugs: ['beginner', 'customer-service-anxiety', 'privacy', 'one-day-week'],
     relatedSitePaths: [
-      { path: '/faq', label: 'よくある質問（全119問）', desc: '今気になっている疑問をQ&Aで探す' },
+      { path: '/faq', label: 'よくある質問（全129問）', desc: '今気になっている疑問をQ&Aで探す' },
       { path: '/flow', label: '面談・体験入店の流れ', desc: '相談から見学・体験までの手順を見る' },
       { path: '/about', label: '運営者情報・方針を見る', desc: '飛田ガールズの直営サポート方針を確認' },
     ],

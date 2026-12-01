@@ -94,7 +94,7 @@ const GUIDE_CARDS: GuideCardItem[] = [
     categoryLabel: '働き方',
     title: '自由な働き方について見る',
     description:
-      '週1日や短時間勤務、本業・学業との両立、10:00〜24:00の選べるシフトについて解説しています。',
+      '週1日や短時間のアルバイト勤務、本業・学業との両立、10:00〜24:00の選べるシフトについて解説しています。',
     icon: 'Clock',
     path: '/workstyle',
     type: 'topic',
@@ -174,7 +174,7 @@ export default function RecruitGuideSection({ onNavigateTopic, onNavigatePath }:
             id="recruit-guide-heading"
             className="font-display font-bold text-2xl sm:text-3xl text-on-surface leading-snug text-balance"
           >
-            飛田新地求人｜知りたい情報から探せる詳細ガイド
+            飛田新地求人・バイト｜知りたい情報から探せる詳細ガイド
           </h2>
           <p className="text-sm text-on-surface-variant leading-relaxed">
             さらに詳しく知りたいテーマがある場合は、各専門ガイドページもあわせてご覧ください。
