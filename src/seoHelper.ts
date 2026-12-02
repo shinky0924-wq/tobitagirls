@@ -57,7 +57,36 @@ export function resolveFullImageUrl(eyeCatch?: string): string {
   return 'https://tobitashinchi-recruit.com/images/col_beginner_guide_art_1787803245812.jpg';
 }
 
+const imageDimCache = new Map<string, { width: number; height: number; mimeType: string }>();
+let cachedBlogArticles: { mtimeMs: number; list: any[]; bySlug: Map<string, any> } | null = null;
+
+function getCachedBlogArticles(): { list: any[]; bySlug: Map<string, any> } {
+  try {
+    const articlesFile = path.join(process.cwd(), 'data', 'blogArticles.json');
+    if (!fs.existsSync(articlesFile)) {
+      return { list: [], bySlug: new Map() };
+    }
+    const stat = fs.statSync(articlesFile);
+    if (cachedBlogArticles && cachedBlogArticles.mtimeMs === stat.mtimeMs) {
+      return cachedBlogArticles;
+    }
+    const parsed = JSON.parse(fs.readFileSync(articlesFile, 'utf-8'));
+    const list = Array.isArray(parsed) ? parsed : [];
+    const bySlug = new Map<string, any>();
+    for (const a of list) {
+      if (a && a.slug) bySlug.set(a.slug, a);
+    }
+    cachedBlogArticles = { mtimeMs: stat.mtimeMs, list, bySlug };
+    return cachedBlogArticles;
+  } catch {
+    return { list: [], bySlug: new Map() };
+  }
+}
+
 function getJpegOrImageDimensions(imgUrl: string): { width: number; height: number; mimeType: string } {
+  const cached = imageDimCache.get(imgUrl);
+  if (cached) return cached;
+  let result = { width: 1376, height: 768, mimeType: 'image/jpeg' };
   try {
     const filename = imgUrl.split('/').pop()?.split('?')[0];
     if (filename) {
@@ -65,10 +94,9 @@ function getJpegOrImageDimensions(imgUrl: string): { width: number; height: numb
       if (fs.existsSync(localPath)) {
         const buf = fs.readFileSync(localPath);
         if (filename.toLowerCase().endsWith('.png') && buf.length >= 24 && buf.readUInt32BE(0) === 0x89504e47) {
-          return { width: buf.readUInt32BE(16), height: buf.readUInt32BE(20), mimeType: 'image/png' };
-        }
-        // Scan JPEG SOF0/SOF2 markers for width/height
-        if (buf.length > 4 && buf[0] === 0xff && buf[1] === 0xd8) {
+          result = { width: buf.readUInt32BE(16), height: buf.readUInt32BE(20), mimeType: 'image/png' };
+        } else if (buf.length > 4 && buf[0] === 0xff && buf[1] === 0xd8) {
+          // Scan JPEG SOF0/SOF2 markers for width/height
           let offset = 2;
           while (offset + 9 < buf.length) {
             if (buf[offset] !== 0xff) { offset++; continue; }
@@ -77,7 +105,8 @@ function getJpegOrImageDimensions(imgUrl: string): { width: number; height: numb
               const height = buf.readUInt16BE(offset + 5);
               const width = buf.readUInt16BE(offset + 7);
               if (width > 0 && height > 0) {
-                return { width, height, mimeType: 'image/jpeg' };
+                result = { width, height, mimeType: 'image/jpeg' };
+                break;
               }
             }
             if (marker === 0xd8 || marker === 0xd9 || marker === 0x01 || (marker >= 0xd0 && marker <= 0xd7)) {
@@ -92,16 +121,59 @@ function getJpegOrImageDimensions(imgUrl: string): { width: number; height: numb
       }
     }
   } catch {
-    // fallback below
+    // fallback above
   }
-  return { width: 1376, height: 768, mimeType: 'image/jpeg' };
+  imageDimCache.set(imgUrl, result);
+  return result;
 }
 
-const DEFAULT_TITLE = '飛田新地求人・バイト｜飛田ガールズ【公式・料亭直営の女性採用窓口】';
-const DEFAULT_DESC = '大阪・飛田新地（メイン通り・青春通り）の料亭直営公式求人・アルバイト窓口「飛田ガールズ」。15分5,000円〜・売上50%バック即日全額現金日払い、週1日・短時間・昼シフトの自由出勤、未経験歓迎、Web顔出しなしの身バレ対策を分かりやすくご案内。満20歳以上・LINE無料相談受付中。';
-const DEFAULT_OG_TITLE = '飛田新地求人・バイト｜飛田ガールズ公式採用サイト【料亭直営】';
-const DEFAULT_OG_DESC = '大阪・飛田新地（メイン通り・青春通り）の料亭直営公式求人・アルバイト窓口「飛田ガールズ」。15分5,000円〜・売上50%バック即日全額日払い・週1日自由シフト・未経験歓迎・Web顔出しなしのサポート体制をご案内しています。';
+const DEFAULT_TITLE = '飛田新地求人・バイト【未経験OK・即日日払い】｜飛田ガールズ公式';
+const DEFAULT_DESC = '大阪・飛田新地の料亭直営公式求人・バイト窓口「飛田ガールズ」。未経験歓迎・売上50%バック（15分5,000円〜）即日全額現金日払い、週1日・短時間・昼シフトの自由出勤、Web顔出しなし身バレ対策。満20歳以上・LINE無料相談受付中。';
+const DEFAULT_OG_TITLE = '飛田新地求人・バイト【未経験OK・即日日払い】｜飛田ガールズ公式';
+const DEFAULT_OG_DESC = '大阪・飛田新地の料亭直営公式求人・バイト窓口「飛田ガールズ」。未経験歓迎・売上50%バック（15分5,000円〜）即日全額現金日払い、週1日・短時間・昼シフトの自由出勤、Web顔出しなし身バレ対策をご案内しています。';
 const DEFAULT_IMAGE = 'https://tobitashinchi-recruit.com/images/home_hero_ryotei_1795337037663.jpg';
+
+function buildJobPostingNode(idSuffix = '#jobposting') {
+  return {
+    '@type': 'JobPosting',
+    '@id': `${OFFICIAL_DOMAIN}/${idSuffix.replace(/^\/+/, '')}`,
+    'title': '飛田新地 料亭直営スタッフ（アルバイト・未経験歓迎・即日全額日払い・自由シフト）',
+    'description': '大阪・飛田新地（メイン通り・青春通り）の料理組合加盟・料亭直営による女性向け公式求人・アルバイト募集。玄関（上がり框）でのお迎えと2階個室で15〜20分のおもてなし接客。呼び込み・清掃・時間管理は仲居さんが担当し、お酒の飲酒・連絡先交換・営業ノルマ・雑費天引きは一切ありません。報酬は売上50%バック（15分5,000円〜60分20,000円）を退勤時に即日全額現金日払い。10:00〜24:00の間で週1日・短時間・昼シフト・短期出稼ぎも相談可能。Web顔写真掲載なしの身バレ対策完備。応募資格：満20歳以上の女性（20歳未満・高校生不可）。',
+    'identifier': {
+      '@type': 'PropertyValue',
+      'name': '飛田ガールズ公式',
+      'value': 'tobitagirls-direct-recruit-2026'
+    },
+    'datePosted': FAQ_LAST_UPDATED_ISO,
+    'validThrough': '2027-06-30T23:59:59+09:00',
+    'employmentType': ['PART_TIME', 'TEMPORARY', 'OTHER'],
+    'directApply': true,
+    'hiringOrganization': {
+      '@id': `${OFFICIAL_DOMAIN}/#organization`
+    },
+    'jobLocation': {
+      '@type': 'Place',
+      'address': {
+        '@type': 'PostalAddress',
+        'streetAddress': '山王3丁目',
+        'addressLocality': '大阪市西成区',
+        'addressRegion': '大阪府',
+        'postalCode': '557-0001',
+        'addressCountry': 'JP'
+      }
+    },
+    'baseSalary': {
+      '@type': 'MonetaryAmount',
+      'currency': 'JPY',
+      'value': {
+        '@type': 'QuantitativeValue',
+        'minValue': 5000,
+        'maxValue': 20000,
+        'unitText': 'HOUR'
+      }
+    }
+  };
+}
 
 function buildHomeNoscript(): string {
   return `
@@ -241,10 +313,11 @@ function buildHomeNoscript(): string {
             <li><a href="/compare/experienced">02｜他店・他業種から移りたい（経験者）</a></li>
             <li><a href="/compare/high-income">03｜目標額や貯金をしっかり目指したい</a></li>
             <li><a href="/compare/one-day-week">04｜週1日・土日のみで働きたい</a></li>
-            <li><a href="/compare/short-time">05｜短時間・Wワークで働きたい</a></li>
-            <li><a href="/compare/daytime">06｜昼間の時間帯を中心に働きたい</a></li>
-            <li><a href="/compare/privacy">07｜身バレ・プライバシーを最優先したい</a></li>
+            <li><a href="/compare/office-worker">05｜短時間・Wワーク・会社員（OL）の副業で働きたい</a></li>
+            <li><a href="/workstyle">06｜昼間の時間帯（10:00〜16:00／17:00）を中心に働きたい</a></li>
+            <li><a href="/safety">07｜身バレ・プライバシーを最優先したい</a></li>
             <li><a href="/dekasegi">08｜寮・遠方からの勤務を相談したい</a></li>
+            <li><a href="/compare/student">学生（20歳以上）のバイト事情</a> / <a href="/compare/housewife">主婦の昼間シフト</a></li>
           </ul>
           <p><a href="/compare">働き方・求人比較一覧</a> / <a href="/site-compare">他業種との違い比較</a></p>
         </section>
@@ -360,6 +433,14 @@ function buildHomeJsonLd(): string {
         'alternateName': ['飛田ガールズ公式', 'Tobita Girls'],
         'description': '大阪・飛田新地（メイン通り・青春通り）の料亭直営公式求人・アルバイトサイト。仕事内容・1日の流れ、15分5,000円〜の売上50%バック即日全額現金日払い、週1日・自由シフトの働き方、満20歳以上の応募条件、Web顔出しなしの身バレ対策を分かりやすく掲載。',
         'inLanguage': 'ja-JP',
+        'potentialAction': {
+          '@type': 'SearchAction',
+          'target': {
+            '@type': 'EntryPoint',
+            'urlTemplate': `${OFFICIAL_DOMAIN}/blog?q={search_term_string}`
+          },
+          'query-input': 'required name=search_term_string'
+        },
         'publisher': {
           '@id': `${OFFICIAL_DOMAIN}/#organization`
         }
@@ -467,23 +548,12 @@ function buildHomeJsonLd(): string {
           {
             '@type': 'ListItem',
             'position': 1,
-            'name': 'トップページ',
+            'name': '飛田新地求人・バイト｜飛田ガールズ公式',
             'item': `${OFFICIAL_DOMAIN}/`
-          },
-          {
-            '@type': 'ListItem',
-            'position': 2,
-            'name': `よくある質問（FAQ全${FAQ_100_LIST.length}問）`,
-            'item': `${OFFICIAL_DOMAIN}/faq`
-          },
-          {
-            '@type': 'ListItem',
-            'position': 3,
-            'name': 'お仕事コラム・解説記事一覧',
-            'item': `${OFFICIAL_DOMAIN}/blog`
           }
         ]
       },
+      buildJobPostingNode('#jobposting'),
       {
         '@type': 'HowTo',
         '@id': `${OFFICIAL_DOMAIN}/#howto-apply`,
@@ -1225,7 +1295,27 @@ function renderSsrInlineText(text: string): string {
   return escaped.replace(/\[([^\]]+)\]\((\/[a-zA-Z0-9/_#-]+)\)/g, '<a href="$2">$1</a>');
 }
 
-function buildBlogArticleNoscript(article: any): string {
+const BLOG_CATEGORY_PILLAR_MAP: Record<string, { path: string; label: string }> = {
+  beginner: { path: '/beginner', label: '飛田新地 未経験バイト完全ガイド' },
+  job: { path: '/job', label: '飛田新地の仕事内容・1日の流れガイド' },
+  salary: { path: '/salary', label: '飛田新地の給料・日払い・時給換算ガイド' },
+  interview: { path: '/flow', label: '飛田新地の面接・体験入店（体入）ガイド' },
+  workstyle: { path: '/workstyle', label: '飛田新地のバイト・週1日・昼シフトガイド' },
+  shops: { path: '/shops', label: '飛田新地メイン通り・青春通りの求人比較' },
+  dorm: { path: '/dekasegi', label: '飛田新地の寮・短期出稼ぎガイド' },
+  privacy: { path: '/safety', label: '飛田新地の身バレ（親バレ・会社バレ）対策ガイド' },
+  safety: { path: '/safety', label: '飛田新地の安全・衛生・ルール解説ガイド' },
+  experienced: { path: '/experienced', label: '経験者・他店からの移籍ガイド' },
+  requirements: { path: '/requirements', label: '飛田新地の募集要項・採用基準・必要書類' },
+  technique: { path: '/beginner', label: '飛田新地 未経験・接客サポートガイド' },
+  beauty: { path: '/beginner', label: '飛田新地 未経験・身だしなみガイド' },
+  support: { path: '/beginner', label: '飛田新地 女性サポート体制ガイド' },
+  relationships: { path: '/shops', label: '飛田新地のお店選び・直営店の特徴' },
+  access: { path: '/requirements', label: '飛田新地のアクセス・募集要項ガイド' },
+  quit: { path: '/safety', label: '飛田新地の安心ルール・退店・安全ガイド' },
+};
+
+function buildBlogArticleNoscript(article: any, allArticles: any[] = []): string {
   let bodyText = '';
   if (Array.isArray(article.content)) {
     article.content.forEach((block: any) => {
@@ -1241,6 +1331,15 @@ function buildBlogArticleNoscript(article: any): string {
   }
 
   const eyeCatchUrl = resolveFullImageUrl(article.eyeCatch);
+  const pillar = BLOG_CATEGORY_PILLAR_MAP[article.category] || { path: '/beginner', label: '飛田新地 未経験バイト完全ガイド' };
+  const indexablePool = allArticles.filter((a: any) => a && a.slug && a.slug !== article.slug && !a.seoNoindex);
+  const sameCat = indexablePool.filter((a: any) => a.category === article.category).slice(0, 5);
+  const relatedList = sameCat.length >= 3
+    ? sameCat
+    : [...sameCat, ...indexablePool.filter((a: any) => !sameCat.some((s: any) => s.slug === a.slug))].slice(0, 5);
+  const relatedLinksHtml = relatedList
+    .map((r: any) => `<li><a href="/blog/${escapeHtml(r.slug)}">${escapeHtml(r.title)}</a></li>`)
+    .join('');
 
   return `
     <header class="ssr-topbar">
@@ -1254,6 +1353,8 @@ function buildBlogArticleNoscript(article: any): string {
         </a>
         <nav class="ssr-topnav" aria-label="主要メニュー">
           <a href="/">求人トップ</a>
+          <a href="/beginner">未経験ガイド</a>
+          <a href="/salary">給料・日払い</a>
           <a href="/blog">コラム一覧</a>
           <a href="/faq">よくある質問</a>
         </nav>
@@ -1261,6 +1362,7 @@ function buildBlogArticleNoscript(article: any): string {
     </header>
     <main class="ssr-below-fold ssr-blog-shell">
       <article>
+        <nav aria-label="パンくずリスト"><a href="/">飛田新地求人トップ</a> ＞ <a href="/blog">お仕事コラム</a> ＞ <span>${escapeHtml(article.categoryLabel || '解説記事')}</span></nav>
         <div class="ssr-blog-eyecatch">
           <img src="${escapeHtml(eyeCatchUrl)}" alt="${escapeHtml(article.title)}" class="ssr-blog-img" width="768" height="288" />
         </div>
@@ -1268,6 +1370,15 @@ function buildBlogArticleNoscript(article: any): string {
         <h1>${escapeHtml(article.title)}</h1>
         <p class="summary ai-direct-summary">${escapeHtml(article.summary || '')}</p>
         ${bodyText}
+        <section>
+          <h2>あわせて読みたい公式ガイド・関連記事</h2>
+          <ul>
+            <li><a href="${pillar.path}">${escapeHtml(pillar.label)}</a></li>
+            <li><a href="/faq">飛田新地のよくある質問（全${FAQ_100_LIST.length}問）</a></li>
+            <li><a href="/compare">働き方・条件別の応募ガイド一覧</a></li>
+            ${relatedLinksHtml}
+          </ul>
+        </section>
         <section>
           <h2>飛田新地 料亭直営採用の募集要項</h2>
           <table border="1">
@@ -1332,6 +1443,16 @@ function buildTopicNoscript(topic: string): string {
     return `<li><a href="${rel.path}">${escapeHtml(rel.title)}（${escapeHtml(rel.seoTitle)}）</a></li>`;
   }).filter(Boolean).join('');
 
+  let featuredArticlesHtml = '';
+  if (Array.isArray(cluster.featuredArticleSlugs) && cluster.featuredArticleSlugs.length > 0) {
+    const { bySlug } = getCachedBlogArticles();
+    featuredArticlesHtml = cluster.featuredArticleSlugs
+      .map((slug: string) => bySlug.get(slug))
+      .filter((a: any) => a && !a.seoNoindex)
+      .map((a: any) => `<li><a href="/blog/${escapeHtml(a.slug)}">${escapeHtml(a.title)}</a></li>`)
+      .join('');
+  }
+
   return `
     <header>
       <p>飛田ガールズ【公式】専門解説ガイド</p>
@@ -1368,6 +1489,13 @@ function buildTopicNoscript(topic: string): string {
         <section id="faq-section">
           <h2>よくある質問（FAQ）</h2>
           <dl>${faqsHtml}</dl>
+        </section>
+        ` : ''}
+
+        ${featuredArticlesHtml ? `
+        <section>
+          <h2>このテーマのおすすめ詳細コラム</h2>
+          <ul>${featuredArticlesHtml}</ul>
         </section>
         ` : ''}
 
@@ -1447,12 +1575,8 @@ export function injectSeoMetadata(originalHtml: string, reqUrl: string): { html:
     const slug = cleanPath.replace('/blog/', '').replace(/\/$/, '');
     if (slug) {
       try {
-        const articlesFile = path.join(process.cwd(), 'data', 'blogArticles.json');
-        let articles: any[] = [];
-        if (fs.existsSync(articlesFile)) {
-          articles = JSON.parse(fs.readFileSync(articlesFile, 'utf-8'));
-        }
-        const article = articles.find((a: any) => a.slug === slug);
+        const { list: articles, bySlug } = getCachedBlogArticles();
+        const article = bySlug.get(slug);
         if (article) {
           title = `${article.title}｜飛田ガールズ`;
           description = article.summary || description;
@@ -1571,7 +1695,7 @@ export function injectSeoMetadata(originalHtml: string, reqUrl: string): { html:
             "@context": "https://schema.org",
             "@graph": graphItems
           }, null, 2);
-          customNoscript = buildBlogArticleNoscript(article);
+          customNoscript = buildBlogArticleNoscript(article, articles);
         } else {
           status = 404;
           title = 'お探しの記事が見つかりませんでした (404 Not Found)｜飛田新地求人 飛田ガールズ';
@@ -1590,11 +1714,8 @@ export function injectSeoMetadata(originalHtml: string, reqUrl: string): { html:
     ogImageAlt = '飛田新地のお仕事コラム｜飛田ガールズ';
     let blogArticlesList: any[] = [];
     try {
-      const articlesFile = path.join(process.cwd(), 'data', 'blogArticles.json');
-      if (fs.existsSync(articlesFile)) {
-        const rawList = JSON.parse(fs.readFileSync(articlesFile, 'utf-8'));
-        blogArticlesList = Array.isArray(rawList) ? rawList.filter((a: any) => a && !a.seoNoindex) : [];
-      }
+      const { list: rawList } = getCachedBlogArticles();
+      blogArticlesList = rawList.filter((a: any) => a && !a.seoNoindex);
       customNoscript = buildBlogIndexNoscript(blogArticlesList);
     } catch (_e) {
       customNoscript = buildBlogIndexNoscript([]);
@@ -2253,6 +2374,10 @@ export function injectSeoMetadata(originalHtml: string, reqUrl: string): { html:
             'priceCurrency': 'JPY'
           }
         });
+      }
+
+      if (topicKey === 'requirements') {
+        graphItems.push(buildJobPostingNode('requirements#jobposting'));
       }
 
       if (cluster.faqs && cluster.faqs.length > 0) {

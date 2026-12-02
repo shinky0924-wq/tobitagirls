@@ -62,7 +62,7 @@ const EIGHT_WORKSTYLE_TYPES: WorkstyleType[] = [
     subtitle: '本業や他のお仕事と無理なく両立',
     description:
       '10:00〜24:00の営業時間内で、本業の前後や休日を活用した短時間バイト・Wワーク向けの働き方をまとめています。',
-    path: '/compare/short-time',
+    path: '/compare/office-worker',
     icon: 'Briefcase',
   },
   {
@@ -71,7 +71,7 @@ const EIGHT_WORKSTYLE_TYPES: WorkstyleType[] = [
     subtitle: '10:00〜16:00／17:00の昼シフト',
     description:
       '終電前や夕方には帰りたい方、生活リズムを崩さずに昼間の時間帯で働きたい方に向けたシフト案内です。',
-    path: '/compare/daytime',
+    path: '/workstyle',
     icon: 'Sun',
   },
   {
@@ -80,7 +80,7 @@ const EIGHT_WORKSTYLE_TYPES: WorkstyleType[] = [
     subtitle: 'WEB写真非掲載・撮影禁止・源氏名',
     description:
       'お顔を出さない働き方、知人への配慮、副業向けの住民税「普通徴収」など、プライバシーを守る具体的な仕組みを解説します。',
-    path: '/compare/privacy',
+    path: '/safety',
     icon: 'ShieldCheck',
   },
   {

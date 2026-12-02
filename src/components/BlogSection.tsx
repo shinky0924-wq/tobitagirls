@@ -152,7 +152,16 @@ export default function BlogSection({
   onNavigatePath,
 }: BlogSectionProps) {
   const [selectedCategory, setSelectedCategory] = useState<string>(initialCategory || 'all');
-  const [searchQuery, setSearchQuery] = useState<string>('');
+  const [searchQuery, setSearchQuery] = useState<string>(() => {
+    if (typeof window !== 'undefined') {
+      try {
+        return new URLSearchParams(window.location.search).get('q') || '';
+      } catch {
+        return '';
+      }
+    }
+    return '';
+  });
   const [sortOrder, setSortOrder] = useState<'newest' | 'oldest'>('newest');
   const [currentPage, setCurrentPage] = useState<number>(1);
   const [heroImgFailed, setHeroImgFailed] = useState<boolean>(false);

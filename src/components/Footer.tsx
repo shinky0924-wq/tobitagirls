@@ -61,10 +61,10 @@ export default function Footer({
     { name: '経験者・移籍', slug: 'experienced' },
     { name: '目標額・貯金を目指したい', slug: 'high-income' },
     { name: '週1日・土日のみ', slug: 'one-day-week' },
-    { name: '短時間・Wワーク', slug: 'short-time' },
-    { name: '昼シフト中心', slug: 'daytime' },
-    { name: '身バレ・プライバシー配慮', slug: 'privacy' },
-    { name: '寮・遠方からの相談', slug: 'short-term' },
+    { name: '会社員・OLのWワーク', slug: 'office-worker' },
+    { name: '学生（20歳以上）のバイト', slug: 'student' },
+    { name: '主婦・昼シフト中心', slug: 'housewife' },
+    { name: '短期・出稼ぎ・寮相談', slug: 'short-term' },
     { name: '働き方・求人比較一覧', slug: '' },
   ];
 

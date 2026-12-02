@@ -333,38 +333,49 @@ export function mergeWithDefaultArticles(incomingArticles: BlogArticle[]): { mer
   return { merged: sortArticlesByDate(merged, 'newest'), hasChanges };
 }
 
-const BLOG_DATA_VERSION = '20261201_blog_style_maintenance_access_v43';
+const BLOG_DATA_VERSION = '20261202_blog_seo_memory_opt_v44';
+let cachedDefaultArticles: BlogArticle[] | null = null;
+
+function getSortedDefaultArticles(): BlogArticle[] {
+  if (!cachedDefaultArticles) {
+    cachedDefaultArticles = sortArticlesByDate(BLOG_ARTICLES, 'newest');
+  }
+  return cachedDefaultArticles;
+}
 
 export function getStoredArticles(): BlogArticle[] {
-  if (typeof window === 'undefined') return sortArticlesByDate(BLOG_ARTICLES, 'newest');
+  const sortedDefaults = getSortedDefaultArticles();
+  if (typeof window === 'undefined') return sortedDefaults;
   try {
     if (localStorage.getItem('custom_blog_articles_version') !== BLOG_DATA_VERSION) {
-      const sortedDefaults = sortArticlesByDate(BLOG_ARTICLES, 'newest');
       localStorage.setItem('custom_blog_articles_version', BLOG_DATA_VERSION);
-      localStorage.setItem('custom_blog_articles', JSON.stringify(sortedDefaults));
+      localStorage.removeItem('custom_blog_articles');
       return sortedDefaults;
     }
     const stored = localStorage.getItem('custom_blog_articles');
     if (!stored) {
-      return sortArticlesByDate(BLOG_ARTICLES, 'newest');
+      return sortedDefaults;
     }
     const rawArticles = JSON.parse(stored) as BlogArticle[];
-    if (rawArticles.length === 0) return sortArticlesByDate(BLOG_ARTICLES, 'newest');
+    if (!Array.isArray(rawArticles) || rawArticles.length === 0) return sortedDefaults;
 
-    const { merged, hasChanges } = mergeWithDefaultArticles(rawArticles);
-    if (hasChanges) {
-      localStorage.setItem('custom_blog_articles', JSON.stringify(merged));
-    }
+    const { merged } = mergeWithDefaultArticles(rawArticles);
     return merged;
   } catch (e) {
     console.error('Error parsing custom blog articles:', e);
-    return sortArticlesByDate(BLOG_ARTICLES, 'newest');
+    try {
+      localStorage.removeItem('custom_blog_articles');
+    } catch {
+      // ignore storage cleanup errors
+    }
+    return sortedDefaults;
   }
 }
 
 export function saveArticles(articles: BlogArticle[]) {
   if (typeof window === 'undefined') return;
   try {
+    localStorage.setItem('custom_blog_articles_version', BLOG_DATA_VERSION);
     localStorage.setItem('custom_blog_articles', JSON.stringify(articles));
   } catch (e) {
     console.error('Error saving blog articles to localStorage:', e);

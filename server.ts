@@ -87,10 +87,14 @@ async function startServer() {
 
   // 301 Permanent Redirects for legacy/changed URLs (Soft 404 Resolution) & Query sanitization
   app.use((req, res, next) => {
-    // 1. Sanitize query parameters like ?q={search_term_string} or empty ?q=
-    if (req.query && (req.query.q !== undefined || Object.keys(req.query).some(k => k.includes('search_term_string')))) {
-      const cleanUrl = req.path;
-      return res.redirect(301, cleanUrl);
+    // 1. Sanitize malformed/empty query parameters like ?q={search_term_string} or empty ?q=
+    if (req.query) {
+      const qVal = typeof req.query.q === 'string' ? req.query.q : '';
+      const hasPlaceholder = Object.keys(req.query).some(k => k.includes('search_term_string')) || qVal.includes('search_term_string');
+      if (hasPlaceholder || (req.query.q !== undefined && qVal.trim() === '')) {
+        const cleanUrl = req.path;
+        return res.redirect(301, cleanUrl);
+      }
     }
 
     // 2. Soft 404 / Noindex URL Redirect Map (HTTP 301 Permanent Redirect)
@@ -230,8 +234,8 @@ ${itemsXml}
     res.json({ status: 'ok', timestamp: new Date().toISOString() });
   });
 
-  // Resilient /images/* fallback serving public/images -> src/assets/images -> public/assets/images
-  app.get('/images/:filename', (req, res, next) => {
+  // Resilient image serving: /images/*, /assets/images/*, /src/assets/images/* -> public/images (single source of truth)
+  app.get(['/images/:filename', '/assets/images/:filename', '/src/assets/images/:filename'], (req, res, next) => {
     const safeName = path.basename(req.params.filename || '');
     if (!safeName) return next();
     const candidates = [
