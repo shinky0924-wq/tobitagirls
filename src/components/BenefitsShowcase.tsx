@@ -5,6 +5,7 @@
 
 import React from 'react';
 import LucideIcon from './LucideIcon';
+import WebpPicture from './WebpPicture';
 
 interface BenefitsShowcaseProps {
   onCtaclickWithData?: (data: string) => void;
@@ -211,7 +212,7 @@ export default function BenefitsShowcase({ onCtaclickWithData, onCtaclick }: Ben
           <div className="order-1 lg:order-2 lg:col-span-5">
             <div className="relative rounded-2xl sm:rounded-3xl overflow-hidden shadow-md border border-rose-200/80 group bg-zinc-900">
               <div className="aspect-16/10 sm:aspect-16/9 lg:aspect-4/3 w-full overflow-hidden">
-                <img
+                <WebpPicture
                   src="/images/tobita_benefits_treatment_1792645929324.jpg"
                   alt="飛田新地 待遇・福利厚生・完全個室寮・生活サポート"
                   className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700 ease-out"

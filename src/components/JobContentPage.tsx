@@ -8,6 +8,7 @@ import { motion, AnimatePresence } from 'motion/react';
 import LucideIcon from './LucideIcon';
 import { LINE_OFFICIAL_URL } from '../data';
 import { updatePageJsonLd } from '../utils/jsonLd';
+import WebpPicture from './WebpPicture';
 
 interface JobContentPageProps {
   onNavigateHome: () => void;
@@ -224,11 +225,13 @@ export default function JobContentPage({
             {/* Right: 実際の店舗写真（玄関・和室個室） */}
             <div className="lg:col-span-5 space-y-4">
               <div className="rounded-2xl overflow-hidden border border-[#F3E1E6] shadow-2xs bg-zinc-100 relative group">
-                <img
+                <WebpPicture
+                  pictureClassName="block w-full"
                   src="/images/tobita_street_lanterns_1788153077449.jpg"
                   alt="飛田新地の料亭玄関と提灯の灯り"
                   className="w-full h-48 sm:h-56 object-cover group-hover:scale-105 transition-transform duration-500"
                   loading="eager"
+                  fetchPriority="high"
                 />
                 <div className="absolute bottom-2.5 left-2.5 bg-black/65 backdrop-blur-xs text-white text-[11px] font-bold px-3 py-1 rounded-lg">
                   料亭の玄関（座敷・上がり框でお出迎え）
@@ -236,7 +239,8 @@ export default function JobContentPage({
               </div>
 
               <div className="rounded-2xl overflow-hidden border border-[#F3E1E6] shadow-2xs bg-zinc-100 relative group">
-                <img
+                <WebpPicture
+                  pictureClassName="block w-full"
                   src="/images/tobita_luxury_room_1788153103866.jpg"
                   alt="清潔感のある和室の個室客室"
                   className="w-full h-44 sm:h-48 object-cover group-hover:scale-105 transition-transform duration-500"

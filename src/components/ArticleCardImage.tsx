@@ -1,5 +1,6 @@
 import { useState, useEffect, memo, FC } from 'react';
 import { BookOpen } from 'lucide-react';
+import { getWebpUrlIfAvailable } from '../utils/webpManifest';
 
 interface ArticleCardImageProps {
   src?: string;
@@ -59,19 +60,25 @@ export const ArticleCardImage: FC<ArticleCardImageProps> = memo(({
     );
   }
 
+  const webpSrc = getWebpUrlIfAvailable(imgSrc);
+
   return (
     <div className={`relative w-full h-full overflow-hidden bg-[#FAF4F6] flex items-center justify-center ${className}`}>
-      <img
-        src={imgSrc}
-        alt={alt}
-        loading="lazy"
-        decoding="async"
-        referrerPolicy="no-referrer"
-        onError={handleError}
-        className={`w-full h-full object-cover transition-transform duration-300 ${
-          !isDetailHero ? 'group-hover:scale-[1.02]' : ''
-        }`}
-      />
+      <picture className="w-full h-full block">
+        {webpSrc && <source srcSet={webpSrc} type="image/webp" />}
+        <img
+          src={imgSrc}
+          alt={alt}
+          loading={isDetailHero ? 'eager' : 'lazy'}
+          fetchPriority={isDetailHero ? 'high' : undefined}
+          decoding="async"
+          referrerPolicy="no-referrer"
+          onError={handleError}
+          className={`w-full h-full object-cover transition-transform duration-300 ${
+            !isDetailHero ? 'group-hover:scale-[1.02]' : ''
+          }`}
+        />
+      </picture>
     </div>
   );
 });

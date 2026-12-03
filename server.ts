@@ -1,7 +1,9 @@
 import express from 'express';
+import http from 'http';
 import path from 'path';
 import fs from 'fs';
-import { createServer as createViteServer } from 'vite';
+import zlib from 'zlib';
+import { createServer as createViteServer, type ViteDevServer } from 'vite';
 import { GoogleGenAI } from '@google/genai';
 import { injectSeoMetadata } from './src/seoHelper';
 import { renderRouteMarkdown } from './src/markdownRenderer';
@@ -84,6 +86,139 @@ async function startServer() {
   const PORT = !Number.isNaN(cliPort) ? cliPort : (process.env.PORT ? parseInt(process.env.PORT, 10) : 3000);
 
   app.use(express.json({ limit: '50mb' }));
+
+  // Built-in HTTP Brotli / Gzip response compression (zero extra dependencies)
+  const COMPRESSIBLE_MIME_RE = /^(text\/(?!event-stream)|application\/(javascript|json|xml|rss\+xml|xhtml\+xml)|image\/svg\+xml)/i;
+  app.use((req, res, next) => {
+    if (
+      req.method === 'HEAD' ||
+      req.path.startsWith('/@') ||
+      req.path.startsWith('/node_modules/') ||
+      req.path === '/__vite_ping'
+    ) {
+      return next();
+    }
+
+    const acceptEncoding = String(req.headers['accept-encoding'] || '');
+    const encoding: 'br' | 'gzip' | null = /\bbr\b/i.test(acceptEncoding)
+      ? 'br'
+      : /\bgzip\b/i.test(acceptEncoding)
+      ? 'gzip'
+      : null;
+
+    if (!encoding) {
+      return next();
+    }
+
+    const origWriteHead = res.writeHead.bind(res);
+    const origWrite = res.write.bind(res);
+    const origEnd = res.end.bind(res);
+    let mode: 'pending' | 'compress' | 'passthrough' = 'pending';
+    const chunks: Buffer[] = [];
+
+    const decideMode = () => {
+      if (mode !== 'pending') return mode;
+      const contentType = String(res.getHeader('Content-Type') || '');
+      const alreadyEncoded = Boolean(res.getHeader('Content-Encoding'));
+      const statusCode = res.statusCode;
+      if (
+        alreadyEncoded ||
+        statusCode < 200 ||
+        statusCode === 204 ||
+        statusCode === 304 ||
+        !COMPRESSIBLE_MIME_RE.test(contentType)
+      ) {
+        mode = 'passthrough';
+      } else {
+        mode = 'compress';
+        // Remove Content-Length while buffering so Node does not assert mismatch
+        res.removeHeader('Content-Length');
+      }
+      return mode;
+    };
+
+    (res as any).writeHead = (statusCode: number, statusMessageOrHeaders?: any, maybeHeaders?: any) => {
+      res.statusCode = statusCode;
+      const hdrs = typeof statusMessageOrHeaders === 'object' ? statusMessageOrHeaders : maybeHeaders;
+      if (hdrs && typeof hdrs === 'object') {
+        for (const [k, v] of Object.entries(hdrs)) {
+          if (v !== undefined) res.setHeader(k, v as any);
+        }
+      }
+      if (decideMode() === 'passthrough') {
+        return origWriteHead(statusCode, statusMessageOrHeaders, maybeHeaders);
+      }
+      return res;
+    };
+
+    (res as any).write = (chunk: any, enc?: any, cb?: any) => {
+      if (decideMode() === 'passthrough') {
+        return origWrite(chunk, enc, cb);
+      }
+      if (chunk !== undefined && chunk !== null) {
+        chunks.push(Buffer.isBuffer(chunk) ? chunk : Buffer.from(String(chunk), typeof enc === 'string' ? (enc as BufferEncoding) : 'utf-8'));
+      }
+      if (typeof enc === 'function') enc();
+      else if (typeof cb === 'function') cb();
+      return true;
+    };
+
+    (res as any).end = (chunk?: any, enc?: any, cb?: any) => {
+      const callback = typeof chunk === 'function' ? chunk : typeof enc === 'function' ? enc : cb;
+      if (decideMode() === 'passthrough') {
+        return origEnd(chunk, enc, cb);
+      }
+      if (chunk !== undefined && chunk !== null && typeof chunk !== 'function') {
+        chunks.push(Buffer.isBuffer(chunk) ? chunk : Buffer.from(String(chunk), typeof enc === 'string' ? (enc as BufferEncoding) : 'utf-8'));
+      }
+      const rawBuffer = Buffer.concat(chunks);
+
+      // Preserve existing Vary header and append Accept-Encoding
+      const existingVary = String(res.getHeader('Vary') || '');
+      if (!/\baccept-encoding\b/i.test(existingVary)) {
+        res.setHeader('Vary', existingVary ? `${existingVary}, Accept-Encoding` : 'Accept-Encoding');
+      }
+
+      const flushResponse = (payload: Buffer) => {
+        res.writeHead = origWriteHead;
+        res.write = origWrite;
+        res.end = origEnd;
+        return origEnd(payload, callback);
+      };
+
+      if (rawBuffer.length < 1024) {
+        res.setHeader('Content-Length', String(rawBuffer.length));
+        return flushResponse(rawBuffer);
+      }
+
+      const finishCompressed = (err: Error | null, compressed: Buffer) => {
+        if (err || !compressed || compressed.length >= rawBuffer.length) {
+          res.setHeader('Content-Length', String(rawBuffer.length));
+          return flushResponse(rawBuffer);
+        }
+        const etag = res.getHeader('ETag');
+        if (typeof etag === 'string' && !etag.startsWith('W/')) {
+          res.setHeader('ETag', `W/${etag}`);
+        }
+        res.setHeader('Content-Encoding', encoding);
+        res.setHeader('Content-Length', String(compressed.length));
+        return flushResponse(compressed);
+      };
+
+      if (encoding === 'br') {
+        zlib.brotliCompress(
+          rawBuffer,
+          { params: { [zlib.constants.BROTLI_PARAM_QUALITY]: 4 } },
+          finishCompressed
+        );
+      } else {
+        zlib.gzip(rawBuffer, { level: 6 }, finishCompressed);
+      }
+      return res;
+    };
+
+    next();
+  });
 
   // 301 Permanent Redirects for legacy/changed URLs (Soft 404 Resolution) & Query sanitization
   app.use((req, res, next) => {
@@ -245,6 +380,7 @@ ${itemsXml}
     ];
     for (const filePath of candidates) {
       if (fs.existsSync(filePath) && fs.statSync(filePath).isFile()) {
+        res.setHeader('Cache-Control', 'public, max-age=2592000, stale-while-revalidate=86400');
         return res.sendFile(filePath);
       }
     }
@@ -447,12 +583,19 @@ ${customTopic ? `【指定テーマ】: ${customTopic}` : ''}
     }
   };
 
+  const httpServer = http.createServer(app);
+  let viteServer: ViteDevServer | null = null;
+
   // Vite middleware & dynamic SSR SEO HTML serving
   if (process.env.NODE_ENV !== 'production') {
     const vite = await createViteServer({
-      server: { middlewareMode: true },
+      server: {
+        middlewareMode: true,
+        hmr: process.env.DISABLE_HMR === 'true' ? false : { server: httpServer },
+      },
       appType: 'custom',
     });
+    viteServer = vite;
     app.use(vite.middlewares);
 
     app.use('*', async (req, res, next) => {
@@ -465,7 +608,10 @@ ${customTopic ? `【指定テーマ】: ${customTopic}` : ''}
         const indexPath = path.join(process.cwd(), 'index.html');
         let template = fs.readFileSync(indexPath, 'utf-8');
         template = await vite.transformIndexHtml(url, template);
-        const { html, status } = injectSeoMetadata(template, url);
+        const { html, status, redirectTo } = injectSeoMetadata(template, url);
+        if (status === 301 && redirectTo) {
+          return res.redirect(301, redirectTo);
+        }
         if (status === 404) {
           res.setHeader('X-Robots-Tag', 'noindex, nofollow');
         } else {
@@ -479,7 +625,23 @@ ${customTopic ? `【指定テーマ】: ${customTopic}` : ''}
     });
   } else {
     const distPath = path.join(process.cwd(), 'dist');
-    app.use(express.static(distPath, { index: false }));
+    app.use(
+      express.static(distPath, {
+        index: false,
+        setHeaders: (res, filePath) => {
+          const normalized = filePath.replace(/\\/g, '/');
+          if (normalized.includes('/assets/') && /\.(js|css|mjs)$/i.test(normalized)) {
+            res.setHeader('Cache-Control', 'public, max-age=31536000, immutable');
+          } else if (/\.(webp|png|jpe?g|gif|svg|ico|woff2?|avif)$/i.test(normalized)) {
+            res.setHeader('Cache-Control', 'public, max-age=2592000, stale-while-revalidate=86400');
+          } else if (/\.(xml|txt|md|json)$/i.test(normalized)) {
+            res.setHeader('Cache-Control', 'public, max-age=3600, stale-while-revalidate=86400');
+          } else if (/\.html$/i.test(normalized)) {
+            res.setHeader('Cache-Control', 'public, max-age=300, must-revalidate');
+          }
+        },
+      })
+    );
     app.get('*', (req, res) => {
       try {
         const cleanPath = req.path.replace(/\/$/, '') || '/';
@@ -489,14 +651,17 @@ ${customTopic ? `【指定テーマ】: ${customTopic}` : ''}
 
         if (cleanPath === '/' && fs.existsSync(indexPath)) {
           setMarkdownAlternateHeader(res, '/', 200);
+          res.setHeader('Cache-Control', 'public, max-age=300, must-revalidate');
           return res.status(200).sendFile(indexPath);
         }
         if (cleanPath !== '/' && fs.existsSync(nestedIndex)) {
           setMarkdownAlternateHeader(res, cleanPath, 200);
+          res.setHeader('Cache-Control', 'public, max-age=300, must-revalidate');
           return res.status(200).sendFile(nestedIndex);
         }
         if (cleanPath !== '/' && fs.existsSync(directHtml)) {
           setMarkdownAlternateHeader(res, cleanPath, 200);
+          res.setHeader('Cache-Control', 'public, max-age=300, must-revalidate');
           return res.status(200).sendFile(directHtml);
         }
 
@@ -504,11 +669,15 @@ ${customTopic ? `【指定テーマ】: ${customTopic}` : ''}
           return res.status(404).send('Not Found');
         }
         const template = fs.readFileSync(indexPath, 'utf-8');
-        const { html, status } = injectSeoMetadata(template, req.originalUrl);
+        const { html, status, redirectTo } = injectSeoMetadata(template, req.originalUrl);
+        if (status === 301 && redirectTo) {
+          return res.redirect(301, redirectTo);
+        }
         if (status === 404) {
           res.setHeader('X-Robots-Tag', 'noindex, nofollow');
         } else {
           setMarkdownAlternateHeader(res, req.path, status);
+          res.setHeader('Cache-Control', 'public, max-age=300, must-revalidate');
         }
         res.status(status).set({ 'Content-Type': 'text/html; charset=utf-8' }).send(html);
       } catch (e) {
@@ -518,9 +687,22 @@ ${customTopic ? `【指定テーマ】: ${customTopic}` : ''}
     });
   }
 
-  app.listen(PORT, '0.0.0.0', () => {
+  httpServer.listen(PORT, '0.0.0.0', () => {
     console.log(`Server running on http://localhost:${PORT}`);
   });
+
+  const shutdown = () => {
+    httpServer.close(() => {
+      if (viteServer) {
+        viteServer.close().finally(() => process.exit(0));
+      } else {
+        process.exit(0);
+      }
+    });
+    setTimeout(() => process.exit(0), 2000).unref();
+  };
+  process.once('SIGTERM', shutdown);
+  process.once('SIGINT', shutdown);
 }
 
 export { injectSeoMetadata };

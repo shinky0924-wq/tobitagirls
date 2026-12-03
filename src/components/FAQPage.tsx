@@ -6,6 +6,7 @@
 import React, { useState, useMemo, useEffect, useCallback } from 'react';
 import { motion, AnimatePresence } from 'motion/react';
 import LucideIcon from './LucideIcon';
+import WebpPicture from './WebpPicture';
 import {
   FAQ100Item,
   FAQ12Category,
@@ -727,11 +728,12 @@ export default function FAQPage({
               <div className="order-1 lg:order-2 lg:col-span-5">
                 <div className="rounded-2xl overflow-hidden border border-[#F0E5E9] bg-[#FFF9FB]">
                   <div className="aspect-[4/3] w-full overflow-hidden">
-                    <img
+                    <WebpPicture
                       src="/images/tobita_beginner_support_1788153037569.jpg"
                       alt="飛田新地の求人に関する事前相談と案内イメージ"
                       className="w-full h-full object-cover"
                       loading="eager"
+                      fetchPriority="high"
                       referrerPolicy="no-referrer"
                       onError={e => {
                         const target = e.currentTarget;
@@ -762,7 +764,7 @@ export default function FAQPage({
                 {
                   num: 'POINT 02',
                   title: '12カテゴリー別・キーワード検索可',
-                  desc: '全129問をテーマ別・気になる単語からすぐ検索'
+                  desc: '全142問をテーマ別・気になる単語からすぐ検索'
                 },
                 {
                   num: 'POINT 03',

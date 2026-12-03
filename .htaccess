@@ -30,6 +30,10 @@
   RewriteRule ^compare/age-20s/?$ /compare/20s [R=301,L]
   RewriteRule ^compare/age-30s/?$ /compare/30s [R=301,L]
   RewriteRule ^compare/age-40s/?$ /compare/40s [R=301,L]
+  RewriteRule ^faq/dorm/?$ /faq/environment [R=301,L]
+  RewriteRule ^faq/leaving/?$ /faq/support [R=301,L]
+  RewriteRule ^faq/recruit/?$ /faq/interview [R=301,L]
+  RewriteRule ^faq/wwork/?$ /faq/sidejob [R=301,L]
 
   RewriteRule ^index\.html$ - [L]
   RewriteCond %{REQUEST_FILENAME} !-f

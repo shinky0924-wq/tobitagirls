@@ -1,6 +1,6 @@
 import fs from 'fs';
 import path from 'path';
-import { injectSeoMetadata } from '../src/seoHelper';
+import { injectSeoMetadata, getNoindexArticleRedirectPath } from '../src/seoHelper';
 import { renderRouteMarkdown } from '../src/markdownRenderer';
 import { COMPARE_SUBPAGES, LEGACY_COMPARE_SLUG_REDIRECTS } from '../src/data/compareGuides';
 
@@ -71,9 +71,39 @@ async function runPrerender() {
   emitMarkdown('/', 'index.md');
   count++;
 
-  // 2. Pre-render every blog article (including noindex articles so crawlers see <meta name="robots" content="noindex, follow">)
+  // 2. Pre-render indexable blog articles; consolidate retired noindex articles into 301 redirects to canonical pillar pages
+  const noindexRedirects: string[] = [];
+  const htaccessNoindexRules: string[] = [];
+  const noindexMapPath = path.join(process.cwd(), 'data', 'noindexRedirects.json');
+  if (fs.existsSync(noindexMapPath)) {
+    try {
+      const noindexMap = JSON.parse(fs.readFileSync(noindexMapPath, 'utf-8')) as Record<string, string>;
+      for (const [slug, dest] of Object.entries(noindexMap)) {
+        noindexRedirects.push(`/blog/${slug} ${dest} 301`);
+        noindexRedirects.push(`/blog/${slug}/ ${dest} 301`);
+        htaccessNoindexRules.push(`  RewriteRule ^blog/${slug}/?$ ${dest} [R=301,L]`);
+        const staleHtml = path.join(distDir, 'blog', `${slug}.html`);
+        const staleMd = path.join(distDir, 'blog', `${slug}.md`);
+        if (fs.existsSync(staleHtml)) fs.rmSync(staleHtml, { force: true });
+        if (fs.existsSync(staleMd)) fs.rmSync(staleMd, { force: true });
+      }
+    } catch (e) {
+      console.error('Failed to read noindexRedirects.json:', e);
+    }
+  }
   for (const article of articles) {
     if (!article.slug) continue;
+    if (article.seoNoindex) {
+      const dest = getNoindexArticleRedirectPath(article.category);
+      noindexRedirects.push(`/blog/${article.slug} ${dest} 301`);
+      noindexRedirects.push(`/blog/${article.slug}/ ${dest} 301`);
+      htaccessNoindexRules.push(`  RewriteRule ^blog/${article.slug}/?$ ${dest} [R=301,L]`);
+      const staleHtml = path.join(distDir, 'blog', `${article.slug}.html`);
+      const staleMd = path.join(distDir, 'blog', `${article.slug}.md`);
+      if (fs.existsSync(staleHtml)) fs.rmSync(staleHtml, { force: true });
+      if (fs.existsSync(staleMd)) fs.rmSync(staleMd, { force: true });
+      continue;
+    }
     emitStaticRoute(`/blog/${article.slug}`, path.join('blog', `${article.slug}.html`), path.join('blog', `${article.slug}.md`));
   }
 
@@ -91,10 +121,25 @@ async function runPrerender() {
     'qualification', 'beginner', 'experienced', 'job',
     'salary', 'hours', 'interview', 'privacy',
     'environment', 'access', 'sidejob', 'support',
-    'recruit', 'dorm', 'wwork', 'leaving'
   ];
   for (const cat of faqCategories) {
     emitStaticRoute(`/faq/${cat}`, path.join('faq', `${cat}.html`), path.join('faq', `${cat}.md`));
+  }
+
+  const legacyFaqAliasRedirects: Record<string, string> = {
+    dorm: '/faq/environment',
+    leaving: '/faq/support',
+    recruit: '/faq/interview',
+    wwork: '/faq/sidejob',
+  };
+  for (const [alias, dest] of Object.entries(legacyFaqAliasRedirects)) {
+    noindexRedirects.push(`/faq/${alias} ${dest} 301`);
+    noindexRedirects.push(`/faq/${alias}/ ${dest} 301`);
+    htaccessNoindexRules.push(`  RewriteRule ^faq/${alias}/?$ ${dest} [R=301,L]`);
+    const staleHtml = path.join(distDir, 'faq', `${alias}.html`);
+    const staleMd = path.join(distDir, 'faq', `${alias}.md`);
+    if (fs.existsSync(staleHtml)) fs.rmSync(staleHtml, { force: true });
+    if (fs.existsSync(staleMd)) fs.rmSync(staleMd, { force: true });
   }
 
   // 6. Pre-render Site Compare, Compare Main & all 27 Subpages
@@ -159,18 +204,29 @@ async function runPrerender() {
     if (fallbackIdx !== -1) {
       const merged = [
         ...lines.slice(0, fallbackIdx),
+        '# Consolidate retired noindex articles to canonical pillar guides (301)',
+        ...noindexRedirects,
         '# Canonicalize trailing slashes to non-trailing-slash URLs',
         ...trailingSlashRedirects,
         ...lines.slice(fallbackIdx),
       ].join('\n');
       fs.writeFileSync(path.join(distDir, '_redirects'), merged, 'utf-8');
     } else {
-      fs.writeFileSync(path.join(distDir, '_redirects'), `${rawRedirects.trim()}\n${trailingSlashRedirects.join('\n')}\n`, 'utf-8');
+      fs.writeFileSync(path.join(distDir, '_redirects'), `${rawRedirects.trim()}\n${noindexRedirects.join('\n')}\n${trailingSlashRedirects.join('\n')}\n`, 'utf-8');
     }
   }
   const rootHtaccess = path.join(process.cwd(), '.htaccess');
   if (fs.existsSync(rootHtaccess)) {
-    fs.copyFileSync(rootHtaccess, path.join(distDir, '.htaccess'));
+    const rawHtaccess = fs.readFileSync(rootHtaccess, 'utf-8');
+    if (htaccessNoindexRules.length > 0 && rawHtaccess.includes('RewriteRule ^index\\.html$ - [L]')) {
+      const mergedHtaccess = rawHtaccess.replace(
+        '  RewriteRule ^index\\.html$ - [L]',
+        `  # Consolidate retired noindex articles to canonical pillar guides (301)\n${htaccessNoindexRules.join('\n')}\n\n  RewriteRule ^index\\.html$ - [L]`
+      );
+      fs.writeFileSync(path.join(distDir, '.htaccess'), mergedHtaccess, 'utf-8');
+    } else {
+      fs.copyFileSync(rootHtaccess, path.join(distDir, '.htaccess'));
+    }
   }
 
   // 10. Ensure sitemap, robots, RSS feed, and llms files in dist

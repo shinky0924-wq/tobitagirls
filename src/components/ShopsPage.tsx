@@ -8,6 +8,7 @@ import { motion, AnimatePresence } from 'motion/react';
 import LucideIcon from './LucideIcon';
 import { LINE_OFFICIAL_URL } from '../data';
 import { updatePageJsonLd } from '../utils/jsonLd';
+import WebpPicture from './WebpPicture';
 
 interface ShopsPageProps {
   onNavigateHome: () => void;
@@ -505,10 +506,12 @@ export default function ShopsPage({
               {/* スマホ用メイン画像（見出し・サブコピーの後、CTAの前） */}
               <div className="lg:hidden space-y-2">
                 <div className="rounded-2xl overflow-hidden border border-[#F0E4E9] bg-[#FFF8FA] aspect-4/3">
-                  <img
+                  <WebpPicture
                     src={HERO_IMG}
                     alt="清潔感のある伝統的な和風料亭街並みと温かな灯りのイメージ"
                     className="w-full h-full object-cover"
+                    loading="eager"
+                    fetchPriority="high"
                     referrerPolicy="no-referrer"
                     onError={(e) => {
                       const t = e.currentTarget;
@@ -572,10 +575,12 @@ export default function ShopsPage({
             {/* PC用メイン画像 */}
             <div className="hidden lg:flex lg:col-span-5 flex-col gap-2">
               <div className="rounded-2xl overflow-hidden border border-[#F0E4E9] bg-[#FFF8FA] aspect-4/3">
-                <img
+                <WebpPicture
                   src={HERO_IMG}
                   alt="清潔感のある伝統的な和風料亭街並みと温かな灯りのイメージ"
                   className="w-full h-full object-cover"
+                  loading="eager"
+                  fetchPriority="high"
                   referrerPolicy="no-referrer"
                   onError={(e) => {
                     const t = e.currentTarget;
@@ -906,7 +911,7 @@ export default function ShopsPage({
             <div className="lg:col-span-5 space-y-5">
               <div className="space-y-2">
                 <div className="rounded-2xl overflow-hidden border border-[#F0E4E9] bg-[#FFF8FA] aspect-4/3">
-                  <img
+                  <WebpPicture
                     src={MATCHING_IMG}
                     alt="明るい室内でスマートフォンと手帳を見ながら自分に合ったお店や条件を比較検討する女性"
                     loading="lazy"
@@ -1050,7 +1055,7 @@ export default function ShopsPage({
 
             <div className="lg:col-span-5">
               <div className="rounded-2xl overflow-hidden border border-[#F0E4E9] bg-[#FFF8FA] aspect-4/3">
-                <img
+                <WebpPicture
                   src={CHECKLIST_IMG}
                   alt="手帳とペン、スマートフォンを用意して面接前の質問事項を整理するイメージ"
                   loading="lazy"
@@ -1157,7 +1162,7 @@ export default function ShopsPage({
               >
                 <div>
                   <div className="aspect-4/3 w-full overflow-hidden border-b border-[#F0E4E9] bg-white">
-                    <img
+                    <WebpPicture
                       src={col.image}
                       alt={col.imageAlt}
                       loading="lazy"

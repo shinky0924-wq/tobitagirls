@@ -7,8 +7,9 @@ import { useState, useEffect } from 'react';
 import { motion, AnimatePresence } from 'motion/react';
 import LucideIcon from './LucideIcon';
 import { LINE_OFFICIAL_URL } from '../data';
-import { BLOG_ARTICLES } from '../blogData';
+import { BLOG_ARTICLE_SUMMARIES as BLOG_ARTICLES } from '../blogSummaryData';
 import { updatePageJsonLd } from '../utils/jsonLd';
+import WebpPicture from './WebpPicture';
 
 interface BeginnerPageProps {
   onNavigateHome: () => void;
@@ -233,11 +234,13 @@ export default function BeginnerPage({
               {/* スマホ表示用：写真（スマホではコピーの直下に配置） */}
               <div className="lg:hidden my-4">
                 <div className="relative rounded-2xl overflow-hidden border border-[#F0E5EA] bg-[#FFF9FB] shadow-xs">
-                  <img
+                  <WebpPicture
+                    pictureClassName="block w-full"
                     src="/images/tobita_beginner_support_1788153037569.jpg"
                     alt="女性スタッフが相談に対応している様子"
                     className="w-full h-[220px] object-cover"
                     loading="eager"
+                    fetchPriority="high"
                   />
                   <div className="p-3 bg-white/95 border-t border-[#F0E5EA] text-[12px] text-[#85818A] flex items-center gap-1.5">
                     <LucideIcon name="HeartHandshake" size={14} className="text-[#D94B7A] shrink-0" />
@@ -301,11 +304,13 @@ export default function BeginnerPage({
             {/* 右側（PC用：落ち着いた相談風景写真） */}
             <div className="hidden lg:block lg:col-span-5">
               <div className="relative rounded-3xl overflow-hidden border border-[#F0E5EA] bg-[#FFF9FB] shadow-xs">
-                <img
+                <WebpPicture
+                  pictureClassName="block w-full"
                   src="/images/tobita_beginner_support_1788153037569.jpg"
                   alt="実際の女性スタッフによる落ち着いた相談風景"
                   className="w-full h-[360px] object-cover"
                   loading="eager"
+                  fetchPriority="high"
                 />
                 <div className="p-3.5 bg-white border-t border-[#F0E5EA] text-xs text-[#85818A] flex items-center gap-2">
                   <LucideIcon name="HeartHandshake" size={16} className="text-[#D94B7A] shrink-0" />

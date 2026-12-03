@@ -5,6 +5,7 @@
 
 import LucideIcon from './LucideIcon';
 import { LINE_OFFICIAL_URL } from '../data';
+import WebpPicture from './WebpPicture';
 
 interface EnvironmentGallerySectionProps {
   onNavigatePath?: (path: string) => void;
@@ -117,7 +118,7 @@ export default function EnvironmentGallerySection(_props: EnvironmentGallerySect
               className="group bg-surface rounded-2xl border border-outline-variant overflow-hidden flex flex-col shadow-2xs hover:shadow-md hover:border-primary/35 transition-all duration-300"
             >
               <div className="relative aspect-video w-full overflow-hidden bg-surface-container-low border-b border-outline-variant/80">
-                <img
+                <WebpPicture
                   src={space.imageUrl}
                   alt={space.imageAlt}
                   className="w-full h-full object-cover group-hover:scale-[1.03] transition-transform duration-500"

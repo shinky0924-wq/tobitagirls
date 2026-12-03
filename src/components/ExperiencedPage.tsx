@@ -8,6 +8,7 @@ import { motion, AnimatePresence } from 'motion/react';
 import LucideIcon from './LucideIcon';
 import { LINE_OFFICIAL_URL } from '../data';
 import { updatePageJsonLd } from '../utils/jsonLd';
+import WebpPicture from './WebpPicture';
 
 interface ExperiencedPageProps {
   onNavigateHome: () => void;
@@ -242,11 +243,12 @@ export default function ExperiencedPage({
               <div className="rounded-2xl overflow-hidden border border-[#F0DCE4] bg-[#FFF0F5]">
                 {!heroImgFailed ? (
                   <div className="aspect-4/3 w-full overflow-hidden">
-                    <img
+                    <WebpPicture
                       src={HERO_IMAGE}
                       alt="和モダンの落ち着いた室内で微笑む大人の女性"
                       referrerPolicy="no-referrer"
                       loading="eager"
+                      fetchPriority="high"
                       onError={(e) => {
                         const target = e.currentTarget;
                         if (!target.dataset.triedFallback) {
@@ -672,7 +674,7 @@ export default function ExperiencedPage({
               <div className="rounded-xl overflow-hidden border border-[#F0DCE4] bg-white">
                 {!waitingImgFailed ? (
                   <div className="aspect-4/3 w-full overflow-hidden">
-                    <img
+                    <WebpPicture
                       src={WAITING_ROOM_IMAGE}
                       alt="清潔感のある和モダンな待機・パウダールームのイメージ"
                       referrerPolicy="no-referrer"
@@ -1043,7 +1045,7 @@ export default function ExperiencedPage({
               >
                 <div>
                   <div className="aspect-4/3 w-full overflow-hidden bg-[#FFF0F5]">
-                    <img
+                    <WebpPicture
                       src={article.image}
                       alt={article.title}
                       referrerPolicy="no-referrer"

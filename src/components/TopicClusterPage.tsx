@@ -6,7 +6,7 @@
 import { useState, useEffect, Suspense } from 'react';
 import LucideIcon from './LucideIcon';
 import { TOPIC_CLUSTERS, ALL_CLUSTER_NODES, TopicClusterData } from '../topicClusterData';
-import { BLOG_ARTICLES } from '../blogData';
+import { BLOG_ARTICLE_SUMMARIES as BLOG_ARTICLES } from '../blogSummaryData';
 import JobDetails from './JobDetails';
 import BenefitsShowcase from './BenefitsShowcase';
 import SalaryCalculator from './SalaryCalculator';
@@ -23,6 +23,7 @@ import { getStoredSiteContent } from '../siteContent';
 import { LINE_OFFICIAL_URL } from '../data';
 import { updatePageJsonLd } from '../utils/jsonLd';
 import { FAQ_LAST_UPDATED_ISO } from '../faq100Data';
+import { getWebpUrlIfAvailable } from '../utils/webpManifest';
 
 interface TopicClusterPageProps {
   topicId: string;
@@ -399,16 +400,23 @@ export default function TopicClusterPage({
               <div className="order-1 lg:order-2 lg:col-span-5">
                 <div className="relative rounded-2xl sm:rounded-3xl overflow-hidden shadow-xs border border-[#F0E5EA] bg-[#FFF9FB]">
                   <div className="aspect-[4/3] w-full overflow-hidden">
-                    <img
-                      src={data.heroImage}
-                      alt={`${data.title} - 飛田新地求人公式ガイド`}
-                      className="w-full h-full object-cover"
-                      loading="eager"
-                      onError={(e) => {
-                        const target = e.currentTarget;
-                        target.src = '/images/tobita_dream_hero_banner_v2.jpg';
-                      }}
-                    />
+                    <picture className="w-full h-full block">
+                      {getWebpUrlIfAvailable(data.heroImage) && (
+                        <source srcSet={getWebpUrlIfAvailable(data.heroImage)!} type="image/webp" />
+                      )}
+                      <img
+                        src={data.heroImage}
+                        alt={`${data.title} - 飛田新地求人公式ガイド`}
+                        className="w-full h-full object-cover"
+                        loading="eager"
+                        fetchPriority="high"
+                        decoding="async"
+                        onError={(e) => {
+                          const target = e.currentTarget;
+                          target.src = '/images/tobita_dream_hero_banner_v2.jpg';
+                        }}
+                      />
+                    </picture>
                   </div>
                   <div className="p-3 bg-white border-t border-[#F0E5EA] text-[11px] text-[#85818A] flex items-center justify-between">
                     <span className="flex items-center gap-1">
@@ -645,7 +653,7 @@ export default function TopicClusterPage({
               }}
               className="text-xs font-bold text-[#D94B7A] hover:underline flex items-center gap-1 cursor-pointer"
             >
-              <span>よくある質問（全129問）を見る</span>
+              <span>よくある質問（全142問）を見る</span>
               <LucideIcon name="ChevronRight" size={14} />
             </a>
           </div>
@@ -697,7 +705,7 @@ export default function TopicClusterPage({
               }}
               className="text-xs font-bold text-[#D94B7A] hover:underline inline-flex items-center gap-1 cursor-pointer"
             >
-              <span>もっと疑問を解消したい方はこちら（FAQ全129問一覧へ）</span>
+              <span>もっと疑問を解消したい方はこちら（FAQ全142問一覧へ）</span>
               <LucideIcon name="ChevronRight" size={14} />
             </a>
           </div>

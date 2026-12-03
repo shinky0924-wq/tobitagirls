@@ -5,6 +5,7 @@
 
 import { LINE_OFFICIAL_URL } from '../data';
 import LucideIcon from './LucideIcon';
+import WebpPicture from './WebpPicture';
 
 const CAMPAIGN_IMAGE_SRC = '/images/yearend_campaign_gift_1795443786077.jpg';
 
@@ -80,11 +81,11 @@ export default function YearEndCampaignSection() {
             <div className="lg:col-span-6 space-y-3">
               <div className="relative bg-gradient-to-br from-[#FFF4F8] to-[#FFF9EE] p-2 sm:p-2.5 rounded-2xl border border-[#F3D1DE]">
                 <div className="aspect-[16/9] w-full overflow-hidden rounded-xl bg-[#FDF2F6]">
-                  <img
+                  <WebpPicture
                     src={CAMPAIGN_IMAGE_SRC}
                     alt="年末年始の入店祝い金10万円プレゼントキャンペーンのピンクとゴールドのギフトイメージ"
                     className="w-full h-full object-cover object-center"
-                    loading="eager"
+                    loading="lazy"
                     decoding="async"
                     width={1376}
                     height={768}

@@ -57,7 +57,7 @@ const staticRoutes = [
   { path: '/compare/student', priority: '0.85', freq: 'weekly', lastmod: STABLE_UPDATED_LASTMOD, img: '/images/tobita_wwork_privacy_1788153051081.jpg', title: '【学生向け（20歳以上）】飛田新地のバイト事情' },
   { path: '/compare/office-worker', priority: '0.85', freq: 'weekly', lastmod: STABLE_UPDATED_LASTMOD, img: '/images/tobita_wwork_privacy_1788153051081.jpg', title: '【会社員・OLのWワーク】飛田新地の副業対策' },
   { path: '/compare/housewife', priority: '0.85', freq: 'weekly', lastmod: STABLE_UPDATED_LASTMOD, img: '/images/tobita_wwork_privacy_1788153051081.jpg', title: '【主婦向け】飛田新地の昼間シフト' },
-  { path: '/faq', priority: '0.85', freq: 'weekly', lastmod: STABLE_UPDATED_LASTMOD, img: '/images/col_beginner_guide_art_1787803245812.jpg', title: '飛田新地のよくある質問｜全129問' },
+  { path: '/faq', priority: '0.85', freq: 'weekly', lastmod: STABLE_UPDATED_LASTMOD, img: '/images/col_beginner_guide_art_1787803245812.jpg', title: '飛田新地のよくある質問｜全142問' },
   { path: '/faq/qualification', priority: '0.75', freq: 'weekly', lastmod: STABLE_UPDATED_LASTMOD, img: '/images/col_beginner_guide_art_1787803245812.jpg', title: '応募条件・年齢・資格に関するFAQ' },
   { path: '/faq/beginner', priority: '0.75', freq: 'weekly', lastmod: STABLE_UPDATED_LASTMOD, img: '/images/col_beginner_guide_art_1787803245812.jpg', title: '未経験・初心者向けFAQ' },
   { path: '/faq/experienced', priority: '0.75', freq: 'weekly', lastmod: DEFAULT_STATIC_LASTMOD, img: '/images/col_beginner_guide_art_1787803245812.jpg', title: '経験者・移籍・他業種比較FAQ' },

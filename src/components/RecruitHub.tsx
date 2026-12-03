@@ -6,6 +6,7 @@
 import { useState, useEffect } from 'react';
 import { motion } from 'motion/react';
 import LucideIcon from './LucideIcon';
+import WebpPicture from './WebpPicture';
 
 interface RecruitHubProps {
   onScrollToSection: (sectionId: string) => void;
@@ -320,8 +321,8 @@ export default function RecruitHub({
       bannerHeadline: "応募前の疑問を解決！",
       bannerSubtext: "よくある質問",
       questionTitle: "よくある質問｜応募前の不安を解消するQ&A",
-      tagline: "全129問・12カテゴリー体系化Q&A",
-      badge: "全129問",
+      tagline: "全142問・12カテゴリー体系化Q&A",
+      badge: "全142問",
       icon: "HelpCircle",
       image: "/images/cat_11_faq_1794165006079.jpg",
       summary: "応募前によく寄せられる質問や気になる疑問について回答をまとめています。体調管理や年齢層など、直接聞きづらい不安も事前に確認できます。",
@@ -478,7 +479,7 @@ export default function RecruitHub({
                   title={`「${cat.title}」の解説を見る`}
                 >
                   {/* 背景写真素材（明るいベージュ・アイボリー系） */}
-                  <img
+                  <WebpPicture
                     src={cat.image}
                     alt={`${cat.title}の背景写真`}
                     className="w-full h-full object-cover group-hover/banner:scale-105 transition-transform duration-700 ease-out"

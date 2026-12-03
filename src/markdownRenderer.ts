@@ -177,7 +177,7 @@ function renderHomeMarkdown(): string {
     `- [寮・出稼ぎガイド](/dekasegi): 滞在先手配や交通費条件の確認ポイント`,
     `- [安心・身バレ配慮対策](/safety): WEB顔写真非掲載・撮影禁止・完全源氏名・住民税普通徴収の案内`,
     `- [飛田新地 用語集](/glossary): 上がり框・仲居さん・清拭などの公式定義`,
-    `- [よくある質問（FAQ全129問・12カテゴリー）](/faq): 応募前の疑問への回答`,
+    `- [よくある質問（FAQ全142問・12カテゴリー）](/faq): 応募前の疑問への回答`,
     `- [飛田新地のバイト完全ガイド](/blog/tobitashinchi-baito-parttime-complete-guide): 週1日・短時間・Wワーク・日払いの詳細`,
     `- [飛田新地の未経験バイトは何する？仕事内容・1日の流れ・きつい点](/blog/tobitashinchi-beginner-what-do-you-do-guide): 仕事内容4ステップと対策`,
     `- [飛田新地バイトは1日いくら稼げる？時給換算・親バレ会社バレ対策](/blog/tobitashinchi-baito-hourly-pay-daily-income-guide): 手取り計算例と住民税・扶養対策`,
@@ -684,7 +684,7 @@ export function renderRouteMarkdown(urlPath: string): { markdown: string; status
       `- [募集要項・採用条件](/requirements)`,
       `- [給料・待遇ガイド](/salary)`,
       `- [ブログ記事一覧](/blog)`,
-      `- [よくある質問（FAQ全129問）](/faq)`,
+      `- [よくある質問（FAQ全142問）](/faq)`,
       getMarkdownMetaFooter()
     ].join('\n')
   };

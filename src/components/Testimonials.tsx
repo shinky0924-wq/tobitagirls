@@ -5,6 +5,7 @@
 
 import LucideIcon from './LucideIcon';
 import { LINE_OFFICIAL_URL } from '../data';
+import WebpPicture from './WebpPicture';
 
 interface VoiceCase {
   id: string;
@@ -133,7 +134,7 @@ export default function Testimonials({ onNavigateFaq }: TestimonialsProps = {}) 
               <div>
                 {/* Restored Cast Lifestyle Image */}
                 <div className="relative aspect-[4/3] w-full overflow-hidden bg-surface-container-low border-b border-outline-variant/60">
-                  <img
+                  <WebpPicture
                     src={item.imageUrl}
                     alt={item.imageAlt}
                     className="w-full h-full object-cover group-hover:scale-[1.03] transition-transform duration-500"

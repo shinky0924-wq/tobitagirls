@@ -83,6 +83,25 @@ function getCachedBlogArticles(): { list: any[]; bySlug: Map<string, any> } {
   }
 }
 
+let cachedNoindexRedirects: { mtimeMs: number; map: Record<string, string> } | null = null;
+
+function getCachedNoindexRedirects(): Record<string, string> {
+  try {
+    const file = path.join(process.cwd(), 'data', 'noindexRedirects.json');
+    if (!fs.existsSync(file)) return {};
+    const stat = fs.statSync(file);
+    if (cachedNoindexRedirects && cachedNoindexRedirects.mtimeMs === stat.mtimeMs) {
+      return cachedNoindexRedirects.map;
+    }
+    const parsed = JSON.parse(fs.readFileSync(file, 'utf-8'));
+    const map = parsed && typeof parsed === 'object' ? parsed : {};
+    cachedNoindexRedirects = { mtimeMs: stat.mtimeMs, map };
+    return map;
+  } catch {
+    return {};
+  }
+}
+
 function getJpegOrImageDimensions(imgUrl: string): { width: number; height: number; mimeType: string } {
   const cached = imageDimCache.get(imgUrl);
   if (cached) return cached;
@@ -1515,7 +1534,47 @@ function buildTopicNoscript(topic: string): string {
   `;
 }
 
-export function injectSeoMetadata(originalHtml: string, reqUrl: string): { html: string; status: number } {
+export function getNoindexArticleRedirectPath(category?: string): string {
+  switch (category) {
+    case 'salary':
+    case 'benefits':
+      return '/salary';
+    case 'safety':
+    case 'privacy':
+    case 'quit':
+      return '/safety';
+    case 'interview':
+      return '/flow';
+    case 'workstyle':
+      return '/workstyle';
+    case 'dorm':
+      return '/dekasegi';
+    case 'shops':
+      return '/shops';
+    case 'job':
+    case 'technique':
+    case 'repeat':
+      return '/job';
+    case 'experienced':
+      return '/experienced';
+    case 'criteria':
+      return '/requirements';
+    case 'beginner':
+    case 'voice':
+      return '/beginner';
+    case 'beauty':
+      return '/blog/technique-makeup-guide-good-first-impression';
+    case 'access':
+      return '/blog/access-namba-umeda-kyoto-kobe-and-far-dekasegi-guide';
+    case 'support':
+    case 'relationships':
+    case 'faq':
+    default:
+      return '/faq';
+  }
+}
+
+export function injectSeoMetadata(originalHtml: string, reqUrl: string): { html: string; status: number; redirectTo?: string } {
   let title = DEFAULT_TITLE;
   let description = DEFAULT_DESC;
   let ogTitle: string | null = null;
@@ -1523,6 +1582,7 @@ export function injectSeoMetadata(originalHtml: string, reqUrl: string): { html:
   let canonicalUrl = 'https://tobitashinchi-recruit.com/';
   let ogType = 'website';
   let ogImageUrl = DEFAULT_IMAGE;
+  let redirectTo: string | undefined = undefined;
   let ogImageAlt = '飛田新地求人 飛田ガールズ';
   let twitterCard = 'summary_large_image';
   let status = 200;
@@ -1561,6 +1621,10 @@ export function injectSeoMetadata(originalHtml: string, reqUrl: string): { html:
     '/compare/age-20s': '/compare/20s',
     '/compare/age-30s': '/compare/30s',
     '/compare/age-40s': '/compare/40s',
+    '/faq/dorm': '/faq/environment',
+    '/faq/leaving': '/faq/support',
+    '/faq/recruit': '/faq/interview',
+    '/faq/wwork': '/faq/sidejob',
   };
 
   const cleanReqPath = cleanPath.replace(/\/+$/, '').replace(/\.html$/i, '') || '/';
@@ -1570,20 +1634,36 @@ export function injectSeoMetadata(originalHtml: string, reqUrl: string): { html:
     title = 'ページ移動のお知らせ｜飛田ガールズ【公式】';
     description = '指定されたページは移転・統合されました。正規ページへ自動移動します。';
     status = 301;
+    redirectTo = dest;
     customNoscript = `<p>このページは移転しました。<a href="${canonicalUrl}">最新の公式ページ（${escapeHtml(canonicalUrl)}）はこちら</a></p>`;
   } else if (cleanPath.startsWith('/blog/')) {
     const slug = cleanPath.replace('/blog/', '').replace(/\/$/, '');
     if (slug) {
       try {
+        const retiredDest = getCachedNoindexRedirects()[slug];
+        if (retiredDest) {
+          canonicalUrl = `https://tobitashinchi-recruit.com${retiredDest}`;
+          title = 'ページ移動のお知らせ｜飛田ガールズ【公式】';
+          description = 'この記事は最新の公式ガイドへ統合されました。正規ページへ移動します。';
+          status = 301;
+          redirectTo = retiredDest;
+          customNoscript = `<p>この記事は最新の公式ガイドへ統合されました。<a href="${canonicalUrl}">正規ガイドページ（${escapeHtml(canonicalUrl)}）はこちら</a></p>`;
+        } else {
         const { list: articles, bySlug } = getCachedBlogArticles();
         const article = bySlug.get(slug);
         if (article) {
-          title = `${article.title}｜飛田ガールズ`;
+          if (article.seoNoindex) {
+            const dest = getNoindexArticleRedirectPath(article.category);
+            canonicalUrl = `https://tobitashinchi-recruit.com${dest}`;
+            title = 'ページ移動のお知らせ｜飛田ガールズ【公式】';
+            description = 'この記事は最新の公式ガイドへ統合されました。正規ページへ移動します。';
+            status = 301;
+            redirectTo = dest;
+            customNoscript = `<p>この記事は最新の公式ガイドへ統合されました。<a href="${canonicalUrl}">正規ガイドページ（${escapeHtml(canonicalUrl)}）はこちら</a></p>`;
+          } else {
+          title = `${article.seoTitle || article.title}｜飛田ガールズ`;
           description = article.summary || description;
           canonicalUrl = `https://tobitashinchi-recruit.com/blog/${article.slug}`;
-          if (article.seoNoindex) {
-            isNoindex = true;
-          }
           ogType = 'article';
           ogImageUrl = resolveFullImageUrl(article.eyeCatch);
           ogImageAlt = article.title;
@@ -1696,11 +1776,13 @@ export function injectSeoMetadata(originalHtml: string, reqUrl: string): { html:
             "@graph": graphItems
           }, null, 2);
           customNoscript = buildBlogArticleNoscript(article, articles);
+          }
         } else {
           status = 404;
           title = 'お探しの記事が見つかりませんでした (404 Not Found)｜飛田新地求人 飛田ガールズ';
           description = '指定された記事は存在しないか、移動した可能性があります。';
           canonicalUrl = '';
+        }
         }
       } catch (e) {
         console.error('Error in SEO injection for blog:', e);
@@ -2157,7 +2239,7 @@ export function injectSeoMetadata(originalHtml: string, reqUrl: string): { html:
     if (catDef) {
       const catQuestions = FAQ_100_LIST.filter(f => f.category12 === catDef.id);
       title = `【${catDef.label}】飛田新地のQ&A（全${catQuestions.length}問）｜飛田ガールズ`;
-      description = `${catDef.description}。飛田新地の働き方に関する「${catDef.label}」のよくある質問と回答をまとめました。`;
+      description = `${catDef.description}。飛田新地（料亭直営・飛田ガールズ）の「${catDef.label}」に関するよくある質問全${catQuestions.length}問と回答を詳しく解説。未経験・経験者どちらも応募前の不安解消に役立ちます。`;
       canonicalUrl = `https://tobitashinchi-recruit.com/faq/${catDef.slug}`;
       customNoscript = buildFaqNoscript(catDef.slug);
 
@@ -2277,6 +2359,18 @@ export function injectSeoMetadata(originalHtml: string, reqUrl: string): { html:
                 'text': f.answer
               }
             }))
+          },
+          {
+            '@type': 'ItemList',
+            '@id': 'https://tobitashinchi-recruit.com/faq#categories',
+            'name': '飛田新地のよくある質問 12カテゴリー一覧',
+            'numberOfItems': FAQ_12_CATEGORIES.length,
+            'itemListElement': FAQ_12_CATEGORIES.map((cat, idx) => ({
+              '@type': 'ListItem',
+              'position': idx + 1,
+              'name': cat.label,
+              'url': `https://tobitashinchi-recruit.com/faq/${cat.id}`
+            }))
           }
         ]
       }, null, 2);
@@ -2374,10 +2468,36 @@ export function injectSeoMetadata(originalHtml: string, reqUrl: string): { html:
             'priceCurrency': 'JPY'
           }
         });
+        graphItems.push(buildJobPostingNode('salary#jobposting'));
       }
 
       if (topicKey === 'requirements') {
         graphItems.push(buildJobPostingNode('requirements#jobposting'));
+      }
+
+      if (topicKey === 'beginner') {
+        graphItems.push(buildJobPostingNode('beginner#jobposting'));
+      }
+
+      if (Array.isArray(cluster.featuredArticleSlugs) && cluster.featuredArticleSlugs.length > 0) {
+        const { bySlug } = getCachedBlogArticles();
+        const featuredList = cluster.featuredArticleSlugs
+          .map((s) => bySlug.get(s))
+          .filter((a: any) => a && !a.seoNoindex);
+        if (featuredList.length > 0) {
+          graphItems.push({
+            '@type': 'ItemList',
+            '@id': `https://tobitashinchi-recruit.com${cluster.path}#featured-articles`,
+            'name': `${cluster.title}のおすすめ関連ガイド`,
+            'numberOfItems': featuredList.length,
+            'itemListElement': featuredList.map((a: any, idx: number) => ({
+              '@type': 'ListItem',
+              'position': idx + 1,
+              'name': a.seoTitle || a.title,
+              'url': `https://tobitashinchi-recruit.com/blog/${a.slug}`
+            }))
+          });
+        }
       }
 
       if (cluster.faqs && cluster.faqs.length > 0) {
@@ -2597,5 +2717,5 @@ export function injectSeoMetadata(originalHtml: string, reqUrl: string): { html:
     html = html.replace(/<body([^>]*)>/i, `<body$1>\n${prerenderContent}`);
   }
 
-  return { html, status };
+  return { html, status, redirectTo };
 }

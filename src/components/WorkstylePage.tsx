@@ -8,6 +8,7 @@ import { motion, AnimatePresence } from 'motion/react';
 import LucideIcon from './LucideIcon';
 import { LINE_OFFICIAL_URL } from '../data';
 import { updatePageJsonLd } from '../utils/jsonLd';
+import WebpPicture from './WebpPicture';
 
 interface WorkstylePageProps {
   onNavigateHome: () => void;
@@ -459,10 +460,12 @@ export default function WorkstylePage({
               {/* スマホ用画像スロット（見出し・サブコピーの直後、CTAの前） */}
               <div className="lg:hidden space-y-2">
                 <div className="rounded-2xl overflow-hidden border border-[#F0E4E9] bg-[#FFF8FA] aspect-4/3">
-                  <img
+                  <WebpPicture
                     src={HERO_IMG}
                     alt="朝の自然光が入る明るい室内で手帳を開く女性"
                     className="w-full h-full object-cover"
+                    loading="eager"
+                    fetchPriority="high"
                     referrerPolicy="no-referrer"
                     onError={(e) => {
                       const t = e.currentTarget;
@@ -528,10 +531,12 @@ export default function WorkstylePage({
             {/* 右カラム（PC用画像） */}
             <div className="hidden lg:flex lg:col-span-5 flex-col gap-2">
               <div className="rounded-2xl overflow-hidden border border-[#F0E4E9] bg-[#FFF8FA] aspect-4/3">
-                <img
+                <WebpPicture
                   src={HERO_IMG}
                   alt="朝の自然光が入る明るい室内で手帳を開く女性"
                   className="w-full h-full object-cover"
+                  loading="eager"
+                  fetchPriority="high"
                   referrerPolicy="no-referrer"
                   onError={(e) => {
                     const t = e.currentTarget;
@@ -649,7 +654,7 @@ export default function WorkstylePage({
                   <div>
                     {/* 1. 写真 */}
                     <div className="aspect-4/3 w-full overflow-hidden bg-[#FFF8FA] border-b border-[#F0E4E9] relative">
-                      <img
+                      <WebpPicture
                         src={pattern.image}
                         alt={pattern.imageAlt}
                         loading="lazy"
@@ -852,7 +857,7 @@ export default function WorkstylePage({
             {/* 左：昼間の落ち着いた生活イメージ */}
             <div className="lg:col-span-5 space-y-2">
               <div className="rounded-2xl overflow-hidden border border-[#F0E4E9] bg-[#FFF8FA] aspect-4/3">
-                <img
+                <WebpPicture
                   src={DAYTIME_IMG}
                   alt="昼間の明るい室内で手帳を開きスケジュールを確認する女性のイメージ"
                   loading="lazy"
@@ -1013,7 +1018,7 @@ export default function WorkstylePage({
             {/* 右：夕方・夜の落ち着いた室内写真 */}
             <div className="lg:col-span-5 space-y-2 order-1 lg:order-2">
               <div className="rounded-2xl overflow-hidden border border-[#F0E4E9] bg-[#FFF8FA] aspect-4/3">
-                <img
+                <WebpPicture
                   src={EVENING_IMG}
                   alt="夕暮れから夜にかけての落ち着いた柔らかな間接照明の室内イメージ"
                   loading="lazy"
@@ -1046,7 +1051,7 @@ export default function WorkstylePage({
             {/* 左：長時間勤務イメージ写真 */}
             <div className="lg:col-span-5 space-y-2">
               <div className="rounded-2xl overflow-hidden border border-[#F0E4E9] bg-[#FFF8FA] aspect-4/3">
-                <img
+                <WebpPicture
                   src={LONGSHIFT_IMG}
                   alt="手帳や時計、温かいお茶が整えられた落ち着いたリビングテーブルのイメージ"
                   loading="lazy"
@@ -1235,7 +1240,7 @@ export default function WorkstylePage({
               >
                 <div>
                   <div className="aspect-4/3 w-full overflow-hidden border-b border-[#F0E4E9] bg-white">
-                    <img
+                    <WebpPicture
                       src={col.image}
                       alt={col.imageAlt}
                       loading="lazy"

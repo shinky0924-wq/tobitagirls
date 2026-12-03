@@ -8,6 +8,7 @@ import { motion, AnimatePresence } from 'motion/react';
 import LucideIcon from './LucideIcon';
 import { LINE_OFFICIAL_URL } from '../data';
 import { updatePageJsonLd } from '../utils/jsonLd';
+import { getWebpUrlIfAvailable } from '../utils/webpManifest';
 
 interface FlowPageProps {
   onNavigateHome: () => void;
@@ -253,13 +254,20 @@ export default function FlowPage({
               {/* スマホ用画像スロット（文章 → 写真 → ポイント の順序を厳守） */}
               <div className="lg:hidden">
                 <div className="rounded-2xl overflow-hidden border border-[#F0E5EA] bg-[#FFF9FB] shadow-2xs">
-                  <img
-                    src="/images/tobita_interview_flow_1792405357895.jpg"
-                    alt="明るく清潔感のある落ち着いた相談スペースのイメージ"
-                    className="w-full h-[220px] object-cover"
-                    loading="eager"
-                    referrerPolicy="no-referrer"
-                  />
+                  <picture className="block w-full">
+                    {getWebpUrlIfAvailable('/images/tobita_interview_flow_1792405357895.jpg') && (
+                      <source srcSet={getWebpUrlIfAvailable('/images/tobita_interview_flow_1792405357895.jpg')!} type="image/webp" />
+                    )}
+                    <img
+                      src="/images/tobita_interview_flow_1792405357895.jpg"
+                      alt="明るく清潔感のある落ち着いた相談スペースのイメージ"
+                      className="w-full h-[220px] object-cover"
+                      loading="eager"
+                      fetchPriority="high"
+                      decoding="async"
+                      referrerPolicy="no-referrer"
+                    />
+                  </picture>
                   <div className="px-4 py-2.5 bg-white border-t border-[#F0E5EA] text-[13px] text-[#85818A] flex items-center gap-2">
                     <LucideIcon name="ShieldCheck" size={15} className="text-[#D94B7A] shrink-0" />
                     <span>プライバシーに配慮した落ち着いた空間でお話しします（※相談雰囲気のイメージ）</span>
@@ -322,13 +330,20 @@ export default function FlowPage({
             <div className="hidden lg:block lg:col-span-5">
               <div className="rounded-2xl overflow-hidden border border-[#F0E5EA] bg-[#FFF9FB] shadow-2xs">
                 <div className="aspect-[4/3] w-full overflow-hidden">
-                  <img
-                    src="/images/tobita_interview_flow_1792405357895.jpg"
-                    alt="明るく清潔感のある落ち着いた相談スペースのイメージ"
-                    className="w-full h-full object-cover"
-                    loading="eager"
-                    referrerPolicy="no-referrer"
-                  />
+                  <picture className="block w-full h-full">
+                    {getWebpUrlIfAvailable('/images/tobita_interview_flow_1792405357895.jpg') && (
+                      <source srcSet={getWebpUrlIfAvailable('/images/tobita_interview_flow_1792405357895.jpg')!} type="image/webp" />
+                    )}
+                    <img
+                      src="/images/tobita_interview_flow_1792405357895.jpg"
+                      alt="明るく清潔感のある落ち着いた相談スペースのイメージ"
+                      className="w-full h-full object-cover"
+                      loading="eager"
+                      fetchPriority="high"
+                      decoding="async"
+                      referrerPolicy="no-referrer"
+                    />
+                  </picture>
                 </div>
                 <div className="p-4 bg-white border-t border-[#F0E5EA] text-[13px] text-[#85818A] flex items-start gap-2 leading-relaxed">
                   <LucideIcon name="ShieldCheck" size={16} className="text-[#D94B7A] shrink-0 mt-0.5" />
@@ -1030,7 +1045,7 @@ export default function FlowPage({
                 }}
                 className="text-[14px] font-bold text-[#D94B7A] hover:underline inline-flex items-center gap-1 cursor-pointer"
               >
-                <span>よくある質問一覧（全129問）を見る</span>
+                <span>よくある質問一覧（全142問）を見る</span>
                 <LucideIcon name="ChevronRight" size={15} />
               </a>
             </div>

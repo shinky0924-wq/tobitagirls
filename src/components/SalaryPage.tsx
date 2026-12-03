@@ -8,6 +8,7 @@ import { motion, AnimatePresence } from 'motion/react';
 import LucideIcon from './LucideIcon';
 import { LINE_OFFICIAL_URL } from '../data';
 import { updatePageJsonLd } from '../utils/jsonLd';
+import WebpPicture from './WebpPicture';
 
 interface SalaryPageProps {
   onNavigateHome: () => void;
@@ -711,11 +712,13 @@ export default function SalaryPage({
             {/* Right: 写真（和モダンな落ち着いた空間・個人特定なし） */}
             <div className="lg:col-span-5 space-y-4">
               <div className="rounded-2xl overflow-hidden border border-[#F0E5EA] shadow-2xs bg-zinc-100 relative group">
-                <img
+                <WebpPicture
+                  pictureClassName="block w-full"
                   src="/images/tobita_salary_calculator_1788153012478.jpg"
                   alt="飛田新地 清潔感のある料亭個室と安心の給料システム"
                   className="w-full h-52 sm:h-64 object-cover group-hover:scale-105 transition-transform duration-500"
                   loading="eager"
+                  fetchPriority="high"
                   onError={(e) => {
                     const target = e.currentTarget;
                     target.src = '/images/tobita_luxury_room_1788153103866.jpg';
@@ -1399,7 +1402,8 @@ export default function SalaryPage({
             {/* Right: 画像（待機場所・設備・個室マンション） */}
             <div className="lg:col-span-5">
               <div className="rounded-2xl overflow-hidden border border-[#F0E5EA] shadow-2xs bg-zinc-100 relative group">
-                <img
+                <WebpPicture
+                  pictureClassName="block w-full"
                   src="/images/tobita_benefits_treatment_1792645929324.jpg"
                   alt="飛田新地 待遇・福利厚生・完全個室寮・生活サポート"
                   className="w-full h-52 sm:h-64 object-cover group-hover:scale-105 transition-transform duration-500"

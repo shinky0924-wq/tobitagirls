@@ -310,7 +310,7 @@ export default function BlogSection({
     };
 
     if (currentArticle) {
-      const pageTitle = `${currentArticle.title}｜飛田ガールズ`;
+      const pageTitle = `${currentArticle.seoTitle || currentArticle.title}｜飛田ガールズ`;
       document.title = pageTitle;
       const articleUrl = `https://tobitashinchi-recruit.com/blog/${currentArticle.slug}`;
 

@@ -26,6 +26,7 @@ export type BlogCategoryType =
 export interface BlogArticle {
   id: string;
   title: string;
+  seoTitle?: string;
   slug: string;
   category: BlogCategoryType;
   categoryLabel: string;
@@ -333,7 +334,7 @@ export function mergeWithDefaultArticles(incomingArticles: BlogArticle[]): { mer
   return { merged: sortArticlesByDate(merged, 'newest'), hasChanges };
 }
 
-const BLOG_DATA_VERSION = '20261202_blog_seo_memory_opt_v44';
+const BLOG_DATA_VERSION = '20261202_blog_seo_perf_split_4new_v47';
 let cachedDefaultArticles: BlogArticle[] | null = null;
 
 function getSortedDefaultArticles(): BlogArticle[] {

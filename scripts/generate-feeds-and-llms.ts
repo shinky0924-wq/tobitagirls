@@ -259,6 +259,30 @@ WebサイトやSNSへの顔写真掲載は行わず、街全体で写真・動�
 - [飛田新地のおすすめ求人窓口の選び方｜口コミの見方・料亭直営とスカウトの違い](${DOMAIN}/blog/tobitashinchi-recruit-site-recommended-direct-guide) ([テキスト版](/blog/tobitashinchi-recruit-site-recommended-direct-guide.md))
 - [飛田新地のメイン通り・青春通りの違いと料亭直営求人の選び方](${DOMAIN}/blog/tobitashinchi-main-street-vs-seishun-street-recruit-guide) ([テキスト版](/blog/tobitashinchi-main-street-vs-seishun-street-recruit-guide.md))
 
+### 新着・注目の詳細ガイド（最新15記事）
+${[...articles]
+  .filter((a) => a.slug && a.title)
+  .filter((a) => ![
+    'tobitashinchi-baito-parttime-complete-guide',
+    'tobitashinchi-beginner-what-do-you-do-guide',
+    'tobitashinchi-baito-hourly-pay-daily-income-guide',
+    'tobitashinchi-interview-pass-face-level-guide',
+    'tobitashinchi-tainyu-only-items-age-guide',
+    'tobitashinchi-safety-illegal-scary-trouble-truth',
+    'tobitashinchi-recruit-site-recommended-direct-guide',
+    'tobitashinchi-main-street-vs-seishun-street-recruit-guide',
+  ].includes(a.slug))
+  .sort((a, b) => {
+    const da = (a.publishedAt || '2026-01-01').replace(/\./g, '-');
+    const db = (b.publishedAt || '2026-01-01').replace(/\./g, '-');
+    const cmp = db.localeCompare(da);
+    if (cmp !== 0) return cmp;
+    return (parseInt(String(b.id), 10) || 0) - (parseInt(String(a.id), 10) || 0);
+  })
+  .slice(0, 15)
+  .map((a) => `- [${a.title}](${DOMAIN}/blog/${a.slug}) ([テキスト版](/blog/${a.slug}.md))`)
+  .join('\n')}
+
 ### 働き方・求人比較（主要${COMPARE_SUBPAGES.filter((c) => !c.seoNoindex).length}ページ）
 ${COMPARE_CATEGORY_GROUPS.flatMap((g) => {
   const indexableItems = g.slugs

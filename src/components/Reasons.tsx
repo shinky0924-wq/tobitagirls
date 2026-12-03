@@ -6,6 +6,7 @@
 import { motion } from 'motion/react';
 import { SiteContent } from '../siteContent';
 import LucideIcon from './LucideIcon';
+import WebpPicture from './WebpPicture';
 
 interface ReasonsProps {
   content?: SiteContent['reasons'];
@@ -183,7 +184,7 @@ export default function Reasons({ onNavigateTopic }: ReasonsProps) {
             >
               <div>
                 <div className="relative aspect-video w-full overflow-hidden bg-surface-container-low border-b border-outline-variant/50">
-                  <img
+                  <WebpPicture
                     src={reason.image}
                     alt={reason.imageAlt}
                     className="w-full h-full object-cover group-hover:scale-[1.03] transition-transform duration-500"

@@ -230,7 +230,7 @@ export const TOPIC_CLUSTERS: Record<string, TopicClusterData> = {
     id: 'beginner',
     path: '/beginner',
     title: '未経験',
-    seoTitle: '飛田新地 未経験バイトは何する？初日の流れとサポート｜飛田ガールズ',
+    seoTitle: '飛田新地の未経験求人・バイトガイド｜初日の流れとサポート｜飛田ガールズ',
     metaDescription: '未経験から飛田新地の求人・バイトを検討する20歳以上の女性向けガイド。具体的に何する仕事か、きついと言われる理由と対策、実技講習なし・お酒不要・仲居さんによる初日サポートや体入の流れを分かりやすく解説します。',
     emoji: '🔰',
     icon: 'Sparkles',
@@ -924,7 +924,7 @@ export const ALL_CLUSTER_NODES = [
   { id: 'shops', path: '/shops', title: 'お店選び', emoji: '🏮', desc: '青春・メイン・大門・裏通りの違いと当直営料亭のご案内', badge: '直営安心' },
   { id: 'dorm', path: '/dekasegi', title: '寮・出稼ぎ', emoji: '🏠', desc: '家具家電付き個室マンション寮・往復交通費支給（規定あり）', badge: '個室寮相談可' },
   { id: 'safety', path: '/safety', title: '身バレ・安全', emoji: '🤫', desc: '写真ネット掲載ゼロ・源氏名・普通徴収税金対策', badge: '秘密厳守' },
-  { id: 'faq', path: '/faq', title: 'よくある質問 FAQ', emoji: '💡', desc: '応募前の疑問がすぐ見つかる・全129問・12カテゴリーQ&A', badge: '全129問' },
+  { id: 'faq', path: '/faq', title: 'よくある質問 FAQ', emoji: '💡', desc: '応募前の疑問がすぐ見つかる・全142問・12カテゴリーQ&A', badge: '全142問' },
   { id: 'blog', path: '/blog', title: 'お仕事コラム', emoji: '📚', desc: '330本以上の厳選解説記事・給与や体験談・選ばれるテクニック', badge: 'コラム一覧' }
 ];
 

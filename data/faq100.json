@@ -3063,5 +3063,352 @@
       "faq-job-3"
     ],
     "needsVerification": false
+  },
+  {
+    "id": "faq-gap-1",
+    "category": "shift",
+    "categoryLabel": "シフト・勤務時間",
+    "question": "飛田新地のバイトは単発・1日だけや、春休み・冬休み・年末年始の短期でも働けますか？",
+    "answer": "はい、満20歳以上の女性であれば1日体験入店からのスタートや、春休み・夏休み・冬休み・年末年始などの長期休暇に合わせた短期勤務もご相談いただけます。出勤ノルマや罰金はなく、1日体験でも通常と同じ売上50%バックを退勤時に即日全額現金でお渡しします（※体験入店時も本籍地記載の住民票原本＋顔写真付き身分証、または有効な日本国パスポートが必要です）。",
+    "isPopular": true,
+    "keywords": [
+      "単発",
+      "1日だけ",
+      "短期",
+      "春休み",
+      "冬休み",
+      "年末年始",
+      "GW",
+      "体験入店",
+      "日払い"
+    ],
+    "category12": "hours",
+    "audienceTag": "未経験・学生向け",
+    "relatedPage": "/blog/workstyle-tanpatsu-spring-winter-holiday-baito",
+    "relatedLabel": "単発・長期休暇の短期シフト解説を読む",
+    "relatedIds": [
+      "faq-shift-1",
+      "faq-shift-2"
+    ],
+    "needsVerification": false
+  },
+  {
+    "id": "faq-gap-2",
+    "category": "recruit",
+    "categoryLabel": "応募・面接・体験入店",
+    "question": "飛田新地求人の評判や知恵袋・口コミが気になります。安全な料亭直営窓口の見分け方は？",
+    "answer": "飛田新地では料理組合規約により外部スカウトや仲介業者の利用が禁止されています。安全な料亭直営窓口を見分けるポイントは、①売上50%バック・即日全額現金日払いなど報酬の計算式が明確で誇大な保証表現がないこと、②雑費天引きや紹介料が一切ないこと、③満20歳以上の法定確認書類ルールを厳守していること、④実技講習なし・見学だけでも断れると明記していることです。気になる点は応募前に公式LINEで直接質問して対応の誠実さを確かめるのが安心です。",
+    "isPopular": true,
+    "keywords": [
+      "評判",
+      "口コミ",
+      "知恵袋",
+      "爆サイ",
+      "料亭直営",
+      "スカウト",
+      "見分け方",
+      "安全"
+    ],
+    "category12": "beginner",
+    "audienceTag": "応募前の不安解消",
+    "relatedPage": "/blog/shops-reputation-reviews-chiebukuro-bakusai-guide",
+    "relatedLabel": "評判・口コミの見分け方と直営確認法を読む",
+    "relatedIds": [
+      "faq-trouble-1",
+      "faq-recruit-1"
+    ],
+    "needsVerification": false
+  },
+  {
+    "id": "faq-gap-3",
+    "category": "dorm",
+    "categoryLabel": "寮・出稼ぎ・生活支援",
+    "question": "難波・梅田・京都・神戸からの通勤や、東京・名古屋・福岡など遠方からの出稼ぎ・交通費はどうなっていますか？",
+    "answer": "大阪メトロ動物園前駅（徒歩5分）・JR/南海新今宮駅（徒歩7分）・天王寺駅（徒歩10分）が最寄りのため、難波から約4分・梅田から約12分、京都・神戸・奈良からも電車で通いやすい立地です。無料貸出衣装を店舗保管でき私服通勤できます。東京・名古屋・福岡など遠方からの短期出稼ぎ向けの寮案内や交通費サポートも相談可能ですが、具体的な条件・上限は出発地や時期・勤務予定により異なるため事前のLINE確認制となります。",
+    "isPopular": false,
+    "keywords": [
+      "難波",
+      "梅田",
+      "京都",
+      "神戸",
+      "東京",
+      "名古屋",
+      "福岡",
+      "通勤",
+      "出稼ぎ",
+      "交通費",
+      "アクセス"
+    ],
+    "category12": "access",
+    "audienceTag": "通勤・遠方出稼ぎ向け",
+    "relatedPage": "/blog/access-namba-umeda-kyoto-kobe-and-far-dekasegi-guide",
+    "relatedLabel": "エリア別通勤＆遠方出稼ぎ・交通費ガイドを読む",
+    "relatedIds": [
+      "faq-dorm-1",
+      "faq-dorm-2"
+    ],
+    "needsVerification": false
+  },
+  {
+    "id": "faq-gap-4",
+    "category": "beauty",
+    "categoryLabel": "美容・身だしなみ・衣装",
+    "question": "ニキビ・肌荒れや体型のコンプレックスがあっても応募できますか？",
+    "answer": "はい、ご相談いただけます。飛田新地の料亭は肌をやさしく見せてくれる暖色系の間接照明が中心で、ネット上への顔写真・パネル掲載もありません。モデル体型や完璧な肌だけが求められるわけではなく、清潔感と笑顔、お店ごとの雰囲気との相性が大切です。お肌や体型のお悩みがある場合は、事前に公式LINEで女性スタッフへお知らせいただければ、似合いやすい無料貸出衣装やお店選びも丁寧にサポートします。",
+    "isPopular": false,
+    "keywords": [
+      "ニキビ",
+      "肌荒れ",
+      "体型",
+      "コンプレックス",
+      "ぽっちゃり",
+      "照明",
+      "メイク",
+      "応募条件"
+    ],
+    "category12": "qualification",
+    "audienceTag": "容姿・肌が不安な方向け",
+    "relatedPage": "/blog/beauty-acne-skin-complex-interview-and-lighting-makeup",
+    "relatedLabel": "肌荒れ・体型不安の面接相談と照明メイクを読む",
+    "relatedIds": [
+      "faq-beauty-1",
+      "faq-beauty-2"
+    ],
+    "needsVerification": false
+  },
+  {
+    "id": "faq-gap-5",
+    "category": "recruit",
+    "categoryLabel": "応募・面接・体験入店",
+    "question": "飛田新地と松島新地・今里新地・信太山新地はどう違いますか？",
+    "answer": "飛田新地は大阪最大級の店舗数と知名度を誇り、メイン通り・青春通りなど雰囲気の異なる通りが揃っているため、平日昼から夜まで幅広い時間帯で働きやすい点が大きな特徴です。動物園前駅・新今宮駅・天王寺駅の3駅利用でアクセスも良く、料理組合の規約による外部スカウト禁止・Web顔出しなし・売上50%バック即日全額現金日払いといった明確な基準が整っています。",
+    "isPopular": true,
+    "keywords": [
+      "松島新地",
+      "今里新地",
+      "信太山新地",
+      "違い",
+      "比較",
+      "関西",
+      "エリア"
+    ],
+    "category12": "beginner",
+    "audienceTag": "エリア比較中の方",
+    "relatedPage": "/blog/shops-kansai-shinchi-compare-matsushima-imazato-shidayama",
+    "relatedLabel": "関西の新地エリア比較ガイドを読む",
+    "relatedIds": [
+      "faq-recruit-1",
+      "faq-gap-2"
+    ],
+    "needsVerification": false
+  },
+  {
+    "id": "faq-gap-6",
+    "category": "recruit",
+    "categoryLabel": "応募・面接・体験入店",
+    "question": "1人で行くのが不安なのですが、友達と一緒に応募・ペア見学できますか？",
+    "answer": "はい、満20歳以上の女性同士であればお友達と一緒に事前相談・見学・面接へお越しいただけます。説明を聞いたあとにお一人だけ始めることも、お二人とも見送ることも自由で無理な勧誘はありません（※体験入店時は各自で本籍地記載の住民票原本＋顔写真付き身分証、または有効な日本国パスポートが必要です）。",
+    "isPopular": true,
+    "keywords": [
+      "友達",
+      "一緒",
+      "ペア",
+      "2人",
+      "見学",
+      "面接",
+      "怖い"
+    ],
+    "category12": "interview",
+    "audienceTag": "未経験・1人が不安な方",
+    "relatedPage": "/blog/interview-friends-pair-apply-visit-and-trial-guide",
+    "relatedLabel": "友達同士の応募・ペア見学ガイドを読む",
+    "relatedIds": [
+      "faq-recruit-2",
+      "faq-recruit-3"
+    ],
+    "needsVerification": false
+  },
+  {
+    "id": "faq-gap-7",
+    "category": "shift",
+    "categoryLabel": "シフト・勤務時間",
+    "question": "生理中や急な体調不良でシフトを休む場合、罰金やペナルティはありますか？",
+    "answer": "いいえ、生理や体調不良によるお休み・シフト変更で罰金やペナルティがかかることは一切ありません。完全自由シフト制ですので生理予定日に合わせてあらかじめ休養日を入れたり、当日朝の急な体調変化でもLINE連絡で無理なく調整したりできます。",
+    "isPopular": true,
+    "keywords": [
+      "生理",
+      "生理中",
+      "ピル",
+      "体調不良",
+      "欠勤",
+      "罰金なし",
+      "休み"
+    ],
+    "category12": "hours",
+    "audienceTag": "体調・シフトが不安な方",
+    "relatedPage": "/blog/safety-period-pill-health-rest-and-hygiene-care-guide",
+    "relatedLabel": "生理中・体調不良の休み方と衛生ケアを読む",
+    "relatedIds": [
+      "faq-shift-1",
+      "faq-llmo-10"
+    ],
+    "needsVerification": false
+  },
+  {
+    "id": "faq-gap-8",
+    "category": "recruit",
+    "categoryLabel": "応募・面接・体験入店",
+    "question": "飛田新地への出戻り・数年ぶりのブランク復帰や、他店からの移籍も相談できますか？",
+    "answer": "はい、出戻り・ブランク復帰・他店からの移籍いずれも秘密厳守でご相談いただけます。以前のお仕事経験やご希望のシフト・通りの雰囲気を伺いながら、見学や1日体験入店から無理なく再スタートできるようサポートしています（※再スタート時も満20歳以上の法定本人確認書類のご提示が必要です）。",
+    "isPopular": false,
+    "keywords": [
+      "出戻り",
+      "ブランク",
+      "復帰",
+      "移籍",
+      "他店",
+      "経験者"
+    ],
+    "category12": "experienced",
+    "audienceTag": "経験者・移籍検討中の方",
+    "relatedPage": "/blog/experienced-comeback-blank-return-and-transfer-guide",
+    "relatedLabel": "出戻り・ブランク復帰・他店移籍ガイドを読む",
+    "relatedIds": [
+      "faq-recruit-1",
+      "faq-salary-1"
+    ],
+    "needsVerification": false
+  },
+  {
+    "id": "faq-gap-9",
+    "category": "privacy",
+    "categoryLabel": "身バレ・プライバシー対策",
+    "question": "本当にネットやSNSに顔写真掲載なし・パネル撮影なしで働けますか？",
+    "answer": "はい、飛田新地の料亭ではWebサイト・SNSへの顔写真掲載、パネル撮影、写メ日記の投稿は一切ありません。さらにエリア全体で写真・動画撮影が禁止されており、完全源氏名・無料貸出衣装の店舗保管による私服通勤など、デジタル上にも日常にも痕跡が残りにくい身バレ対策が整っています。",
+    "isPopular": true,
+    "keywords": [
+      "顔出しなし",
+      "写真なし",
+      "パネル撮影",
+      "宣材写真",
+      "身バレ",
+      "写メ日記なし"
+    ],
+    "category12": "privacy",
+    "audienceTag": "身バレを避けたい方",
+    "relatedPage": "/blog/privacy-no-face-photo-no-panel-shoot-safety-guide",
+    "relatedLabel": "Web顔出しなし・パネル撮影なしの徹底解説を読む",
+    "relatedIds": [
+      "faq-privacy-1",
+      "faq-privacy-2"
+    ],
+    "needsVerification": false
+  },
+  {
+    "id": "faq-gap-10",
+    "category": "privacy",
+    "categoryLabel": "身バレ・プライバシー対策",
+    "question": "現金手渡しでも確定申告は必要ですか？会社バレ・親の扶養はどう気をつければいい？",
+    "answer": "はい、即日現金日払いであっても年間の所得が基準を超える場合は確定申告が必要です。本業がある方は確定申告で住民税を「自分で納付（普通徴収）」に選択するのが会社バレ防止の基本対策です。親や配偶者の扶養に入っている方は扶養ラインを超えない出勤計画を立てることが大切で、必要書類の住民票は「マイナンバー記載なし・本籍地記載あり」をご用意いただきます。",
+    "isPopular": true,
+    "keywords": [
+      "確定申告",
+      "住民税",
+      "普通徴収",
+      "会社バレ",
+      "扶養",
+      "親バレ",
+      "マイナンバー",
+      "税金"
+    ],
+    "category12": "sidejob",
+    "audienceTag": "OL・学生・Wワーク向け",
+    "relatedPage": "/blog/privacy-tax-return-fuyo-mynumber-resident-tax-guide",
+    "relatedLabel": "確定申告・扶養・住民税の最新ガイドを読む",
+    "relatedIds": [
+      "faq-privacy-1",
+      "faq-gap-9"
+    ],
+    "needsVerification": false
+  },
+  {
+    "id": "faq-gap-11",
+    "category": "salary",
+    "categoryLabel": "給料・報酬・日払い",
+    "question": "飛田新地にもお茶引き（暇な日）や稼げない時間帯はありますか？時給保証はありますか？",
+    "answer": "飛田新地は売上50%バック（15分5,000円〜60分20,000円目安）の完全歩合制・即日全額現金日払いのため、固定の時給保証はありませんが、ロッカー代や衣装代などの雑費天引き・ノルマ・罰金も一切ありません。天候や曜日・時間帯によって来店ペースに波はあるものの、大阪最大級の集客力があるため、自分の雰囲気に合う通りや時間帯を選ぶことで安定して働きやすくなります。",
+    "isPopular": true,
+    "keywords": [
+      "お茶引き",
+      "暇な日",
+      "稼げない",
+      "完全歩合制",
+      "待機保証",
+      "時給保証",
+      "波"
+    ],
+    "category12": "salary",
+    "audienceTag": "収入が気になる方",
+    "relatedPage": "/blog/salary-ochahiki-slow-days-commission-reality-guide",
+    "relatedLabel": "お茶引き・完全歩合制のリアルと対策を読む",
+    "relatedIds": [
+      "faq-salary-1",
+      "faq-salary-2"
+    ],
+    "needsVerification": false
+  },
+  {
+    "id": "faq-gap-12",
+    "category": "job",
+    "categoryLabel": "仕事内容・接客",
+    "question": "飛田新地の仲居さん（おばちゃん）って怖いですか？どんな役割をしてくれますか？",
+    "answer": "通りでの元気な呼び込みから少し迫力があるように見られがちですが、実際の現場では女性を一番近くで守ってくれる頼もしい存在です。呼び込み・料金案内・お会計・時間管理・1組ごとのお部屋清掃やシーツ交換まで仲居さんが担当してくれるため、女性は玄関でのお迎えと個室でのおもてなしに集中できます。",
+    "isPopular": false,
+    "keywords": [
+      "仲居さん",
+      "おばちゃん",
+      "やり手ババア",
+      "怖い",
+      "役割",
+      "人間関係",
+      "呼び込み"
+    ],
+    "category12": "environment",
+    "audienceTag": "未経験・職場が不安な方",
+    "relatedPage": "/blog/relationships-nakai-obachan-role-and-communication-guide",
+    "relatedLabel": "仲居さんの役割と仲良く働くコツを読む",
+    "relatedIds": [
+      "faq-job-1",
+      "faq-job-2"
+    ],
+    "needsVerification": false
+  },
+  {
+    "id": "faq-gap-13",
+    "category": "beauty",
+    "categoryLabel": "美容・身だしなみ・衣装",
+    "question": "夏場の汗・暑さや冬場の寒さなど、季節ごとの対策や持ち物はありますか？",
+    "answer": "無料貸出衣装は夏は浴衣や軽やかなワンピース、冬は長袖系や和装など季節に合わせて用意されており、店舗の冷暖房やヘアアイロンも完備されています。夏は無香料の汗拭きシートやあぶらとり紙、冬は控室用の羽織りや保湿リップ・ハンドクリームを持参すると1年中快適に働けます。",
+    "isPopular": false,
+    "keywords": [
+      "夏",
+      "冬",
+      "寒い",
+      "暑い",
+      "汗",
+      "冷え対策",
+      "浴衣",
+      "持ち物",
+      "季節"
+    ],
+    "category12": "environment",
+    "audienceTag": "持ち物・快適さ重視の方",
+    "relatedPage": "/blog/beauty-summer-winter-seasonal-care-and-belongings-guide",
+    "relatedLabel": "夏・冬の季節対策と持ち物リストを読む",
+    "relatedIds": [
+      "faq-beauty-1",
+      "faq-llmo-10"
+    ],
+    "needsVerification": false
   }
 ]
