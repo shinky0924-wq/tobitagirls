@@ -57,7 +57,7 @@ export const CANONICAL_AUTHORS: CanonicalAuthorEntity[] = [
     idUrl: `${OFFICIAL_DOMAIN}/about#author-sayuri`,
     name: 'さゆり',
     jobTitle: '元人気キャスト・接客指導担当（育成歴5年）',
-    description: 'メイン通り・青春通りエリアでの豊富な経験を活かし、新人女性の玄関（上がり框）での接客マナー・仲居さんとの連携・負担のない接客アドバイスを担当。',
+    description: 'メイン通り・青春通り・裏通りエリアでの豊富な経験を活かし、新人女性の玄関（上がり框）での接客マナー・仲居さんとの連携・負担のない接客アドバイスを担当。',
     knowsAbout: ['上がり框での接客マナー', '仲居さんとの連携', '短時間接客のコツ'],
   },
   {

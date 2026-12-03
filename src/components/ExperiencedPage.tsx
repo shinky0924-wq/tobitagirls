@@ -871,7 +871,7 @@ export default function ExperiencedPage({
                   {/* 目的地：飛田新地料亭街 */}
                   <rect x="148" y="142" width="136" height="58" rx="10" fill="#FFF0F5" stroke="#C23B6B" strokeWidth="2" />
                   <text x="216" y="164" textAnchor="middle" fontSize="12" fontWeight="700" fill="#C23B6B">飛田新地（山王エリア）</text>
-                  <text x="216" y="180" textAnchor="middle" fontSize="9.5" fill="#333333">メイン通り・青春通り 直営料亭</text>
+                  <text x="216" y="180" textAnchor="middle" fontSize="9.2" fill="#333333">メイン・青春・裏通り 直営料亭</text>
                   <text x="216" y="193" textAnchor="middle" fontSize="9" fill="#666666">※待ち合わせご案内OK</text>
                 </svg>
               </div>

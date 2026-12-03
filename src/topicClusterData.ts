@@ -678,7 +678,7 @@ export const TOPIC_CLUSTERS: Record<string, TopicClusterData> = {
     id: 'shops',
     path: '/shops',
     title: 'お店選び',
-    seoTitle: '飛田新地メイン通り・青春通りの求人比較｜直営店の選び方｜飛田ガールズ',
+    seoTitle: '飛田新地メイン・青春・裏通りの求人比較｜直営店の選び方｜飛田ガールズ',
     metaDescription: '大阪市西成区・飛田新地（約160店舗）のメイン通り・青春通り・大門通り・裏通りの特徴や客層を比較。おすすめ求人窓口の選び方や口コミの見方、外部スカウトを避けて料亭直営窓口を見分けるポイントを詳しく解説します。',
     emoji: '🏮',
     icon: 'Store',

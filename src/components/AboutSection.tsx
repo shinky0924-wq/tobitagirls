@@ -66,7 +66,7 @@ export default function AboutSection({ onNavigateAbout }: AboutSectionProps) {
         {/* Intro Copy */}
         <div className="max-w-3xl mx-auto bg-surface rounded-2xl border border-outline-variant p-6 sm:p-8 mb-12 md:mb-14 space-y-4 text-[14.5px] sm:text-[15.5px] text-on-surface-variant leading-[1.85]">
           <p className="font-bold text-on-surface">
-            飛田ガールズは、大阪・飛田新地（大阪市西成区・メイン通り／青春通り）の料亭直営の公式求人・アルバイト窓口です。
+            飛田ガールズは、大阪・飛田新地（大阪市西成区・メイン通り／青春通り／裏通り）の料亭直営の公式求人・アルバイト窓口です。
           </p>
           <p>
             初めてお仕事を考えている方、これまでの経験を活かしたい方、他店からの移籍を考えている方など、女性一人ひとりの希望や状況は異なります。
