@@ -1,0 +1,60 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="900" viewBox="0 0 1200 900">
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FDF9F5"/>
+      <stop offset="100%" stop-color="#F3E8E2"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="50%" cy="46%" r="54%">
+      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.6"/>
+      <stop offset="100%" stop-color="#FFFFFF" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="gold" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#EBD090"/>
+      <stop offset="100%" stop-color="#C89B54"/>
+    </linearGradient>
+    <linearGradient id="rose" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#F7C7D5"/>
+      <stop offset="100%" stop-color="#DF8CA6"/>
+    </linearGradient>
+    <linearGradient id="wood" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#D7B492"/>
+      <stop offset="100%" stop-color="#B88B66"/>
+    </linearGradient>
+    <linearGradient id="sage" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#C2D6BA"/>
+      <stop offset="100%" stop-color="#8FA889"/>
+    </linearGradient>
+    
+  </defs>
+  <rect width="1200" height="900" fill="url(#bg)"/>
+  <circle cx="600" cy="430" r="460" fill="url(#glow)"/>
+  <rect x="44" y="44" width="1112" height="812" rx="32" fill="none" stroke="#E5CCD4" stroke-width="2" opacity="0.75"/>
+  <g>
+    
+    <rect x="130" y="135" width="940" height="630" rx="40" fill="#FFFDFB" stroke="#E4D4C8" stroke-width="3"/>
+    <g transform="translate(320 420) rotate(-18)">
+      <rect x="-18" y="95" width="36" height="175" rx="18" fill="url(#wood)" stroke="#9B7558" stroke-width="3"/>
+      <ellipse cx="0" cy="0" rx="88" ry="118" fill="url(#wood)" stroke="#9B7558" stroke-width="3"/>
+      <ellipse cx="0" cy="0" rx="68" ry="96" fill="#F6D1DC"/>
+      <circle cx="-36" cy="-56" r="4.5" fill="#9B7558"/><circle cx="-36" cy="-28" r="4.5" fill="#9B7558"/><circle cx="-36" cy="0" r="4.5" fill="#9B7558"/><circle cx="-36" cy="28" r="4.5" fill="#9B7558"/><circle cx="-36" cy="56" r="4.5" fill="#9B7558"/><circle cx="-12" cy="-56" r="4.5" fill="#9B7558"/><circle cx="-12" cy="-28" r="4.5" fill="#9B7558"/><circle cx="-12" cy="0" r="4.5" fill="#9B7558"/><circle cx="-12" cy="28" r="4.5" fill="#9B7558"/><circle cx="-12" cy="56" r="4.5" fill="#9B7558"/><circle cx="12" cy="-56" r="4.5" fill="#9B7558"/><circle cx="12" cy="-28" r="4.5" fill="#9B7558"/><circle cx="12" cy="0" r="4.5" fill="#9B7558"/><circle cx="12" cy="28" r="4.5" fill="#9B7558"/><circle cx="12" cy="56" r="4.5" fill="#9B7558"/><circle cx="36" cy="-56" r="4.5" fill="#9B7558"/><circle cx="36" cy="-28" r="4.5" fill="#9B7558"/><circle cx="36" cy="0" r="4.5" fill="#9B7558"/><circle cx="36" cy="28" r="4.5" fill="#9B7558"/><circle cx="36" cy="56" r="4.5" fill="#9B7558"/>
+    </g>
+    <g transform="translate(595 275)">
+      <rect x="-95" y="-65" width="190" height="190" rx="22" fill="#F9E8EE" stroke="#CFA2B1" stroke-width="3"/>
+      <rect x="-78" y="-48" width="156" height="156" rx="14" fill="none" stroke="#FFFFFF" stroke-width="3" stroke-dasharray="8 8"/>
+      <circle cx="0" cy="30" r="24" fill="#F2A9BE" opacity="0.82"/>
+      <circle cx="0" cy="30" r="9" fill="#E8C988"/>
+    </g>
+    <g transform="translate(870 365)">
+      <rect x="-24" y="-120" width="48" height="36" rx="8" fill="#FFFFFF" stroke="#B69CA4" stroke-width="3"/>
+      <rect x="-14" y="-84" width="28" height="24" fill="url(#gold)"/>
+      <rect x="-56" y="-60" width="112" height="220" rx="28" fill="#E9F2EC" stroke="#8CA594" stroke-width="3.5"/>
+      <rect x="-42" y="25" width="84" height="122" rx="18" fill="#C7DEC9" opacity="0.72"/>
+    </g>
+    <circle cx="620" cy="600" r="72" fill="#FFF2F5" stroke="#D9A3B4" stroke-width="3"/>
+    <path d="M565 600 Q620 572 675 600" fill="none" stroke="url(#rose)" stroke-width="14" stroke-linecap="round"/>
+    <rect x="780" y="595" width="155" height="46" rx="23" fill="url(#rose)" stroke="#AE6D82" stroke-width="3"/>
+    <rect x="885" y="595" width="50" height="46" rx="18" fill="url(#gold)"/>
+  
+  </g>
+</svg>

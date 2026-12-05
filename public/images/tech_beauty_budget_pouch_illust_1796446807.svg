@@ -1,0 +1,58 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="900" viewBox="0 0 1200 900">
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FCF7F9"/>
+      <stop offset="100%" stop-color="#F1E3EC"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="50%" cy="46%" r="54%">
+      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.6"/>
+      <stop offset="100%" stop-color="#FFFFFF" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="gold" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#EBD090"/>
+      <stop offset="100%" stop-color="#C89B54"/>
+    </linearGradient>
+    <linearGradient id="rose" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#F7C7D5"/>
+      <stop offset="100%" stop-color="#DF8CA6"/>
+    </linearGradient>
+    <linearGradient id="wood" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#D7B492"/>
+      <stop offset="100%" stop-color="#B88B66"/>
+    </linearGradient>
+    <linearGradient id="sage" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#C2D6BA"/>
+      <stop offset="100%" stop-color="#8FA889"/>
+    </linearGradient>
+    
+  </defs>
+  <rect width="1200" height="900" fill="url(#bg)"/>
+  <circle cx="600" cy="430" r="460" fill="url(#glow)"/>
+  <rect x="44" y="44" width="1112" height="812" rx="32" fill="none" stroke="#E5CCD4" stroke-width="2" opacity="0.75"/>
+  <g>
+    
+    <rect x="140" y="150" width="920" height="600" rx="44" fill="#FFFDFC" stroke="#E9D3DC" stroke-width="3"/>
+    <g transform="translate(230 290)">
+      <path d="M40 30 H340 A50 50 0 0 1 390 80 V255 A40 40 0 0 1 350 295 H30 A40 40 0 0 1 -10 255 V80 A50 50 0 0 1 40 30 Z" fill="url(#rose)" stroke="#AE6D82" stroke-width="3.5"/>
+      <line x1="25" y1="68" x2="355" y2="68" stroke="url(#gold)" stroke-width="7" stroke-linecap="round"/>
+      <circle cx="358" cy="68" r="14" fill="url(#gold)"/>
+      <path d="M35 120 L185 265 M135 120 L285 265 M235 120 L355 240 M155 120 L35 240 M255 120 L105 265 M355 120 L205 265" stroke="#FFFFFF" stroke-width="2" opacity="0.45"/>
+    </g>
+    <g transform="translate(805 360)">
+      <circle cx="0" cy="0" r="105" fill="url(#gold)" stroke="#B0843E" stroke-width="3"/>
+      <circle cx="0" cy="0" r="88" fill="#FFF6F8"/>
+      <path d="M-50 -35 L30 -60 L55 -35 L-35 0 Z" fill="#FFFFFF" opacity="0.85"/>
+    </g>
+    <g transform="translate(785 595)">
+      <rect x="-110" y="-42" width="220" height="118" rx="18" fill="#FBEAF0" stroke="#C88EA1" stroke-width="3"/>
+      <path d="M-110 -34 L0 32 L110 -34" fill="none" stroke="#C88EA1" stroke-width="3"/>
+      <circle cx="0" cy="30" r="16" fill="url(#gold)"/>
+    </g>
+    <g transform="translate(495 620)">
+      <rect x="-68" y="-12" width="136" height="84" rx="22" fill="#FFF8F1" stroke="#B69984" stroke-width="3"/>
+      <rect x="-72" y="-36" width="144" height="30" rx="10" fill="url(#gold)"/>
+    </g>
+  
+  </g>
+</svg>

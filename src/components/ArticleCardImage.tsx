@@ -28,27 +28,51 @@ export const ArticleCardImage: FC<ArticleCardImageProps> = memo(({
   src,
   alt = '',
   categoryLabel,
-  category,
   className = '',
   isDetailHero = false,
 }) => {
-  const [imgSrc, setImgSrc] = useState<string>(() => normalizeUrl(src));
+  const normalizedInitial = normalizeUrl(src);
+  const [imgSrc, setImgSrc] = useState<string>(normalizedInitial);
+  const [disableWebp, setDisableWebp] = useState<boolean>(false);
+  const [retryCount, setRetryCount] = useState<number>(0);
   const [failed, setFailed] = useState<boolean>(false);
   const [triedFallback, setTriedFallback] = useState<boolean>(false);
 
   useEffect(() => {
     setImgSrc(normalizeUrl(src));
+    setDisableWebp(false);
+    setRetryCount(0);
     setFailed(false);
     setTriedFallback(false);
   }, [src]);
 
+  const webpSrc = !disableWebp && !triedFallback ? getWebpUrlIfAvailable(imgSrc) : null;
+
   const handleError = () => {
+    // 1. If <source type="image/webp"> was active, first retry the exact original raster file without WebP
+    if (webpSrc && !disableWebp) {
+      setDisableWebp(true);
+      return;
+    }
+
+    // 2. Transient proxy/network blip: retry the exact article image once with cache-busting query
+    if (!triedFallback && retryCount < 1) {
+      setRetryCount(1);
+      const base = imgSrc.split('?')[0];
+      setImgSrc(`${base}?v=retry1`);
+      return;
+    }
+
+    // 3. Fallback to default editorial image (plain raster, no WebP source)
     if (!triedFallback) {
       setTriedFallback(true);
+      setDisableWebp(true);
       setImgSrc(DEFAULT_FALLBACK_IMAGE);
-    } else {
-      setFailed(true);
+      return;
     }
+
+    // 4. True last-resort placeholder
+    setFailed(true);
   };
 
   if (failed) {
@@ -59,8 +83,6 @@ export const ArticleCardImage: FC<ArticleCardImageProps> = memo(({
       </div>
     );
   }
-
-  const webpSrc = getWebpUrlIfAvailable(imgSrc);
 
   return (
     <div className={`relative w-full h-full overflow-hidden bg-[#FAF4F6] flex items-center justify-center ${className}`}>

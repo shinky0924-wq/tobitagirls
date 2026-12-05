@@ -1665,7 +1665,9 @@ export function injectSeoMetadata(originalHtml: string, reqUrl: string): { html:
           description = article.summary || description;
           canonicalUrl = `https://tobitashinchi-recruit.com/blog/${article.slug}`;
           ogType = 'article';
-          ogImageUrl = resolveFullImageUrl(article.eyeCatch);
+          ogImageUrl = String(article.eyeCatch || '').toLowerCase().endsWith('.svg')
+            ? 'https://tobitashinchi-recruit.com/images/home_hero_ryotei_1795337037663.jpg'
+            : resolveFullImageUrl(article.eyeCatch);
           ogImageAlt = article.title;
 
           const articleUrl = `https://tobitashinchi-recruit.com/blog/${article.slug}`;

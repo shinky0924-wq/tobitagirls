@@ -88,12 +88,17 @@ async function startServer() {
   app.use(express.json({ limit: '50mb' }));
 
   // Built-in HTTP Brotli / Gzip response compression (zero extra dependencies)
-  const COMPRESSIBLE_MIME_RE = /^(text\/(?!event-stream)|application\/(javascript|json|xml|rss\+xml|xhtml\+xml)|image\/svg\+xml)/i;
+  const COMPRESSIBLE_MIME_RE = /^(text\/(?!event-stream)|application\/(javascript|json|xml|rss\+xml|xhtml\+xml))/i;
+  const STATIC_IMAGE_PATH_RE = /\.(webp|jpe?g|png|gif|svg|ico|avif|woff2?)$/i;
   app.use((req, res, next) => {
     if (
       req.method === 'HEAD' ||
       req.path.startsWith('/@') ||
       req.path.startsWith('/node_modules/') ||
+      req.path.startsWith('/images/') ||
+      req.path.startsWith('/assets/images/') ||
+      req.path.startsWith('/src/assets/images/') ||
+      STATIC_IMAGE_PATH_RE.test(req.path) ||
       req.path === '/__vite_ping'
     ) {
       return next();

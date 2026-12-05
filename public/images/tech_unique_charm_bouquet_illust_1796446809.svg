@@ -1,0 +1,64 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="900" viewBox="0 0 1200 900">
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FFF7FA"/>
+      <stop offset="100%" stop-color="#F5E4EB"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="50%" cy="46%" r="54%">
+      <stop offset="0%" stop-color="#FFFDF8" stop-opacity="0.6"/>
+      <stop offset="100%" stop-color="#FFFDF8" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="gold" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#EBD090"/>
+      <stop offset="100%" stop-color="#C89B54"/>
+    </linearGradient>
+    <linearGradient id="rose" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#F7C7D5"/>
+      <stop offset="100%" stop-color="#DF8CA6"/>
+    </linearGradient>
+    <linearGradient id="wood" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#D7B492"/>
+      <stop offset="100%" stop-color="#B88B66"/>
+    </linearGradient>
+    <linearGradient id="sage" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#C2D6BA"/>
+      <stop offset="100%" stop-color="#8FA889"/>
+    </linearGradient>
+    
+  </defs>
+  <rect width="1200" height="900" fill="url(#bg)"/>
+  <circle cx="600" cy="430" r="460" fill="url(#glow)"/>
+  <rect x="44" y="44" width="1112" height="812" rx="32" fill="none" stroke="#E5CCD4" stroke-width="2" opacity="0.75"/>
+  <g>
+    
+    <path d="M260 770 V340 A340 270 0 0 1 940 340 V770 Z" fill="#FFFDFB" stroke="#EED6DF" stroke-width="3"/>
+    <circle cx="380" cy="240" r="46" fill="#FCE5EC" opacity="0.7"/>
+    <circle cx="810" cy="260" r="54" fill="#FBEBD6" opacity="0.7"/>
+    <circle cx="770" cy="430" r="32" fill="#E9F2E6" opacity="0.8"/>
+    <g fill="url(#sage)" stroke="#688565" stroke-width="2.5">
+      <ellipse cx="440" cy="400" rx="68" ry="26" transform="rotate(-38 440 400)"/>
+      <ellipse cx="760" cy="400" rx="68" ry="26" transform="rotate(38 760 400)"/>
+      <ellipse cx="470" cy="310" rx="58" ry="22" transform="rotate(-58 470 310)"/>
+      <ellipse cx="730" cy="310" rx="58" ry="22" transform="rotate(58 730 310)"/>
+      <ellipse cx="600" cy="245" rx="26" ry="62"/>
+    </g>
+    <path d="M450 470 L600 745 L750 470 Q600 520 450 470 Z" fill="#F7EAE2" stroke="#C5A391" stroke-width="3.5"/>
+    <path d="M485 488 L600 725 L715 488" fill="none" stroke="#E5CFC1" stroke-width="2.5"/>
+    <circle cx="515" cy="415" r="68" fill="#F8C6D6" stroke="#C37E94" stroke-width="3"/>
+    <circle cx="515" cy="415" r="36" fill="#FBE0E9"/>
+    <circle cx="515" cy="415" r="14" fill="#E8C988"/>
+    <circle cx="685" cy="415" r="64" fill="#FDE6D4" stroke="#C9997A" stroke-width="3"/>
+    <circle cx="685" cy="415" r="34" fill="#FFF3E8"/>
+    <circle cx="685" cy="415" r="13" fill="#E8C988"/>
+    <circle cx="600" cy="355" r="78" fill="url(#rose)" stroke="#B0687F" stroke-width="3.5"/>
+    <circle cx="600" cy="355" r="44" fill="#FAD2DF"/>
+    <circle cx="600" cy="355" r="18" fill="#E8C988"/>
+    <circle cx="600" cy="462" r="52" fill="#FFFFFF" stroke="#D9BAC4" stroke-width="3"/>
+    <circle cx="600" cy="462" r="16" fill="#E8C988"/>
+    <path d="M598 595 C530 555 510 625 588 612 Z" fill="url(#rose)" stroke="#AE6C82" stroke-width="3"/>
+    <path d="M602 595 C670 555 690 625 612 612 Z" fill="url(#rose)" stroke="#AE6C82" stroke-width="3"/>
+    <circle cx="600" cy="602" r="16" fill="#DF8CA6" stroke="#AE6C82" stroke-width="3"/>
+  
+  </g>
+</svg>
