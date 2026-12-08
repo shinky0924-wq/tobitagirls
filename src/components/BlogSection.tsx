@@ -67,9 +67,9 @@ const RELATED_CATEGORY_MAP: Record<string, string[]> = {
 };
 
 const BLOG_INDEX_TITLE =
-  '飛田新地のお仕事コラム｜給料・仕事内容・採用基準・未経験ガイド｜飛田ガールズ';
+  '飛田新地の働き方・給料・体験談コラム一覧（全282記事）｜飛田ガールズ';
 const BLOG_INDEX_DESCRIPTION =
-  '飛田新地で働くことを考えている女性向けのお仕事コラム。仕事内容、給料・報酬、未経験からの始め方、採用基準、面接・体験入店、待遇、サポート体制、寮、身バレ対策など、応募前に知っておきたい情報を分かりやすく紹介します。';
+  '飛田新地で働く前に知りたい仕事内容・1日の流れ、給料・売上50%バック計算、メイン・青春・裏通りの違い、未経験・30代・40代の体験談、身バレ対策や面接準備まで、複数料亭直営スタッフ監修の解説コラム全282記事を一覧で読めます。';
 
 function AvatarDisplay({
   avatar,
@@ -1497,6 +1497,56 @@ export default function BlogSection({
               })}
             </div>
 
+            {/* Post-Article Recruit LINE CTA & Quick Template Box (High-Intent Placement right after reading) */}
+            <section
+              aria-label="公式LINE相談・募集要項のご案内"
+              className="mt-10 bg-[#FFF9FA] rounded-2xl border border-[#EFE0E5] p-6 sm:p-8 text-center"
+            >
+              <h2 className="text-lg sm:text-xl font-bold text-[#2B2326]">
+                飛田新地でのお仕事を検討している方へ
+              </h2>
+              <p className="mt-2.5 text-sm text-[#5E4D53] leading-relaxed max-w-xl mx-auto">
+                仕事内容や給料、通りの違い、シフトや採用基準など、記事を読んで気になった点は公式LINEからいつでもご質問いただけます。見学のみ・体験入店前の確認も歓迎です。
+              </p>
+              <p className="mt-4 text-xs sm:text-[13px] font-bold text-[#9D3B5E]">
+                ＼ 相談・質問だけでもOK！初回は本名・顔写真不要・無理な勧誘なし ／
+              </p>
+              <div className="mt-3 flex flex-col sm:flex-row items-stretch sm:items-center justify-center gap-3">
+                <a
+                  href={OFFICIAL_LINE_URL}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  data-cta-location="blog_article_after_body"
+                  className="min-h-[46px] px-6 py-3 rounded-xl bg-[#06C755] hover:bg-[#05B34C] text-white font-bold text-sm transition-colors inline-flex items-center justify-center gap-2 whitespace-nowrap cursor-pointer shadow-xs"
+                >
+                  <MessageCircle size={16} />
+                  <span>LINEで相談・お問い合わせ</span>
+                </a>
+                <a
+                  href="/requirements"
+                  onClick={handleGoToRequirements}
+                  className="min-h-[46px] px-6 py-3 rounded-xl bg-white hover:bg-[#FFF0F4] text-[#2B2326] border border-[#D64572]/40 font-bold text-sm transition-colors inline-flex items-center justify-center gap-2 whitespace-nowrap"
+                >
+                  <FileText size={16} className="text-[#D64572]" />
+                  <span>募集要項を見る</span>
+                </a>
+              </div>
+              <LineQuickTemplateBox context="blog" />
+              <p className="mt-3 text-xs text-[#5E4D53]">
+                LINEメッセージ受付：24時間 ／ スタッフ返信：10:00〜24:00（
+                <a
+                  href={OFFICIAL_LINE_URL}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  data-cta-location="blog_article_after_body_text"
+                  className="underline hover:text-[#D64572]"
+                >
+                  公式LINE窓口
+                </a>
+                ）
+              </p>
+            </section>
+
             {/* Killer-Page Official Guide Hub Links (Internal Link Equity Concentration) */}
             <section
               aria-label="あわせて確認したい公式ガイド"
@@ -1699,52 +1749,6 @@ export default function BlogSection({
                 </button>
               ))}
             </div>
-          </section>
-
-          {/* Bottom Recruit CTA */}
-          <section className="mt-12 bg-[#FFF9FA] rounded-2xl border border-[#EFE0E5] p-6 sm:p-8 text-center">
-            <h2 className="text-lg sm:text-xl font-bold text-[#2B2326]">
-              飛田新地でのお仕事を検討している方へ
-            </h2>
-            <p className="mt-2.5 text-sm text-[#5E4D53] leading-relaxed max-w-xl mx-auto">
-              仕事内容や給料、待遇、採用基準、面接の流れなどを確認したい方は、飛田ガールズの募集要項もあわせてご覧ください。応募前のご質問や見学のご相談も受け付けています。
-            </p>
-            <p className="mt-4 text-xs sm:text-[13px] font-bold text-[#9D3B5E]">
-              ＼ 相談・質問だけでもOK！初回は本名・顔写真不要・無理な勧誘なし ／
-            </p>
-            <div className="mt-3 flex flex-col sm:flex-row items-stretch sm:items-center justify-center gap-3">
-              <a
-                href="/requirements"
-                onClick={handleGoToRequirements}
-                className="min-h-[46px] px-6 py-3 rounded-xl bg-[#D64572] hover:bg-[#9D3B5E] text-white font-bold text-sm transition-colors inline-flex items-center justify-center gap-2 whitespace-nowrap"
-              >
-                <FileText size={16} />
-                <span>募集要項を見る</span>
-              </a>
-              <a
-                href={OFFICIAL_LINE_URL}
-                target="_blank"
-                rel="noopener noreferrer"
-                data-cta-location="blog_article_bottom"
-                className="min-h-[46px] px-6 py-3 rounded-xl bg-white hover:bg-[#FFF0F4] text-[#2B2326] border border-[#D64572]/40 font-bold text-sm transition-colors inline-flex items-center justify-center gap-2 whitespace-nowrap cursor-pointer"
-              >
-                <MessageCircle size={16} className="text-[#06C755]" />
-                <span>LINEで相談・お問い合わせ</span>
-              </a>
-            </div>
-            <LineQuickTemplateBox context="blog" />
-            <p className="mt-3 text-xs text-[#5E4D53]">
-              LINEメッセージ受付：24時間 ／ スタッフ返信：10:00〜24:00（
-              <a
-                href={OFFICIAL_LINE_URL}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="underline hover:text-[#D64572]"
-              >
-                公式LINE窓口
-              </a>
-              ）
-            </p>
           </section>
         </div>
       )}

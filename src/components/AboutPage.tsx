@@ -16,8 +16,8 @@ interface AboutPageProps {
 
 export default function AboutPage({ onNavigateHome, onNavigateBlog, onCtaclick }: AboutPageProps) {
   useEffect(() => {
-    document.title = '飛田ガールズについて｜運営者情報・複数料亭直営グループの採用体制【公式】';
-    const desc = '大阪・飛田新地（メイン通り・青春通り・裏通り）で複数の料亭を運営するグループの直接採用窓口「飛田ガールズ」の運営形態、グループ名・店舗名非公開の理由、女性スタッフのサポート方針、情報発信・編集ポリシーをご紹介します。';
+    document.title = '飛田ガールズとは？複数料亭直営の公式求人窓口・運営者情報【紹介料0円】';
+    const desc = '飛田ガールズは大阪・飛田新地（メイン・青春・裏通り）で複数の料亭を運営するグループの直接採用窓口です。紹介業者・スカウトではなく紹介料0円。グループ名・個別店舗名を非公開にする理由や女性スタッフのサポート体制・編集方針をご案内します。';
     const canonicalUrl = 'https://tobitashinchi-recruit.com/about';
 
     const metaDesc = document.querySelector('meta[name="description"]');

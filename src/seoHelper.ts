@@ -1812,8 +1812,8 @@ export function injectSeoMetadata(originalHtml: string, reqUrl: string): { html:
       }
     }
   } else if (cleanPath === '/blog' || cleanPath === '/blog/') {
-    title = '飛田新地のお仕事コラム｜給料・仕事内容・採用基準・未経験ガイド｜飛田ガールズ';
-    description = '飛田新地で働くことを考えている女性向けのお仕事コラム。仕事内容、給料・報酬、未経験からの始め方、採用基準、面接・体験入店、待遇、サポート体制、寮、身バレ対策など、応募前に知っておきたい情報を分かりやすく紹介します。';
+    title = '飛田新地の働き方・給料・体験談コラム一覧（全282記事）｜飛田ガールズ';
+    description = '飛田新地で働く前に知りたい仕事内容・1日の流れ、給料・売上50%バック計算、メイン・青春・裏通りの違い、未経験・30代・40代の体験談、身バレ対策や面接準備まで、複数料亭直営スタッフ監修の解説コラム全282記事を一覧で読めます。';
     canonicalUrl = 'https://tobitashinchi-recruit.com/blog';
     ogImageUrl = 'https://tobitashinchi-recruit.com/images/blog_hero_editorial_guide_1795658839229.jpg';
     ogImageAlt = '飛田新地のお仕事コラム｜飛田ガールズ';
@@ -1955,8 +1955,8 @@ export function injectSeoMetadata(originalHtml: string, reqUrl: string): { html:
       ]
     }, null, 2);
   } else if (cleanPath === '/about' || cleanPath === '/company') {
-    title = '飛田ガールズについて｜運営者情報・複数料亭直営グループの採用体制【公式】';
-    description = '大阪・飛田新地（メイン通り・青春通り・裏通り）で複数の料亭を運営するグループの直接採用窓口「飛田ガールズ」の運営形態、グループ名・店舗名非公開の理由、女性スタッフのサポート方針、情報発信・編集ポリシーをご紹介します。';
+    title = '飛田ガールズとは？複数料亭直営の公式求人窓口・運営者情報【紹介料0円】';
+    description = '飛田ガールズは大阪・飛田新地（メイン・青春・裏通り）で複数の料亭を運営するグループの直接採用窓口です。紹介業者・スカウトではなく紹介料0円。グループ名・個別店舗名を非公開にする理由や女性スタッフのサポート体制・編集方針をご案内します。';
     canonicalUrl = 'https://tobitashinchi-recruit.com/about';
     ogImageUrl = DEFAULT_IMAGE;
     ogImageAlt = '飛田ガールズ 運営者情報';
@@ -1968,8 +1968,8 @@ export function injectSeoMetadata(originalHtml: string, reqUrl: string): { html:
           '@type': 'AboutPage',
           '@id': 'https://tobitashinchi-recruit.com/about#aboutpage',
           'url': 'https://tobitashinchi-recruit.com/about',
-          'name': '飛田ガールズについて｜運営者情報・複数料亭直営グループの採用体制【公式】',
-          'description': '大阪・飛田新地（メイン通り・青春通り・裏通り）で複数の料亭を運営するグループの直接採用窓口「飛田ガールズ」の運営形態、グループ名・店舗名非公開の理由、女性スタッフのサポート方針、情報発信・編集ポリシーをご紹介します。',
+          'name': '飛田ガールズとは？複数料亭直営の公式求人窓口・運営者情報【紹介料0円】',
+          'description': '飛田ガールズは大阪・飛田新地（メイン・青春・裏通り）で複数の料亭を運営するグループの直接採用窓口です。紹介業者・スカウトではなく紹介料0円。グループ名・個別店舗名を非公開にする理由や女性スタッフのサポート体制・編集方針をご案内します。',
           'dateModified': FAQ_LAST_UPDATED_ISO,
           'inLanguage': 'ja-JP',
           'isPartOf': {
