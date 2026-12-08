@@ -334,7 +334,7 @@ export function mergeWithDefaultArticles(incomingArticles: BlogArticle[]): { mer
   return { merged: sortArticlesByDate(merged, 'newest'), hasChanges };
 }
 
-const BLOG_DATA_VERSION = '20261208_thin_rewrite_seasonal_v51';
+const BLOG_DATA_VERSION = '20261208_entity_unify_v52';
 let cachedDefaultArticles: BlogArticle[] | null = null;
 
 function getSortedDefaultArticles(): BlogArticle[] {

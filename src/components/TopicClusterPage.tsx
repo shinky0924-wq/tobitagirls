@@ -421,7 +421,7 @@ export default function TopicClusterPage({
                   <div className="p-3 bg-white border-t border-[#F0E5EA] text-[11px] text-[#85818A] flex items-center justify-between">
                     <span className="flex items-center gap-1">
                       <LucideIcon name="ShieldCheck" size={13} className="text-[#D94B7A]" />
-                      <span>飛田新地 老舗料亭直営公式</span>
+                      <span>飛田新地 複数料亭運営グループ直営</span>
                     </span>
                     <span className="font-bold text-[#D94B7A]">{data.badge}</span>
                   </div>

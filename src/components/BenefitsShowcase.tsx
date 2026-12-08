@@ -184,7 +184,7 @@ export default function BenefitsShowcase({ onCtaclickWithData, onCtaclick }: Ben
             </h2>
 
             <p className="text-xs sm:text-sm md:text-base text-zinc-600 leading-relaxed mb-4">
-              当直営料亭では、働く女性キャストが余計な金銭的・精神的負担なく働けるよう待遇・サポートを整えています。理不尽な天引きや雑費は一切なく、家具家電付きのオートロック個室マンション寮のご相談や往復交通費の支給（規定あり）など、条件を明確にお伝えしたうえでサポートいたします。
+              当グループの直営料亭では、働く女性キャストが余計な金銭的・精神的負担なく働けるよう待遇・サポートを整えています。理不尽な天引きや雑費は一切なく、家具家電付きのオートロック個室マンション寮のご相談や往復交通費の支給（規定あり）など、条件を明確にお伝えしたうえでサポートいたします。
             </p>
 
             {/* Quick Trust Checklist Pills */}
@@ -263,7 +263,7 @@ export default function BenefitsShowcase({ onCtaclickWithData, onCtaclick }: Ben
             </span>
           </div>
           <p className="text-xs sm:text-sm text-zinc-700 leading-relaxed font-medium">
-            当直営料亭では「引かれ物一切なし（完全0円）」を徹底。家具家電付きの完全個室マンション寮のご相談や、遠方からの往復交通費支給（規定・上限等は事前確認）、衣装・コスメ・ヘアアイロンの無料完備など、無理なく働ける待遇をご用意しています。
+            当グループの直営料亭では「引かれ物一切なし（完全0円）」を徹底。家具家電付きの完全個室マンション寮のご相談や、遠方からの往復交通費支給（規定・上限等は事前確認）、衣装・コスメ・ヘアアイロンの無料完備など、無理なく働ける待遇をご用意しています。
           </p>
         </div>
 
@@ -351,11 +351,11 @@ export default function BenefitsShowcase({ onCtaclickWithData, onCtaclick }: Ben
         <div className="flex items-center gap-2 mb-3">
           <LucideIcon name="CheckCheck" size={18} className="text-rose-600" />
           <h3 className="font-display font-bold text-base sm:text-lg text-zinc-900">
-            当直営店の安心待遇 vs 一般的な他店・他業種の比較
+            当グループ直営料亭の安心待遇 vs 一般的な他店・他業種の比較
           </h3>
         </div>
         <p className="text-xs text-zinc-600 mb-4">
-          「求人票に書いてあることと実際が違った」という後悔をさせないために、当店はすべての条件を100%オープンに公開しています。
+          「求人票に書いてあることと実際が違った」という後悔をさせないために、当グループはすべての条件を100%オープンに公開しています。
         </p>
 
         <div className="overflow-x-auto rounded-xl border border-gray-200 shadow-2xs">
@@ -363,7 +363,7 @@ export default function BenefitsShowcase({ onCtaclickWithData, onCtaclick }: Ben
             <thead className="bg-rose-50 text-rose-900 font-bold border-b border-gray-200">
               <tr>
                 <th className="p-3 w-1/4">待遇・サポート項目</th>
-                <th className="p-3 w-2/5 bg-rose-100/80 text-rose-950 font-extrabold">当直営料亭（飛田ガールズ）</th>
+                <th className="p-3 w-2/5 bg-rose-100/80 text-rose-950 font-extrabold">当グループ直営料亭（飛田ガールズ）</th>
                 <th className="p-3 w-1/3 bg-gray-100 text-gray-700">一般的な他店・風俗他店</th>
               </tr>
             </thead>

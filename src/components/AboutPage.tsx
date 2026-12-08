@@ -69,6 +69,8 @@ export default function AboutPage({ onNavigateHome, onNavigateBlog, onCtaclick }
           '@type': 'Organization',
           '@id': `${OFFICIAL_DOMAIN}/#organization`,
           name: '飛田ガールズ（飛田新地・複数料亭運営グループの直接採用窓口）',
+          alternateName: ['飛田ガールズ', '飛田ガールズ公式'],
+          disambiguatingDescription: '「飛田ガールズ」は働く女性の一般呼称や求人紹介業者・求人ポータルサイトではなく、大阪・飛田新地（メイン通り・青春通り・裏通り）にある複数の料亭を運営するグループの公式直接採用窓口です（グループ名・個別店舗名は非公開）。',
           description: '大阪・飛田新地（メイン通り・青春通り・裏通り）にある複数の料亭を運営するグループの直接採用窓口。求人紹介業者・仲介業者・求人ポータルサイトではなく、グループ名・個別店舗名はプライバシー保護および運営配慮のため非公開とし、「飛田ガールズ」として女性を直接募集しています。',
           url: `${OFFICIAL_DOMAIN}/`,
           sameAs: OFFICIAL_SAME_AS_URLS,

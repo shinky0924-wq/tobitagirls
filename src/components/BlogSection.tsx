@@ -9,6 +9,7 @@ import {
   sortArticlesByDate,
 } from '../blogData';
 import { ArticleCardImage } from './ArticleCardImage';
+import LineQuickTemplateBox from './LineQuickTemplateBox';
 import {
   Search,
   X,
@@ -1709,7 +1710,7 @@ export default function BlogSection({
               仕事内容や給料、待遇、採用基準、面接の流れなどを確認したい方は、飛田ガールズの募集要項もあわせてご覧ください。応募前のご質問や見学のご相談も受け付けています。
             </p>
             <p className="mt-4 text-xs sm:text-[13px] font-bold text-[#9D3B5E]">
-              ＼ 相談だけ・質問だけでもOK！匿名・顔写真不要・無理な勧誘なし ／
+              ＼ 相談・質問だけでもOK！初回は本名・顔写真不要・無理な勧誘なし ／
             </p>
             <div className="mt-3 flex flex-col sm:flex-row items-stretch sm:items-center justify-center gap-3">
               <a
@@ -1731,6 +1732,7 @@ export default function BlogSection({
                 <span>LINEで相談・お問い合わせ</span>
               </a>
             </div>
+            <LineQuickTemplateBox context="blog" />
             <p className="mt-3 text-xs text-[#5E4D53]">
               LINEメッセージ受付：24時間 ／ スタッフ返信：10:00〜24:00（
               <a

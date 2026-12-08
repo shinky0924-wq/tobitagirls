@@ -9,6 +9,7 @@ import LucideIcon from './LucideIcon';
 import { LINE_OFFICIAL_URL } from '../data';
 import { updatePageJsonLd } from '../utils/jsonLd';
 import WebpPicture from './WebpPicture';
+import LineQuickTemplateBox from './LineQuickTemplateBox';
 
 interface SalaryPageProps {
   onNavigateHome: () => void;
@@ -1554,7 +1555,7 @@ export default function SalaryPage({
               客観的な違い
             </span>
             <h2 className="text-xl sm:text-2xl md:text-[23px] font-black text-[#35313A] leading-snug tracking-tight text-balance max-w-2xl">
-              待遇の比較（当直営店と一般的な他店）
+              待遇の比較（当グループ直営料亭と一般的な他店）
             </h2>
             <p className="text-xs sm:text-[14px] text-[#85818A] mt-2 leading-relaxed">
               入店後のギャップや後悔を避けるため、確認できる客観的な待遇の違いを透明に公開しています。
@@ -1567,7 +1568,7 @@ export default function SalaryPage({
               <thead className="bg-[#FFF9FB] text-[#35313A] font-bold border-b border-[#F0E5EA]">
                 <tr>
                   <th className="p-4 w-1/4">待遇・サポート項目</th>
-                  <th className="p-4 w-2/5 bg-[#FCE8EF]/70 text-[#D94B7A] font-extrabold">当直営店（飛田ガールズ）</th>
+                  <th className="p-4 w-2/5 bg-[#FCE8EF]/70 text-[#D94B7A] font-extrabold">当グループ直営料亭（飛田ガールズ）</th>
                   <th className="p-4 w-1/3 text-[#85818A]">一般的な他店・風俗他店</th>
                 </tr>
               </thead>
@@ -1594,7 +1595,7 @@ export default function SalaryPage({
               <div key={idx} className="p-4 rounded-2xl bg-[#FFF9FB] border border-[#F0E5EA] space-y-2">
                 <span className="font-bold text-xs text-[#35313A] block">{comp.item}</span>
                 <div className="bg-white p-2.5 rounded-xl border border-[#F0E5EA]">
-                  <span className="text-[10px] font-bold text-[#D94B7A] block">当直営店</span>
+                  <span className="text-[10px] font-bold text-[#D94B7A] block">当グループ直営料亭</span>
                   <span className="text-xs font-bold text-[#35313A] flex items-center gap-1 mt-0.5">
                     <LucideIcon name="Check" size={13} className="text-[#D94B7A] shrink-0" />
                     <span>{comp.ourShop}</span>
@@ -1794,6 +1795,7 @@ export default function SalaryPage({
                 href={LINE_OFFICIAL_URL}
                 target="_blank"
                 rel="noopener noreferrer"
+                data-cta-location="salary_bottom"
                 onClick={(e) => {
                   e.preventDefault();
                   handleLineClick('【給料・待遇の相談】給料や待遇について分からない点があり、まずは質問してみたいです。');
@@ -1804,9 +1806,11 @@ export default function SalaryPage({
                 <span>LINEで質問・相談する</span>
               </a>
               <p className="text-xs text-[#85818A] font-bold mt-2">
-                ※相談だけでもOK・応募を急かすことは一切ありません
+                ※相談・質問だけでもOK ／ 初回は本名・顔写真不要 ／ 応募を急かすことは一切ありません
               </p>
             </div>
+
+            <LineQuickTemplateBox context="salary" />
 
             <div className="pt-2 text-[11px] sm:text-xs text-[#85818A] space-y-1">
               <p>24時間受付中 / 相談無料 / 匿名相談OK</p>

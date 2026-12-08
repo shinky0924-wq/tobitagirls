@@ -9,6 +9,7 @@ import LucideIcon from './LucideIcon';
 import { LINE_OFFICIAL_URL } from '../data';
 import { updatePageJsonLd } from '../utils/jsonLd';
 import { getWebpUrlIfAvailable } from '../utils/webpManifest';
+import LineQuickTemplateBox from './LineQuickTemplateBox';
 
 interface FlowPageProps {
   onNavigateHome: () => void;
@@ -868,9 +869,20 @@ export default function FlowPage({
                 </p>
               </div>
               <div className="pt-3 border-t border-[#F0E5EA] text-[13px] text-[#85818A]">
-                ※別の通りや雰囲気の違う店舗を見学したい場合の相談も可能です。しつこい連絡や引き止めは行いません。
+                ※別の通りや雰囲気の違う店舗を見学したい場合の相談も可能です。働いた分はその場で全額日払い・無理な引き止めや連絡は一切行いません。
               </div>
             </div>
+          </div>
+
+          <div className="p-5 sm:p-6 rounded-2xl bg-white border border-[#F0E5EA] space-y-2.5">
+            <h3 className="text-[15px] sm:text-[16px] font-bold text-[#35313A] flex items-center gap-2">
+              <LucideIcon name="ShieldCheck" size={16} className="text-[#D94B7A] shrink-0" />
+              <span>複数料亭の直営グループならではの店舗案内・控え室について</span>
+            </h3>
+            <ul className="text-[13.5px] sm:text-[14px] text-[#35313A] space-y-1.5 leading-relaxed">
+              <li>・<strong>希望に合う店舗をご案内：</strong>面談やLINE相談でご希望（通り・シフト・雰囲気・年齢層など）を伺ったうえで、グループ運営の複数料亭の中から合う店舗をご案内します（※グループ名・個別店舗名はプライバシー保護のため非公開）。</li>
+              <li>・<strong>控え室と待機方法：</strong>控え室はWi-Fi・待機中のスマホ利用・飲食やお弁当持ち込み・個人ロッカー・休憩や仮眠に対応しています（※待機ローテーション方法や細かな設備は店舗により異なるため、見学時に事前確認できます）。</li>
+            </ul>
           </div>
         </section>
 
@@ -1128,6 +1140,7 @@ export default function FlowPage({
               href={LINE_OFFICIAL_URL}
               target="_blank"
               rel="noopener noreferrer"
+              data-cta-location="flow_bottom"
               onClick={(e) => {
                 e.preventDefault();
                 handleLineClick('【面接・体験入店ページより】面接前に少し質問・相談したいことがあります。');
@@ -1137,10 +1150,12 @@ export default function FlowPage({
               <LucideIcon name="MessageCircle" size={20} className="fill-white text-white shrink-0" />
               <span>LINEで質問・相談する</span>
             </a>
-            <span className="text-[14px] font-bold text-[#D94B7A]">
-              応募前の質問だけでもOK
+            <span className="text-[13px] sm:text-[14px] font-bold text-[#D94B7A]">
+              相談・質問だけでもOK ／ 初回は本名・顔写真不要
             </span>
           </div>
+
+          <LineQuickTemplateBox context="flow" />
         </section>
 
 

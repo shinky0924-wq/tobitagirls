@@ -246,7 +246,7 @@ export default function RecruitHub({
       bannerHeadline: "お店選びで失敗しないために",
       bannerSubtext: "比較したいポイント",
       questionTitle: "お店選び｜通りごとの特徴と安心の直営店",
-      tagline: "各通りの特徴・確認ポイントと当直営料亭のご案内",
+      tagline: "各通りの特徴・確認ポイントと当グループ直営料亭のご案内",
       badge: "直営安心",
       icon: "Store",
       image: "/images/cat_08_shops_1794165005681.jpg",

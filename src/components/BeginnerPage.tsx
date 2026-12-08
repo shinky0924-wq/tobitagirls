@@ -10,6 +10,7 @@ import { LINE_OFFICIAL_URL } from '../data';
 import { BLOG_ARTICLE_SUMMARIES as BLOG_ARTICLES } from '../blogSummaryData';
 import { updatePageJsonLd } from '../utils/jsonLd';
 import WebpPicture from './WebpPicture';
+import LineQuickTemplateBox from './LineQuickTemplateBox';
 
 interface BeginnerPageProps {
   onNavigateHome: () => void;
@@ -901,6 +902,18 @@ export default function BeginnerPage({
                 </ul>
               </div>
             </div>
+
+            <div className="p-4 sm:p-5 rounded-2xl bg-[#FFF9FB] border border-[#F0E5EA] space-y-2.5">
+              <h4 className="text-sm font-bold text-[#35313A] flex items-center gap-1.5">
+                <LucideIcon name="ShieldCheck" size={15} className="text-[#D94B7A] shrink-0" />
+                <span>飛田ガールズ（複数料亭運営グループの直接採用窓口）で確認済みの安心ポイント</span>
+              </h4>
+              <ul className="text-xs sm:text-[13px] text-[#35313A] space-y-1.5 leading-relaxed">
+                <li>・<strong>複数料亭から合う店舗をご案内：</strong>面談やLINE相談でご希望（通り・シフト・雰囲気・年齢層など）を伺い、グループ運営の複数料亭の中から合う店舗をご案内します（※グループ名・個別店舗名はプライバシー保護のため非公開）。</li>
+                <li>・<strong>控え室設備と待機方法：</strong>控え室ではWi-Fi・待機中のスマホ利用・飲食やお弁当持ち込み・個人ロッカー・休憩や仮眠に対応しています（※待機ローテーション方法や細かな設備は店舗により異なります）。</li>
+                <li>・<strong>体験入店のみでの辞退も安心：</strong>体験入店だけして入店を見送った場合でも、働いた分はその場で全額日払いでお渡しし、無理な引き止めは行いません。</li>
+              </ul>
+            </div>
           </div>
         </section>
 
@@ -1073,6 +1086,7 @@ export default function BeginnerPage({
               href={LINE_OFFICIAL_URL}
               target="_blank"
               rel="noopener noreferrer"
+              data-cta-location="beginner_bottom"
               onClick={(e) => {
                 e.preventDefault();
                 handleLineClick('【未経験ページからの相談】初日の流れや仕事内容について、応募前に少し質問してみたいです。');
@@ -1083,9 +1097,11 @@ export default function BeginnerPage({
               <span>LINEで質問・相談する</span>
             </a>
             <span className="text-xs font-bold text-[#D94B7A] bg-[#FCE8EF] px-3.5 py-1.5 rounded-full border border-[#F0E5EA]">
-              応募前の質問だけでもOK
+              相談だけOK・初回は本名・顔写真不要
             </span>
           </div>
+
+          <LineQuickTemplateBox context="beginner" />
         </section>
 
 

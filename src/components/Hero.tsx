@@ -54,7 +54,7 @@ export default function Hero({ content, onScrollToSalaryOrJob }: HeroProps) {
             <div className="flex items-center gap-2.5" id="hero-tagline">
               <span className="w-6 h-px bg-primary shrink-0" aria-hidden="true" />
               <span className="text-xs sm:text-sm font-bold tracking-wider text-primary">
-                {content?.tagline || '24時間受付中 ・ 店舗直営公式求人'}
+                {content?.tagline || '24時間受付中 ・ 複数料亭運営グループの直接採用窓口'}
               </span>
             </div>
 
@@ -102,7 +102,7 @@ export default function Hero({ content, onScrollToSalaryOrJob }: HeroProps) {
                 </span>
               </h1>
               <p className="font-sans font-bold text-sm sm:text-base text-secondary">
-                飛田ガールズ｜料亭直営の公式求人窓口
+                飛田ガールズ｜複数料亭を運営するグループの直接採用窓口
               </p>
             </div>
 
@@ -112,11 +112,11 @@ export default function Hero({ content, onScrollToSalaryOrJob }: HeroProps) {
             >
               <p>
                 {content?.descriptionLine1 ||
-                  '初めてでも安心できるよう、お仕事の内容やお給料の仕組み、働き方まで事前にわかりやすくご案内しています。'}
+                  '飛田ガールズは求人紹介業者・ポータルサイトではなく、飛田新地（メイン通り・青春通り・裏通り）で複数の料亭を運営するグループの直接採用窓口です。'}
               </p>
               <p>
                 {content?.descriptionLine2 ||
-                  '料亭直営の公式求人窓口だからこそ、無理な勧誘やあいまいな説明はありません。'}
+                  'グループ名・個別店舗名はプライバシー保護のため非公開とし、ご希望（通り・シフト・雰囲気・年齢層など）を伺ったうえで合う直営店舗をご案内しています。'}
               </p>
               <p>
                 {content?.descriptionLine3 ||
@@ -156,11 +156,11 @@ export default function Hero({ content, onScrollToSalaryOrJob }: HeroProps) {
                   id="hero-reassurance-microcopy"
                 >
                   <LucideIcon name="ShieldCheck" size={14} className="text-[#06C755] shrink-0" />
-                  <span>相談だけ・質問だけでもOK ／ 匿名・顔写真不要 ／ 無理な勧誘なし</span>
+                  <span>相談・質問だけでもOK ／ 初回は本名・顔写真不要 ／ 無理な勧誘なし</span>
                 </p>
                 <p className="text-xs sm:text-[13px] text-on-surface-variant flex items-center gap-1.5" id="hero-badge">
                   <LucideIcon name="CheckCircle2" size={14} className="text-primary shrink-0" />
-                  <span>{content?.badgeText || '複数料亭の直営公式窓口だから未経験の方も安心のサポート体制'}</span>
+                  <span>{content?.badgeText || '複数料亭の直接採用窓口だからこそ希望に合う店舗をご案内できます'}</span>
                 </p>
               </div>
             </div>
