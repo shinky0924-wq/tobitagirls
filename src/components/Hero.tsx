@@ -132,6 +132,7 @@ export default function Hero({ content, onScrollToSalaryOrJob }: HeroProps) {
                   target="_blank"
                   rel="noopener noreferrer"
                   id="hero-line-cta"
+                  data-cta-location="hero_primary"
                   className="inline-flex items-center justify-center gap-2.5 bg-[#06C755] hover:bg-[#05b34c] text-white font-sans font-bold text-sm sm:text-[15px] px-7 py-3.5 rounded-xl shadow-sm hover:shadow-md transition-all min-h-[52px]"
                 >
                   <LucideIcon name="MessageCircle" size={19} className="fill-white text-white shrink-0" />
@@ -149,10 +150,19 @@ export default function Hero({ content, onScrollToSalaryOrJob }: HeroProps) {
                 </button>
               </div>
 
-              <p className="text-xs sm:text-[13px] text-on-surface-variant flex items-center gap-1.5" id="hero-badge">
-                <LucideIcon name="CheckCircle2" size={14} className="text-primary shrink-0" />
-                <span>{content?.badgeText || '店舗直営だから未経験の方も安心のサポート体制'}</span>
-              </p>
+              <div className="space-y-1.5">
+                <p
+                  className="text-xs sm:text-[13px] font-semibold text-secondary flex flex-wrap items-center gap-x-2 gap-y-1"
+                  id="hero-reassurance-microcopy"
+                >
+                  <LucideIcon name="ShieldCheck" size={14} className="text-[#06C755] shrink-0" />
+                  <span>相談だけ・質問だけでもOK ／ 匿名・顔写真不要 ／ 無理な勧誘なし</span>
+                </p>
+                <p className="text-xs sm:text-[13px] text-on-surface-variant flex items-center gap-1.5" id="hero-badge">
+                  <LucideIcon name="CheckCircle2" size={14} className="text-primary shrink-0" />
+                  <span>{content?.badgeText || '複数料亭の直営公式窓口だから未経験の方も安心のサポート体制'}</span>
+                </p>
+              </div>
             </div>
           </motion.div>
 

@@ -8,15 +8,34 @@ import { GLOSSARY_TERMS } from '../glossaryData';
 export const OFFICIAL_DOMAIN = 'https://tobitashinchi-recruit.com';
 export const OFFICIAL_LINE_URL = 'https://lin.ee/phFZoea';
 
+function getEnvSocialSameAsUrls(): string[] {
+  try {
+    const raw =
+      ((typeof import.meta !== 'undefined' && (import.meta as any)?.env?.VITE_OFFICIAL_SOCIAL_SAME_AS) ||
+        (typeof process !== 'undefined' && (process.env?.VITE_OFFICIAL_SOCIAL_SAME_AS || process.env?.OFFICIAL_SOCIAL_SAME_AS)) ||
+        '') as string;
+    if (!raw) return [];
+    return raw
+      .split(',')
+      .map((s) => s.trim())
+      .filter((s) => /^https:\/\/[^\s]+$/i.test(s));
+  } catch {
+    return [];
+  }
+}
+
 /**
  * 公式サイトおよび公式外部アカウントの同一実体（sameAs）リスト
- * 新しい公式SNS（X / note / YouTube等）を開設した際はここに追加することで
+ * VITE_OFFICIAL_SOCIAL_SAME_AS（カンマ区切り）で公式X・note等を追加すると
  * 全ページのOrganization JSON-LDへ一括反映されます。
  */
-export const OFFICIAL_SAME_AS_URLS: string[] = [
-  `${OFFICIAL_DOMAIN}/`,
-  OFFICIAL_LINE_URL,
-];
+export const OFFICIAL_SAME_AS_URLS: string[] = Array.from(
+  new Set([
+    `${OFFICIAL_DOMAIN}/`,
+    OFFICIAL_LINE_URL,
+    ...getEnvSocialSameAsUrls(),
+  ])
+);
 
 export interface CanonicalAuthorEntity {
   key: string;
@@ -33,7 +52,7 @@ export const CANONICAL_AUTHORS: CanonicalAuthorEntity[] = [
     idUrl: `${OFFICIAL_DOMAIN}/about#author-sakura`,
     name: 'さくら',
     jobTitle: '女性サポート統括スタッフ（相談窓口歴8年）',
-    description: '飛田新地の老舗料亭直営窓口にてのべ1,000名以上の応募相談・現場サポートを担当。未経験女性の不安解消と衛生・安全管理基準の正確かつ誠実な情報発信を統括。',
+    description: '飛田新地で複数の料亭を運営するグループの直営採用窓口にて、のべ1,000名以上の応募相談・現場サポートを担当。未経験女性の不安解消と衛生・安全管理基準の正確かつ誠実な情報発信を統括。',
     knowsAbout: ['飛田新地求人案内', '未経験女性サポート', '身バレ・プライバシー対策', '衛生安全ルール'],
   },
   {

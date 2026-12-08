@@ -668,6 +668,55 @@ export default function FlowPage({
               </p>
             </div>
           </div>
+
+          {/* 必要書類セルフチェック表 ＆ 初日リアルタイムライン */}
+          <div className="pt-4 border-t border-[#F0E5EA] space-y-5">
+            <h3 className="text-[16px] sm:text-[18px] font-bold text-[#35313A]">
+              必要書類セルフチェック表（住民票原本 vs パスポート）
+            </h3>
+            <div className="overflow-x-auto rounded-xl border border-[#F0E5EA]">
+              <table className="w-full text-[13.5px] text-left border-collapse">
+                <thead className="bg-[#FCE8EF] text-[#35313A] font-bold">
+                  <tr>
+                    <th className="p-3.5 border-b border-[#F0E5EA] whitespace-nowrap">準備パターン</th>
+                    <th className="p-3.5 border-b border-[#F0E5EA]">持参する公的書類</th>
+                    <th className="p-3.5 border-b border-[#F0E5EA]">注意点・取得のコツ</th>
+                  </tr>
+                </thead>
+                <tbody className="divide-y divide-[#F0E5EA] bg-white text-[#35313A]">
+                  <tr>
+                    <td className="p-3.5 font-bold bg-[#FFF9FB] whitespace-nowrap">パターンA（住民票）</td>
+                    <td className="p-3.5">本籍地記載の住民票原本（発行3ヶ月以内・マイナンバー記載なし）＋顔写真付き公的身分証</td>
+                    <td className="p-3.5">マイナンバーカードがあればコンビニ交付で土日祝も取得できます</td>
+                  </tr>
+                  <tr>
+                    <td className="p-3.5 font-bold bg-[#FFF9FB] whitespace-nowrap">パターンB（パスポート）</td>
+                    <td className="p-3.5">有効期限内の日本国パスポート原本</td>
+                    <td className="p-3.5">住民票をすぐ用意できない場合、パスポートのみで体験入店の年齢確認に対応可能</td>
+                  </tr>
+                  <tr>
+                    <td className="p-3.5 font-bold bg-[#FFF9FB] whitespace-nowrap">見学・相談のみ</td>
+                    <td className="p-3.5">書類・履歴書ともに不要（普段の私服でOK）</td>
+                    <td className="p-3.5">話を聞いて後日改めて体験入店を予約することもできます</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+
+            <div className="p-4 sm:p-5 rounded-2xl bg-[#FFF9FB] border border-[#F0E5EA] space-y-2.5">
+              <h4 className="text-[15px] font-bold text-[#D94B7A]">
+                未経験の方のリアルな1日タイムライン例（昼シフト 10:00〜17:00 体験入店）
+              </h4>
+              <ol className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2.5 text-[13px] text-[#35313A] leading-relaxed">
+                <li className="bg-white p-3 rounded-xl border border-[#F0E5EA]"><strong className="text-[#D94B7A]">10:00 待ち合わせ・面談</strong><br />最寄り駅で女性スタッフと合流し、条件確認・店舗見学（約30分）</li>
+                <li className="bg-white p-3 rounded-xl border border-[#F0E5EA]"><strong className="text-[#D94B7A]">10:30 着替え・口頭説明</strong><br />無料衣装を選び、接客手順・衛生ルールを座学で確認（約20分）</li>
+                <li className="bg-white p-3 rounded-xl border border-[#F0E5EA]"><strong className="text-[#D94B7A]">11:00 体験スタート</strong><br />仲居さんが隣で呼び込み・案内をサポートしながら短時間接客</li>
+                <li className="bg-white p-3 rounded-xl border border-[#F0E5EA]"><strong className="text-[#D94B7A]">13:30 こまめな休憩</strong><br />女性専用待機スペースで軽食・スマホ充電・メイク直し</li>
+                <li className="bg-white p-3 rounded-xl border border-[#F0E5EA]"><strong className="text-[#D94B7A]">14:00 後半スタート</strong><br />自分のペースで接客。困った時はいつでも仲居さんに相談OK</li>
+                <li className="bg-white p-3 rounded-xl border border-[#F0E5EA]"><strong className="text-[#D94B7A]">17:00 精算・全額現金日払い</strong><br />私服に着替えて当日の売上50%を全額現金手渡しで退勤</li>
+              </ol>
+            </div>
+          </div>
         </section>
 
 

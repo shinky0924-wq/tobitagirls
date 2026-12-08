@@ -100,10 +100,14 @@ export default function LineCtaSection(_props: LineCtaSectionProps) {
 
           {/* Main LINE CTA & Clear Time Separation */}
           <div className="mt-8 text-center space-y-3">
+            <p className="text-xs sm:text-[13px] font-bold text-primary tracking-wide">
+              ＼ 相談だけ・質問だけでもOK！匿名・顔写真不要・無理な勧誘なし ／
+            </p>
             <a
               href={LINE_OFFICIAL_URL}
               target="_blank"
               rel="noopener noreferrer"
+              data-cta-location="line_cta_section"
               className="inline-flex items-center justify-center gap-3 bg-[#06C755] hover:bg-[#05b34c] text-white font-bold text-base px-8 py-4 rounded-xl shadow-md hover:shadow-lg transition-all duration-200 cursor-pointer w-full sm:w-auto min-h-[52px]"
             >
               <LucideIcon name="MessageCircle" size={22} className="text-white" />

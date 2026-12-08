@@ -28,6 +28,7 @@ import {
   buildArticleCitations,
   calculateArticleWordCount,
 } from '../utils/knowledgeGraph';
+import { getKillerPageLinksForArticle } from '../utils/killerPageLinks';
 
 const SEARCH_SUGGESTIONS = [
   '未経験',
@@ -1495,6 +1496,65 @@ export default function BlogSection({
               })}
             </div>
 
+            {/* Killer-Page Official Guide Hub Links (Internal Link Equity Concentration) */}
+            <section
+              aria-label="あわせて確認したい公式ガイド"
+              className="mt-10 p-5 sm:p-6 bg-[#FFF9FA] rounded-2xl border border-[#EFE0E5]"
+            >
+              <div className="flex items-center justify-between gap-2 mb-3.5">
+                <h2 className="text-sm sm:text-[15px] font-bold text-[#2B2326]">
+                  あわせて確認したい飛田ガールズ公式ガイド
+                </h2>
+                <a
+                  href="/"
+                  onClick={(e) => {
+                    if (onNavigateHome) {
+                      e.preventDefault();
+                      onNavigateHome();
+                    }
+                  }}
+                  className="text-xs font-semibold text-[#9D3B5E] hover:text-[#D64572] hover:underline shrink-0"
+                >
+                  求人トップへ
+                </a>
+              </div>
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                {getKillerPageLinksForArticle(
+                  currentArticle.category,
+                  currentArticle.tags,
+                  currentArticle.title
+                ).map((guide) => (
+                  <a
+                    key={guide.path}
+                    href={guide.path}
+                    onClick={(e) => {
+                      if (onNavigatePath) {
+                        e.preventDefault();
+                        onNavigatePath(guide.path);
+                      }
+                    }}
+                    className="group bg-white p-3.5 rounded-xl border border-[#EFE0E5] hover:border-[#D64572]/50 transition-colors flex flex-col justify-between gap-1"
+                  >
+                    <div className="flex items-center justify-between gap-2">
+                      <span className="text-[11px] font-bold text-[#9D3B5E]">
+                        {guide.badge}
+                      </span>
+                      <ChevronRight
+                        size={14}
+                        className="text-[#9D3B5E] group-hover:translate-x-0.5 transition-transform shrink-0"
+                      />
+                    </div>
+                    <span className="text-xs sm:text-[13.5px] font-bold text-[#2B2326] group-hover:text-[#D64572] leading-snug">
+                      {guide.title}
+                    </span>
+                    <span className="text-[11.5px] text-[#5E4D53] leading-relaxed">
+                      {guide.description}
+                    </span>
+                  </a>
+                ))}
+              </div>
+            </section>
+
             {/* Author Box */}
             <aside className="mt-12 p-6 bg-[#FAF4F6]/70 rounded-2xl border border-[#EFE0E5]">
               <div className="flex flex-col sm:flex-row items-start sm:items-center gap-4">
@@ -1648,7 +1708,10 @@ export default function BlogSection({
             <p className="mt-2.5 text-sm text-[#5E4D53] leading-relaxed max-w-xl mx-auto">
               仕事内容や給料、待遇、採用基準、面接の流れなどを確認したい方は、飛田ガールズの募集要項もあわせてご覧ください。応募前のご質問や見学のご相談も受け付けています。
             </p>
-            <div className="mt-6 flex flex-col sm:flex-row items-stretch sm:items-center justify-center gap-3">
+            <p className="mt-4 text-xs sm:text-[13px] font-bold text-[#9D3B5E]">
+              ＼ 相談だけ・質問だけでもOK！匿名・顔写真不要・無理な勧誘なし ／
+            </p>
+            <div className="mt-3 flex flex-col sm:flex-row items-stretch sm:items-center justify-center gap-3">
               <a
                 href="/requirements"
                 onClick={handleGoToRequirements}
@@ -1661,6 +1724,7 @@ export default function BlogSection({
                 href={OFFICIAL_LINE_URL}
                 target="_blank"
                 rel="noopener noreferrer"
+                data-cta-location="blog_article_bottom"
                 className="min-h-[46px] px-6 py-3 rounded-xl bg-white hover:bg-[#FFF0F4] text-[#2B2326] border border-[#D64572]/40 font-bold text-sm transition-colors inline-flex items-center justify-center gap-2 whitespace-nowrap cursor-pointer"
               >
                 <MessageCircle size={16} className="text-[#06C755]" />

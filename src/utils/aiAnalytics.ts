@@ -19,6 +19,7 @@ const AI_REFERRER_SOURCES: Array<{ pattern: RegExp; name: string }> = [
 ];
 
 const SESSION_KEY = 'tobita_ai_referral_v1';
+let ga4Initialized = false;
 
 export interface AiReferralAttribution {
   source: string;
@@ -26,6 +27,60 @@ export interface AiReferralAttribution {
   utmSource: string | null;
   landingPath: string;
   detectedAt: string;
+}
+
+export interface LineCtaClickPayload {
+  ctaLocation: string;
+  pagePath?: string;
+  linkText?: string;
+}
+
+function getStoredAiAttribution(): AiReferralAttribution | null {
+  if (typeof window === 'undefined') return null;
+  try {
+    const raw = window.sessionStorage.getItem(SESSION_KEY);
+    if (!raw) return null;
+    return JSON.parse(raw) as AiReferralAttribution;
+  } catch {
+    return null;
+  }
+}
+
+/**
+ * VITE_GA4_MEASUREMENT_ID が設定されている環境でのみ GA4 (gtag.js) を自動初期化する。
+ * 未設定の場合は外部通信を行わず安全にスキップする。
+ */
+export function initGa4IfConfigured(): void {
+  if (typeof window === 'undefined' || typeof document === 'undefined' || ga4Initialized) return;
+  try {
+    const measurementId = (import.meta as any)?.env?.VITE_GA4_MEASUREMENT_ID as string | undefined;
+    if (!measurementId || !/^G-[A-Z0-9]+$/i.test(measurementId.trim())) return;
+
+    const cleanId = measurementId.trim();
+    const w = window as any;
+    w.dataLayer = w.dataLayer || [];
+    if (typeof w.gtag !== 'function') {
+      w.gtag = function gtag() {
+        w.dataLayer.push(arguments);
+      };
+    }
+
+    if (!document.querySelector(`script[src*="googletagmanager.com/gtag/js?id=${cleanId}"]`)) {
+      const script = document.createElement('script');
+      script.async = true;
+      script.src = `https://www.googletagmanager.com/gtag/js?id=${encodeURIComponent(cleanId)}`;
+      document.head.appendChild(script);
+    }
+
+    w.gtag('js', new Date());
+    w.gtag('config', cleanId, {
+      send_page_view: false,
+      anonymize_ip: true,
+    });
+    ga4Initialized = true;
+  } catch {
+    // Non-blocking analytics
+  }
 }
 
 export function detectAiSearchReferral(): AiReferralAttribution | null {
@@ -111,11 +166,18 @@ export function trackAiSearchReferral(): void {
 export function trackAiSearchPageView(pagePath: string): void {
   if (typeof window === 'undefined') return;
   try {
-    const raw = window.sessionStorage.getItem(SESSION_KEY);
-    if (!raw) return;
-    const attribution = JSON.parse(raw) as AiReferralAttribution;
     const w = window as any;
-    if (Array.isArray(w.dataLayer)) {
+    const attribution = getStoredAiAttribution();
+
+    if (typeof w.gtag === 'function') {
+      w.gtag('event', 'page_view', {
+        page_path: pagePath,
+        page_title: typeof document !== 'undefined' ? document.title : '',
+        ...(attribution ? { ai_source: attribution.source } : {}),
+      });
+    }
+
+    if (attribution && Array.isArray(w.dataLayer)) {
       w.dataLayer.push({
         event: 'ai_search_pageview',
         ai_source: attribution.source,
@@ -125,4 +187,87 @@ export function trackAiSearchPageView(pagePath: string): void {
   } catch {
     // Non-blocking
   }
+}
+
+/**
+ * LINE相談・応募CTAクリックを GA4 / dataLayer へ送信し、
+ * どのページ・どの設置場所・AI検索流入から応募につながっているかを計測する
+ */
+export function trackLineCtaClick(payload: LineCtaClickPayload): void {
+  if (typeof window === 'undefined') return;
+  try {
+    const pagePath = payload.pagePath || window.location.pathname || '/';
+    const blogMatch = pagePath.match(/^\/blog\/([^/]+)/);
+    const articleSlug = blogMatch ? blogMatch[1] : '';
+    const pageType =
+      pagePath === '/'
+        ? 'home'
+        : pagePath.startsWith('/blog/')
+          ? 'blog_article'
+          : pagePath === '/blog'
+            ? 'blog_index'
+            : pagePath.startsWith('/faq')
+              ? 'faq'
+              : pagePath.startsWith('/compare')
+                ? 'compare'
+                : 'guide_page';
+
+    const attribution = getStoredAiAttribution();
+    const eventParams = {
+      cta_location: payload.ctaLocation || 'unknown',
+      page_path: pagePath,
+      page_type: pageType,
+      article_slug: articleSlug || '(none)',
+      link_text: (payload.linkText || '').slice(0, 60),
+      ai_source: attribution?.source || 'direct_or_organic',
+      has_reassurance_copy: true,
+    };
+
+    const w = window as any;
+    if (Array.isArray(w.dataLayer)) {
+      w.dataLayer.push({
+        event: 'line_cta_click',
+        ...eventParams,
+      });
+    }
+
+    if (typeof w.gtag === 'function') {
+      w.gtag('event', 'line_cta_click', {
+        event_category: 'Conversion',
+        event_label: `${eventParams.cta_location} | ${pagePath}`,
+        ...eventParams,
+      });
+    }
+  } catch {
+    // Non-blocking analytics
+  }
+}
+
+/**
+ * 全ページの公式LINEリンク（lin.ee/phFZoea）クリックを自動捕捉する
+ * グローバルリスナーを登録し、クリーンアップ関数を返す
+ */
+export function installGlobalLineClickTracking(): () => void {
+  if (typeof document === 'undefined') return () => {};
+
+  const handleDocumentClick = (event: MouseEvent) => {
+    const target = event.target as HTMLElement | null;
+    const anchor = target?.closest?.('a[href*="lin.ee/"]') as HTMLAnchorElement | null;
+    if (!anchor) return;
+
+    const explicitLocation = anchor.getAttribute('data-cta-location') || anchor.id;
+    const parentSection = anchor.closest('section[id], header[id], footer[id], nav[id]') as HTMLElement | null;
+    const ctaLocation = explicitLocation || (parentSection?.id ? `section_${parentSection.id}` : 'inline_line_link');
+
+    trackLineCtaClick({
+      ctaLocation,
+      pagePath: window.location.pathname,
+      linkText: (anchor.textContent || '').trim(),
+    });
+  };
+
+  document.addEventListener('click', handleDocumentClick, { passive: true, capture: true });
+  return () => {
+    document.removeEventListener('click', handleDocumentClick, { capture: true });
+  };
 }

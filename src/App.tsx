@@ -39,7 +39,12 @@ import type { BlogArticle } from './blogData';
 import { TOPIC_ROUTE_PATHS } from './featuredArticles';
 import { getStoredSiteContent, normalizeSiteContent, SiteContent } from './siteContent';
 import { captureInitialHomeJsonLd, restoreHomeJsonLd } from './utils/jsonLd';
-import { trackAiSearchReferral, trackAiSearchPageView } from './utils/aiAnalytics';
+import {
+  initGa4IfConfigured,
+  installGlobalLineClickTracking,
+  trackAiSearchReferral,
+  trackAiSearchPageView,
+} from './utils/aiAnalytics';
 
 if (typeof window !== 'undefined') {
   captureInitialHomeJsonLd();
@@ -58,12 +63,17 @@ export default function App() {
   });
 
   useEffect(() => {
+    initGa4IfConfigured();
     trackAiSearchReferral();
+    const uninstallLineTracking = installGlobalLineClickTracking();
     const handlePopState = () => {
       setPath(window.location.pathname + window.location.hash);
     };
     window.addEventListener('popstate', handlePopState);
-    return () => window.removeEventListener('popstate', handlePopState);
+    return () => {
+      uninstallLineTracking();
+      window.removeEventListener('popstate', handlePopState);
+    };
   }, []);
 
   const [pendingScrollTarget, setPendingScrollTarget] = useState<string | null>(() => {
@@ -348,8 +358,8 @@ export default function App() {
       pageDesc = '飛田新地求人の専門用語辞典。上がり框、仲居さん、清拭（シャワーなしルール）、メイン通り・青春通り・裏通りの違い、給料計算（50%バック）など、働く前に知っておきたい用語を料亭直営スタッフが分かりやすく解説。';
       canonicalUrl = 'https://tobitashinchi-recruit.com/glossary';
     } else if (currentTab === 'about') {
-      pageTitle = '飛田ガールズについて｜運営者情報・料亭直営体制【公式】';
-      pageDesc = '飛田新地料理組合公認の老舗料亭直営公式求人「飛田ガールズ」の店舗情報、創業歴、運営体制、女性スタッフによるサポート方針、安心の情報発信ポリシーをご紹介します。';
+      pageTitle = '飛田ガールズについて｜運営者情報・複数料亭直営グループの採用体制【公式】';
+      pageDesc = '大阪・飛田新地（メイン通り・青春通り・裏通り）で複数の料亭を運営するグループの直接採用窓口「飛田ガールズ」の運営形態、グループ名・店舗名非公開の理由、女性スタッフのサポート方針、情報発信・編集ポリシーをご紹介します。';
       canonicalUrl = 'https://tobitashinchi-recruit.com/about';
     } else if (currentTab === 'blog') {
       if (!selectedSlug) {

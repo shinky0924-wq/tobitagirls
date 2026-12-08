@@ -26,6 +26,7 @@ import {
   COMPARE_SUBPAGE_MAP,
   resolveCompareSubpage,
 } from './data/compareGuides';
+import { getKillerPageLinksForArticle } from './utils/killerPageLinks';
 
 interface BlogArticle {
   id: string;
@@ -81,7 +82,7 @@ function getMarkdownMetaHeader(title: string, pathUrl: string, description: stri
   return [
     `# ${title}`,
     ``,
-    `> **運営・案内窓口**: 飛田ガールズ（飛田新地 料理組合加盟料亭 直営公式窓口）`,
+    `> **運営・案内窓口**: 飛田ガールズ（大阪・飛田新地 複数料亭運営グループの直接採用窓口／紹介業者・仲介・ポータルサイトではありません）`,
     `> **公式ページURL**: ${BASE_URL}${pathUrl}`,
     `> **テキスト版URL**: ${BASE_URL}${mdUrl}`,
     `> **最終更新日**: ${FAQ_LAST_UPDATED_ISO}`,
@@ -128,10 +129,10 @@ function renderHomeMarkdown(): string {
     `- **対象の方**: 満20歳以上の女性（未経験・経験者・他店からの移籍も対象 ※20歳未満・高校生不可）`,
     `- **支給条件**: 規定出勤日数あり（対象条件や支給時期の詳細は応募前に公式LINEにて丁寧にご案内します）`,
     ``,
-    `## 飛田ガールズとは？（料亭直営・公式窓口の3つのお約束）`,
-    `飛田ガールズは、大阪・飛田新地（大阪市西成区・メイン通り／青春通り／裏通り）の料亭直営の公式求人・アルバイト窓口です。外部のスカウトや仲介業者を通さないため、紹介手数料・仲介マージンは0円です。`,
+    `## 飛田ガールズとは？（複数料亭運営グループの直接採用窓口）`,
+    `飛田ガールズは、大阪・飛田新地（大阪市西成区・メイン通り／青春通り／裏通り）にある複数の料亭を運営するグループの直接採用窓口です。求人紹介業者・仲介業者・求人ポータルサイトではなく、プライバシー保護および運営上の配慮からグループ名・個別店舗名は非公開とし、「飛田ガールズ」として女性を直接募集しています。外部のスカウトや仲介業者を通さないため、紹介手数料・仲介マージンは0円です。`,
     `- **01｜正直で分かりやすい情報提供**: 仕事内容・報酬の仕組み・勤務ルールや注意点まで応募前に分かりやすくお伝えします。`,
-    `- **02｜一人ひとりに合わせたサポート**: 未経験の不安、希望のシフト、Wワークや遠方からのご相談まで個別にお話を伺います。`,
+    `- **02｜一人ひとりに合わせたサポート**: 未経験の不安、希望のシフト、Wワークや30代・40代・移籍のご相談まで個別にお話を伺います。`,
     `- **03｜女性が落ち着いて働ける環境づくり**: 見学や相談だけで終了しても引き止めやペナルティはなく、現実的な条件をそのままご案内します。`,
     ``,
     `## 飛田ガールズが選ばれる6つの理由`,
@@ -207,6 +208,13 @@ function renderHomeMarkdown(): string {
     `- [飛田新地で働くのは違法？怖い・やばい噂と客トラブル・衛生面の真実](/blog/tobitashinchi-safety-illegal-scary-trouble-truth): 仲居さん見守りとおしぼり清拭`,
     `- [飛田新地のおすすめ求人窓口の選び方｜口コミ・直営とスカウトの違い](/blog/tobitashinchi-recruit-site-recommended-direct-guide): 直営窓口の比較基準`,
     `- [メイン通り・青春通り・裏通りの違いと料亭直営求人の選び方](/blog/tobitashinchi-main-street-vs-seishun-street-recruit-guide): エリア別特徴と安全な窓口の見分け方`,
+    `- [飛田新地の歴史・文化と料亭街の仕組み｜料理組合・上がり框・4つの通りの特徴](/blog/tobitashinchi-history-culture-ryotei-mechanism-guide): 大正期からの歴史・料理組合・4つの通りと料亭の仕組み`,
+    `- [飛田ガールズとは？複数料亭の直営グループが店舗名非公開で直接募集する理由](/blog/tobitashinchi-direct-group-vs-agency-privacy-reason): 紹介業者・仲介との違いと店舗名非公開の背景`,
+    `- [飛田新地で30代・40代が活躍する秘訣｜裏通り・大門通りと他業種移籍ガイド](/blog/tobitashinchi-30s-40s-uradori-transfer-complete-guide): 30代・40代・経験者移籍のリアルと通り選び`,
+    `- [ゴールデンウィーク（GW）に飛田新地で短期バイト！大型連休の稼ぎ方と事前準備](/blog/tobitashinchi-gw-golden-week-short-term-guide): GW短期・連休集中シフトと事前見学のタイミング`,
+    `- [お盆・夏休みに飛田新地で短期・出稼ぎするメリットとスケジュール調整ガイド](/blog/tobitashinchi-obon-summer-vacation-workstyle-guide): お盆・夏休みの短期滞在・暑さ対策と自由シフト`,
+    `- [春の新生活・引っ越し費用・学費を飛田新地で短期準備する働き方ガイド](/blog/tobitashinchi-spring-newlife-moving-tuition-workstyle): 春の引っ越し・学費目標に向けた計画的な働き方`,
+    `- [飛田新地の繁忙期・閑散期カレンダー完全版｜1年で稼ぎやすい時期とシフト戦略](/blog/tobitashinchi-yearly-busy-seasons-calendar-guide): 年間の繁忙期・給料日・連休の傾向とシフト活用法`,
     getMarkdownMetaFooter()
   ].join('\n');
 }
@@ -278,6 +286,13 @@ function renderBlogArticleMarkdown(slug: string): { markdown: string; status: nu
     }
   }
 
+  const killerGuides = getKillerPageLinksForArticle(article.category, article.tags, article.title);
+  lines.push(``);
+  lines.push(`## あわせて確認したい飛田ガールズ公式ガイド`);
+  for (const guide of killerGuides) {
+    const mdPath = guide.path === '/' ? '/index.md' : `${guide.path}.md`;
+    lines.push(`- [${guide.title}](${BASE_URL}${guide.path}) ([テキスト版](${mdPath})): ${guide.description}`);
+  }
   lines.push(getMarkdownMetaFooter());
   return { status: 200, markdown: lines.join('\n') };
 }
@@ -654,15 +669,17 @@ export function renderRouteMarkdown(urlPath: string): { markdown: string; status
       status: 200,
       markdown: [
         getMarkdownMetaHeader(
-          '飛田ガールズ 運営情報・法令遵守方針 (About Tobita Girls)',
+          '飛田ガールズ 運営情報・複数料亭直営グループの採用体制 (About Tobita Girls)',
           cleanPath,
-          '飛田新地料理組合加盟の直営老舗料亭による公式女性採用窓口の運営理念と法令遵守方針。'
+          '大阪・飛田新地（メイン通り・青春通り・裏通り）にある複数の料亭を運営するグループの直接採用窓口「飛田ガールズ」の運営形態・店舗名非公開の理由・編集ポリシー。'
         ),
-        `## 運営理念と安心の誓い`,
-        `- 料理組合規約に基づき、満20歳以上の女性のみを対象としたクリーンな直営採用を行っています。`,
-        `- 外部スカウト業者を介さず、紹介手数料・仲介マージン0円の明朗会計をお約束します。`,
-        `- 女性スタッフが在籍し、事前の条件確認・身バレ配慮・税務相談まで丁寧にサポートいたします。`,
-        `- 所在地: 大阪府大阪市西成区山王（飛田新地料亭街内）`,
+        `## 事業形態と運営理念`,
+        `- **運営主体**: 大阪・飛田新地（メイン通り・青春通り・裏通り）で複数の料亭を運営するグループの直接採用窓口です。`,
+        `- **非仲介・直接募集**: 求人紹介業者・仲介業者・スカウト・求人ポータルサイトではありません。紹介手数料・仲介マージン0円の明朗会計をお約束します。`,
+        `- **グループ名・個別店舗名非公開の理由**: 在籍女性のプライバシー保護および運営・防犯上の配慮から、Web上ではグループ名・個別店舗名を非公開とし「飛田ガールズ」として募集しています。`,
+        `- **法令遵守・年齢確認**: 料理組合規約に基づき、満20歳以上の女性のみを対象としたクリーンな直接採用を行っています（20歳未満・高校生不可）。`,
+        `- **執筆・監修体制**: 女性サポート統括担当（さくら）・採用管理責任者（マネージャー木村）・元キャストスタッフが現場の最新ルールに基づき確認・更新しています（最終確認日：${FAQ_LAST_UPDATED_ISO}）。`,
+        `- **所在地**: 大阪府大阪市西成区山王（飛田新地 メイン通り・青春通り・裏通り）`,
         getMarkdownMetaFooter()
       ].join('\n')
     };

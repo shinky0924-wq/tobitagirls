@@ -96,9 +96,9 @@ export function getAuthorProfile(author?: { name?: string; role?: string; avatar
       role: role || '元・人気キャスト（現オーナーサポート）',
       avatar: avatar && !avatar.match(/[\uD800-\uDBFF][\uDC00-\uDFFF]/) ? avatar : '/images/tobita_cast_one_real_1782374824918.jpg',
       badge: '元人気キャスト・接客指導 監修',
-      experienceTag: 'メイン・青春通りトップ経験＋育成歴5年',
+      experienceTag: 'メイン・青春・裏通りエリア経験＋育成歴5年',
       comment: '玄関（上がり框）での座り方や笑顔で手を振るコツ、仲居さんとの呼吸の合わせ方、短時間でお客さまに喜んでいただくプロのコツなど、現場で確実に役立つ実践テクニックを共有します。',
-      bio: 'メイン通り・青春通りエリアの料亭で長年キャストとして活躍。現在は現場サポートおよび新人女性の接客指導・マナー研修を担当。容姿だけに頼らず『愛嬌と笑顔』を大切にし、自分のペースでやりがいを持って働くコツをお伝えします。'
+      bio: 'メイン通り・青春通り・裏通りエリアの料亭で長年キャストとして活躍。現在は現場サポートおよび新人女性の接客指導・マナー研修を担当。容姿だけに頼らず『愛嬌と笑顔』を大切にし、自分のペースでやりがいを持って働くコツをお伝えします。'
     };
   }
 
@@ -207,7 +207,7 @@ export const BLOG_CATEGORIES: BlogCategoryItem[] = [
   { id: 'access', label: '通勤・アクセス', description: '動物園前駅・新今宮駅・天王寺駅からの行き方や関西圏からの通勤事情。' },
   { id: 'privacy', label: '身バレ・プライバシー', description: '家族・友人・職場に知られにくい工夫、SNS設定、源氏名や税金の基礎。' },
   { id: 'safety', label: '安全・トラブル対策', description: '衛生管理、定期検査、NG客対応ルール、安全な応募先の見分け方。' },
-  { id: 'shops', label: 'お店選び', description: 'メイン通り・青春通りの違いや他業種比較、自分に合うお店選びのコツ。' },
+  { id: 'shops', label: 'お店選び', description: 'メイン通り・青春通り・裏通りの違いや他業種比較、自分に合うお店選びのコツ。' },
   { id: 'support', label: 'サポート体制', description: '仲居さんや女性スタッフのフォロー、初日サポート、メンタルケア。' },
   { id: 'dorm', label: '寮・出稼ぎ', description: '寮や滞在先の確認ポイント、遠方からの短期出稼ぎ・上阪準備。' },
   { id: 'technique', label: 'テクニック', description: '第一印象、自然な会話、人見知りでも実践しやすい接客のコツ。' },
@@ -334,7 +334,7 @@ export function mergeWithDefaultArticles(incomingArticles: BlogArticle[]): { mer
   return { merged: sortArticlesByDate(merged, 'newest'), hasChanges };
 }
 
-const BLOG_DATA_VERSION = '20261204_blog_images_fix_v49';
+const BLOG_DATA_VERSION = '20261208_thin_rewrite_seasonal_v51';
 let cachedDefaultArticles: BlogArticle[] | null = null;
 
 function getSortedDefaultArticles(): BlogArticle[] {

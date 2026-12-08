@@ -47,6 +47,19 @@ export const WEBP_AVAILABLE_BASENAMES: ReadonlySet<string> = new Set([
   'bright_reception_hall_1794999708598',
   'cafe_support_talk_1794999701178',
   'calm_waiting_room_clock_tea_1796446757920',
+  'card_bank-account-hand-cash-safe-management',
+  'card_cafe-line-counseling-support-guide',
+  'card_commute-access-tennoji-namba-guide',
+  'card_cozy-blanket-room-interior-comfort',
+  'card_friends-pair-apply-support-system',
+  'card_herbal-tea-relaxation-night-care',
+  'card_mirror-smile-self-love-cast-story',
+  'card_ryotei-culture-japanese-manner-elegance',
+  'card_seasonal-kimono-yukata-coordination-guide',
+  'card_skincare-glowing-skin-makeup-lesson',
+  'card_sns-privacy-protection-rules',
+  'card_stationery-planner-goal-setting-guide',
+  'card_tobitashinchi-friendly-support-staff-real',
   'cash_savings_plan_1794999701969',
   'casual_coat_cafe_talk_1795001496683',
   'cat_01_job_1794165000305',
@@ -259,6 +272,10 @@ export const WEBP_AVAILABLE_BASENAMES: ReadonlySet<string> = new Set([
   'salary_household_envelopes_plan_1796107662230',
   'salary_privacy_balance_guide_1796096128684',
   'salon_hair_pearl_care_1795001493374',
+  'seasonal_gw_fresh_greenery_tea_1796720543298',
+  'seasonal_obon_summer_lantern_fan_1796720543992',
+  'seasonal_spring_sakura_newlife_desk_1796720544307',
+  'seasonal_winter_calendar_warm_tea_1796720545957',
   'seasonal_yukata_care_essentials_1796446757724',
   'selfcare_skincare_bottles_shelf_1796448501455',
   'sensitive_skincare_linen_1795006901589',
@@ -317,11 +334,13 @@ export const WEBP_AVAILABLE_BASENAMES: ReadonlySet<string> = new Set([
   'tobita_cast_three_real_1782374857559',
   'tobita_cast_two_1781787990991',
   'tobita_cast_yuki_selfie',
+  'tobita_direct_group_loungeroom_1796719534935',
   'tobita_doc_checklist_1788153025641',
   'tobita_dream_hero_banner_1782557055526',
   'tobita_dream_hero_banner_v2',
   'tobita_dream_hero_banner_v3',
   'tobita_experienced_cast_1792411797671',
+  'tobita_historic_machiya_eaves_1796719534662',
   'tobita_interview_flow_1792405357895',
   'tobita_job_guide_tea_1788153000519',
   'tobita_luxury_room_1788153103866',
@@ -331,6 +350,7 @@ export const WEBP_AVAILABLE_BASENAMES: ReadonlySet<string> = new Set([
   'tobita_soft_hero_1782370495398',
   'tobita_street_lanterns_1788153077449',
   'tobita_streetscape_1782370386330',
+  'tobita_uradori_mature_calm_tea_1796719536741',
   'tobita_wwork_privacy_1788153051081',
   'tote_bag_essentials_1794999702441',
   'traditional_lantern_alley_1794999704650',
@@ -356,9 +376,9 @@ export const WEBP_AVAILABLE_BASENAMES: ReadonlySet<string> = new Set([
 
 export function getWebpUrlIfAvailable(imgUrl?: string): string | null {
   if (!imgUrl) return null;
-  const clean = imgUrl.split('?')[0];
-  if (!clean.startsWith('/images/')) return null;
-  const fname = clean.slice('/images/'.length);
+  const clean = imgUrl.split("?")[0];
+  if (!clean.startsWith("/images/")) return null;
+  const fname = clean.slice("/images/".length);
   const match = fname.match(/^(.+)\.(jpg|jpeg|png)$/i);
   if (!match) return null;
   const base = match[1];

@@ -159,10 +159,15 @@ export default function YearEndCampaignSection() {
 
               {/* Cute & Clear Primary Action */}
               <div className="pt-1 space-y-2.5">
+                <p className="text-xs sm:text-[13px] font-bold text-[#B83B66] flex items-center gap-1.5">
+                  <LucideIcon name="ShieldCheck" size={14} className="text-[#06C755] shrink-0" />
+                  <span>相談だけ・条件確認だけでもOK！匿名＆顔写真不要・無理な勧誘なし</span>
+                </p>
                 <a
                   href={LINE_OFFICIAL_URL}
                   target="_blank"
                   rel="noopener noreferrer"
+                  data-cta-location="yearend_campaign"
                   className="inline-flex w-full sm:w-auto items-center justify-center gap-2.5 bg-[#06C755] hover:bg-[#05b34c] text-white font-cute font-bold text-sm sm:text-[15.5px] px-7 py-3.5 rounded-2xl shadow-sm hover:shadow-md transition-all min-h-[54px]"
                 >
                   <LucideIcon

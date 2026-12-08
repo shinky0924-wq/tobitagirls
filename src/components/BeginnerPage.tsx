@@ -822,6 +822,86 @@ export default function BeginnerPage({
             </div>
 
           </div>
+
+          {/* 未経験向け：飛田新地と他業種のクイック比較表＆初日チェックリスト */}
+          <div className="bg-white rounded-3xl p-5 sm:p-8 border border-[#F0E5EA] shadow-2xs space-y-6">
+            <div className="space-y-1.5">
+              <h3 className="text-base sm:text-lg font-black text-[#35313A]">
+                未経験目線でわかる｜飛田新地と他業種のクイック比較表
+              </h3>
+              <p className="text-xs sm:text-[13.5px] text-[#85818A] leading-relaxed">
+                夜職が初めての方が気になりやすい「お酒・顔出し・連絡先交換・雑費天引き・1回の接客時間」をまとめました。
+              </p>
+            </div>
+
+            <div className="overflow-x-auto rounded-2xl border border-[#F0E5EA]">
+              <table className="w-full text-xs sm:text-[13.5px] text-left border-collapse">
+                <thead className="bg-[#FCE8EF] text-[#35313A] font-bold">
+                  <tr>
+                    <th className="p-3.5 border-b border-[#F0E5EA] whitespace-nowrap">比較項目</th>
+                    <th className="p-3.5 border-b border-[#F0E5EA] text-[#D94B7A] whitespace-nowrap">飛田新地（飛田ガールズ直営）</th>
+                    <th className="p-3.5 border-b border-[#F0E5EA] whitespace-nowrap">キャバクラ・ラウンジ</th>
+                    <th className="p-3.5 border-b border-[#F0E5EA] whitespace-nowrap">デリヘル・メンエス等</th>
+                  </tr>
+                </thead>
+                <tbody className="divide-y divide-[#F0E5EA] bg-white text-[#35313A]">
+                  <tr>
+                    <td className="p-3.5 font-bold bg-[#FFF9FB] whitespace-nowrap">お酒の飲酒</td>
+                    <td className="p-3.5 font-bold text-[#D94B7A]">完全不要（飲めない方OK）</td>
+                    <td className="p-3.5">原則必要・同伴やアフターあり</td>
+                    <td className="p-3.5">基本不要</td>
+                  </tr>
+                  <tr>
+                    <td className="p-3.5 font-bold bg-[#FFF9FB] whitespace-nowrap">Web顔出し・写メ日記</td>
+                    <td className="p-3.5 font-bold text-[#D94B7A]">一切なし（撮影禁止エリア）</td>
+                    <td className="p-3.5">SNS発信・パネル掲載が多い</td>
+                    <td className="p-3.5">パネル写真・写メ日記更新が多い</td>
+                  </tr>
+                  <tr>
+                    <td className="p-3.5 font-bold bg-[#FFF9FB] whitespace-nowrap">連絡先交換・営業LINE</td>
+                    <td className="p-3.5 font-bold text-[#D94B7A]">規約で全面禁止（休日干渉なし）</td>
+                    <td className="p-3.5">必須（休日も営業連絡あり）</td>
+                    <td className="p-3.5">店舗による（SNS営業あり）</td>
+                  </tr>
+                  <tr>
+                    <td className="p-3.5 font-bold bg-[#FFF9FB] whitespace-nowrap">1回の接客時間目安</td>
+                    <td className="p-3.5 font-bold text-[#D94B7A]">15〜20分中心（短時間完結）</td>
+                    <td className="p-3.5">60分〜数時間</td>
+                    <td className="p-3.5">60〜120分中心</td>
+                  </tr>
+                  <tr>
+                    <td className="p-3.5 font-bold bg-[#FFF9FB] whitespace-nowrap">雑費・待機料・天引き</td>
+                    <td className="p-3.5 font-bold text-[#D94B7A]">0円（売上50%即日全額手渡し）</td>
+                    <td className="p-3.5">厚生費・送り代・ヘアメ代控除あり</td>
+                    <td className="p-3.5">雑費・宣材費控除がある場合あり</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-4 pt-2">
+              <div className="p-4 sm:p-5 rounded-2xl bg-[#FFF9FB] border border-[#F0E5EA] space-y-2">
+                <h4 className="text-sm font-bold text-[#D94B7A]">
+                  ① 面接・見学のみの場合のチェックリスト
+                </h4>
+                <ul className="text-xs sm:text-[13px] text-[#35313A] space-y-1.5 leading-relaxed">
+                  <li>・普段通りの私服でOK（スーツ・履歴書・写真すべて不要）</li>
+                  <li>・待ち合わせ連絡用のスマートフォン</li>
+                  <li>・聞きたい質問メモ（希望シフト・通り選び・身バレ対策など）</li>
+                </ul>
+              </div>
+              <div className="p-4 sm:p-5 rounded-2xl bg-[#FFF9FB] border border-[#F0E5EA] space-y-2">
+                <h4 className="text-sm font-bold text-[#D94B7A]">
+                  ② 当日そのまま体験入店する場合のチェックリスト
+                </h4>
+                <ul className="text-xs sm:text-[13px] text-[#35313A] space-y-1.5 leading-relaxed">
+                  <li>・本籍地記載の住民票原本（発行3ヶ月以内・マイナンバーなし）＋顔写真付き身分証、または有効期限内の日本国パスポート</li>
+                  <li>・普段のメイク直しポーチ（衣装・靴・ヘアアイロンは無料貸出）</li>
+                  <li>・当日退勤時に全額現金で受け取るためのお財布・ポーチ</li>
+                </ul>
+              </div>
+            </div>
+          </div>
         </section>
 
 

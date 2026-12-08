@@ -150,7 +150,8 @@ function generateLlmsTxt(articles: ArticleItem[]): string {
 > 最終更新日: ${FAQ_LAST_UPDATED_ISO}
 
 ## 飛田ガールズについて
-- **サイト名**: 飛田ガールズ（料理組合加盟料亭 直営公式採用窓口）
+- **サイト名**: 飛田ガールズ（大阪・飛田新地で複数の料亭を運営するグループの直接採用窓口）
+- **事業形態**: 飛田新地（メイン通り・青春通り・裏通り）にある複数の料亭を運営するグループによる直接募集です。求人紹介業者・仲介業者・求人ポータルサイトではありません。プライバシー保護および運営上の配慮からグループ名・個別店舗名は非公開とし、「飛田ガールズ」というブランドで女性を直接募集しています。
 - **公式サイト**: ${DOMAIN}/
 - **更新情報フィード (RSS)**: ${DOMAIN}/feed.xml
 - **勤務地**: 大阪府大阪市西成区山王（最寄り：動物園前駅 徒歩5分 / 天王寺駅 徒歩10分 / 新今宮駅 徒歩7分／メイン通り・青春通り・裏通りの直営店舗）
@@ -188,7 +189,7 @@ function generateLlmsTxt(articles: ArticleItem[]): string {
 メイン通りは飛田新地の中心となる通りで人通りが多く活気のある雰囲気、青春通りは明るく親しみやすい雰囲気で未経験の方も始めやすい傾向、裏通りは落ち着いた大人の空気で30代・40代の方やマイペースに働きたい方にも合いやすい特徴があります。飛田ガールズではメイン通り・青春通り・裏通りの料亭直営店舗をご案内しており、いずれも売上50%バック・即日全額現金日払い・衣装無料貸出・仲居さんのサポート体制が共通です。
 
 ### Q. スカウトや他の紹介サイトとの違いは何ですか？
-飛田新地では組合の規約により、街頭やSNSでのスカウト・客引き行為は禁止されています。非公認の仲介を通すと紹介料が引かれたり、聞いていた条件と違ったりするリスクがあります。飛田ガールズは料亭直営の公式窓口のため、紹介手数料は0円で、事前の条件説明から入店後のフォローまで店舗スタッフが直接対応します。
+飛田ガールズは求人紹介業者・仲介業者・求人ポータルサイトではなく、飛田新地（メイン通り・青春通り・裏通り）で複数の料亭を運営するグループの直接採用窓口です。飛田新地では組合の規約により、街頭やSNSでのスカウト・客引き行為は禁止されています。非公認の仲介を通すと紹介料が引かれたり、聞いていた条件と違ったりするリスクがありますが、直営グループの公式窓口なら紹介手数料は0円で、事前の条件説明から入店後のフォローまでグループスタッフが直接対応します。グループ名・個別店舗名は在籍女性のプライバシー保護のためWeb上では非公開としています。
 
 ### Q. 家族や友人、会社に身バレしないか心配です（親バレ・会社バレ対策）
 WebサイトやSNSへの顔写真掲載は行わず、街全体で写真・動画の撮影が禁止されています。完全源氏名での勤務、私服での通勤、自宅への郵送物なし、全額現金手渡し、副業・Wワークの方向けの住民税（普通徴収）や大学生の扶養範囲の注意点など、プライバシーに配慮しています（※店頭で接客する仕事の性質上、偶然の遭遇リスクを完全にゼロと保証することはできないため、シフトの時間帯調整など不安な点は事前に女性スタッフへ相談できます）。
@@ -267,7 +268,14 @@ WebサイトやSNSへの顔写真掲載は行わず、街全体で写真・動�
 - [飛田新地の体入（体験入店）だけでもOK？持ち物・住民票なし対策・何歳から働けるか](${DOMAIN}/blog/tobitashinchi-tainyu-only-items-age-guide) ([テキスト版](/blog/tobitashinchi-tainyu-only-items-age-guide.md))
 - [飛田新地で働くのは違法？怖い・やばい噂と客トラブル対策・衛生面（シャワーなし）の真実](${DOMAIN}/blog/tobitashinchi-safety-illegal-scary-trouble-truth) ([テキスト版](/blog/tobitashinchi-safety-illegal-scary-trouble-truth.md))
 - [飛田新地のおすすめ求人窓口の選び方｜口コミの見方・料亭直営とスカウトの違い](${DOMAIN}/blog/tobitashinchi-recruit-site-recommended-direct-guide) ([テキスト版](/blog/tobitashinchi-recruit-site-recommended-direct-guide.md))
-- [飛田新地のメイン通り・青春通りの違いと料亭直営求人の選び方](${DOMAIN}/blog/tobitashinchi-main-street-vs-seishun-street-recruit-guide) ([テキスト版](/blog/tobitashinchi-main-street-vs-seishun-street-recruit-guide.md))
+- [飛田新地のメイン通り・青春通り・裏通りの違いと料亭直営求人の選び方](${DOMAIN}/blog/tobitashinchi-main-street-vs-seishun-street-recruit-guide) ([テキスト版](/blog/tobitashinchi-main-street-vs-seishun-street-recruit-guide.md))
+- [飛田新地の歴史・文化と料亭街の仕組み｜料理組合・上がり框・4つの通りの特徴](${DOMAIN}/blog/tobitashinchi-history-culture-ryotei-mechanism-guide) ([テキスト版](/blog/tobitashinchi-history-culture-ryotei-mechanism-guide.md))
+- [飛田ガールズとは？複数料亭の直営グループが店舗名非公開で直接募集する理由](${DOMAIN}/blog/tobitashinchi-direct-group-vs-agency-privacy-reason) ([テキスト版](/blog/tobitashinchi-direct-group-vs-agency-privacy-reason.md))
+- [飛田新地で30代・40代が活躍する秘訣｜裏通り・大門通りの特徴と他業種からの移籍ガイド](${DOMAIN}/blog/tobitashinchi-30s-40s-uradori-transfer-complete-guide) ([テキスト版](/blog/tobitashinchi-30s-40s-uradori-transfer-complete-guide.md))
+- [ゴールデンウィーク（GW）に飛田新地で短期バイト！大型連休の稼ぎ方と事前準備](${DOMAIN}/blog/tobitashinchi-gw-golden-week-short-term-guide) ([テキスト版](/blog/tobitashinchi-gw-golden-week-short-term-guide.md))
+- [お盆・夏休みに飛田新地で短期・出稼ぎするメリットとスケジュール調整ガイド](${DOMAIN}/blog/tobitashinchi-obon-summer-vacation-workstyle-guide) ([テキスト版](/blog/tobitashinchi-obon-summer-vacation-workstyle-guide.md))
+- [春の新生活・引っ越し費用・学費を飛田新地で短期準備する働き方ガイド](${DOMAIN}/blog/tobitashinchi-spring-newlife-moving-tuition-workstyle) ([テキスト版](/blog/tobitashinchi-spring-newlife-moving-tuition-workstyle.md))
+- [飛田新地の繁忙期・閑散期カレンダー完全版｜1年で稼ぎやすい時期とシフト戦略](${DOMAIN}/blog/tobitashinchi-yearly-busy-seasons-calendar-guide) ([テキスト版](/blog/tobitashinchi-yearly-busy-seasons-calendar-guide.md))
 
 ### 新着・注目の詳細ガイド（最新15記事）
 ${[...articles]
@@ -281,6 +289,13 @@ ${[...articles]
     'tobitashinchi-safety-illegal-scary-trouble-truth',
     'tobitashinchi-recruit-site-recommended-direct-guide',
     'tobitashinchi-main-street-vs-seishun-street-recruit-guide',
+    'tobitashinchi-history-culture-ryotei-mechanism-guide',
+    'tobitashinchi-direct-group-vs-agency-privacy-reason',
+    'tobitashinchi-30s-40s-uradori-transfer-complete-guide',
+    'tobitashinchi-gw-golden-week-short-term-guide',
+    'tobitashinchi-obon-summer-vacation-workstyle-guide',
+    'tobitashinchi-spring-newlife-moving-tuition-workstyle',
+    'tobitashinchi-yearly-busy-seasons-calendar-guide',
   ].includes(a.slug))
   .sort((a, b) => {
     const da = (a.publishedAt || '2026-01-01').replace(/\./g, '-');
@@ -365,11 +380,11 @@ function generateLlmsFullTxt(articles: ArticleItem[]): string {
 
 ---
 
-## 1. 飛田ガールズについて（料亭直営・公式窓口）
+## 1. 飛田ガールズについて（複数料亭運営グループの直接採用窓口）
 - **サイト名**: 飛田ガールズ
 - **公式サイト**: ${DOMAIN}/
 - **更新情報フィード**: ${DOMAIN}/feed.xml
-- **運営体制**: 飛田新地料理組合に加盟している老舗料亭の直営採用・女性サポート窓口
+- **運営体制**: 大阪・飛田新地（メイン通り・青春通り・裏通り）にある複数の料亭を運営するグループの直接採用・女性サポート窓口（求人紹介業者・仲介業者・求人ポータルサイトではありません／グループ名・個別店舗名はプライバシー保護・運営配慮のため非公開）
 - **紹介料・仲介手数料**: 完全0円（街頭やSNSのスカウト業者を介さないため、お給料からのピンハネは一切ありません）
 - **安心の約束**:
   1. 売上50%バック・その日の退勤時に全額現金でお渡し（ロッカー代・更衣室代などの雑費天引きなし）

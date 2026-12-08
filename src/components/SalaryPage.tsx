@@ -1358,6 +1358,70 @@ export default function SalaryPage({
               </div>
             </div>
           </div>
+
+          {/* 働き方別の手取り・時給換算クイック比較表＆天引きゼロ確認チェックリスト */}
+          <div className="mt-8 pt-6 border-t border-[#F0E5EA] space-y-5">
+            <div className="space-y-1">
+              <h3 className="text-base sm:text-lg font-black text-[#35313A]">
+                シフト別・手取り＆時給換算の試算早見表（天引き0円）
+              </h3>
+              <p className="text-xs text-[#85818A] leading-relaxed">
+                基本単価（15分5,000円〜・売上50%バック）をもとにした計算上の目安です。※完全歩合制のため来店状況により変動します。
+              </p>
+            </div>
+
+            <div className="overflow-x-auto rounded-2xl border border-[#F0E5EA]">
+              <table className="w-full text-xs sm:text-[13.5px] text-left border-collapse">
+                <thead className="bg-[#FCE8EF] text-[#35313A] font-bold">
+                  <tr>
+                    <th className="p-3.5 border-b border-[#F0E5EA] whitespace-nowrap">働き方パターン</th>
+                    <th className="p-3.5 border-b border-[#F0E5EA] whitespace-nowrap">出勤日数・時間目安</th>
+                    <th className="p-3.5 border-b border-[#F0E5EA] whitespace-nowrap">1日の手取り試算</th>
+                    <th className="p-3.5 border-b border-[#F0E5EA] whitespace-nowrap text-[#D94B7A]">月間手取り試算</th>
+                  </tr>
+                </thead>
+                <tbody className="divide-y divide-[#F0E5EA] bg-white text-[#35313A]">
+                  <tr>
+                    <td className="p-3.5 font-bold bg-[#FFF9FB] whitespace-nowrap">週1日・Wワークお試し</td>
+                    <td className="p-3.5">月4日 × 6時間（10:00〜16:00等）</td>
+                    <td className="p-3.5 tabular-nums">約4.5万〜6.5万円</td>
+                    <td className="p-3.5 font-bold text-[#D94B7A] tabular-nums">約18万〜26万円</td>
+                  </tr>
+                  <tr>
+                    <td className="p-3.5 font-bold bg-[#FFF9FB] whitespace-nowrap">週2日・週末メイン</td>
+                    <td className="p-3.5">月8日 × 6〜7時間</td>
+                    <td className="p-3.5 tabular-nums">約6万〜8.7万円</td>
+                    <td className="p-3.5 font-bold text-[#D94B7A] tabular-nums">約48万〜70万円</td>
+                  </tr>
+                  <tr>
+                    <td className="p-3.5 font-bold bg-[#FFF9FB] whitespace-nowrap">週3〜4日・昼シフト</td>
+                    <td className="p-3.5">月14〜16日 × 7時間（10:00〜17:00）</td>
+                    <td className="p-3.5 tabular-nums">約8万〜13.7万円</td>
+                    <td className="p-3.5 font-bold text-[#D94B7A] tabular-nums">約120万〜180万円</td>
+                  </tr>
+                  <tr>
+                    <td className="p-3.5 font-bold bg-[#FFF9FB] whitespace-nowrap">短期集中・連休出稼ぎ</td>
+                    <td className="p-3.5">3〜5日間 × 8〜10時間</td>
+                    <td className="p-3.5 tabular-nums">約10万〜16万円</td>
+                    <td className="p-3.5 font-bold text-[#D94B7A] tabular-nums">3日間で約30万〜50万円</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+
+            <div className="p-4 sm:p-5 rounded-2xl bg-[#FFF9FB] border border-[#F0E5EA]">
+              <h4 className="text-xs sm:text-sm font-bold text-[#D94B7A] mb-2">
+                応募前に確認できる「手取りが減らない」5項目チェックリスト
+              </h4>
+              <ul className="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs text-[#35313A] leading-relaxed">
+                <li>✓ 料亭グループの直接採用のため紹介料・仲介手数料 0円</li>
+                <li>✓ ロッカー代・更衣室代・待機料・雑費などの天引き 0円</li>
+                <li>✓ 着物・浴衣・ドレス・靴・ヘアアイロン貸出 0円</li>
+                <li>✓ 退勤時に明細を確認のうえ当日分を全額現金手渡し</li>
+                <li className="sm:col-span-2">✓ 年末年始限定キャンペーン（2026/12/1〜2027/1/5）は通常報酬とは別途・入店祝い金一律10万円（規定出勤日数あり）</li>
+              </ul>
+            </div>
+          </div>
         </section>
 
 
