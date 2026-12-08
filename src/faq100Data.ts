@@ -69,8 +69,8 @@ export interface FAQ100Item {
   eightCategoryLabel: string;
 }
 
-export const FAQ_LAST_UPDATED = '2026年12月2日';
-export const FAQ_LAST_UPDATED_ISO = '2026-12-02';
+export const FAQ_LAST_UPDATED = '2026年12月8日';
+export const FAQ_LAST_UPDATED_ISO = '2026-12-08';
 
 export const FAQ_12_CATEGORIES: FAQ12CategoryDef[] = [
   {

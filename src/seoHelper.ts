@@ -259,7 +259,7 @@ function buildHomeNoscript(): string {
 
         <section id="about">
           <h2>飛田ガールズとは？｜あなたらしく働ける場所を、一緒に見つけませんか。</h2>
-          <p>飛田ガールズは、大阪・飛田新地の料亭直営の公式求人窓口です。初めてお仕事を考えている方、これまでの経験を活かしたい方、他店からの移籍を考えている方など、女性一人ひとりの希望や状況に合わせて丁寧にご案内します。</p>
+          <p>飛田ガールズは、大阪・飛田新地（大阪市西成区・メイン通り／青春通り／裏通り）の料亭直営の公式求人・アルバイト窓口です。初めてお仕事を考えている方、これまでの経験を活かしたい方、他店からの移籍を考えている方など、女性一人ひとりの希望や状況に合わせて丁寧にご案内します。</p>
           <h3>飛田ガールズが大切にしている3つのこと</h3>
           <ul>
             <li>01｜正直で分かりやすい情報提供</li>
@@ -424,7 +424,7 @@ function buildHomeNoscript(): string {
             <li><a href="/dekasegi">09｜寮・出稼ぎ</a></li>
             <li><a href="/safety">10｜プライバシー対策</a></li>
             <li><a href="/faq">11｜よくある質問（全${FAQ_100_LIST.length}問）</a></li>
-            <li><a href="/blog">12｜お仕事コラム</a></li>
+            <li><a href="/blog">12｜お仕事コラム（全${getCachedBlogArticles().list.filter((a) => a && a.slug && a.title && !a.seoNoindex).length}記事）</a></li>
             <li><a href="/blog/tobitashinchi-baito-parttime-complete-guide">飛田新地のバイト完全ガイド（週1日・短時間・日払い）</a></li>
             <li><a href="/blog/tobitashinchi-beginner-what-do-you-do-guide">飛田新地の未経験バイトは何する？仕事内容・1日の流れ・きつい点</a></li>
             <li><a href="/blog/tobitashinchi-baito-hourly-pay-daily-income-guide">飛田新地バイトは1日いくら稼げる？時給換算・手取り・親バレ会社バレ対策</a></li>
@@ -432,7 +432,7 @@ function buildHomeNoscript(): string {
             <li><a href="/blog/tobitashinchi-tainyu-only-items-age-guide">飛田新地の体入（体験入店）だけでもOK？持ち物・住民票なし対策・何歳から</a></li>
             <li><a href="/blog/tobitashinchi-safety-illegal-scary-trouble-truth">飛田新地で働くのは違法？怖い・やばい噂と客トラブル対策・衛生面の真実</a></li>
             <li><a href="/blog/tobitashinchi-recruit-site-recommended-direct-guide">飛田新地のおすすめ求人窓口の選び方｜口コミ・直営とスカウトの違い</a></li>
-            <li><a href="/blog/tobitashinchi-main-street-vs-seishun-street-recruit-guide">メイン通り・青春通りの違いと料亭直営求人の選び方</a></li>
+            <li><a href="/blog/tobitashinchi-main-street-vs-seishun-street-recruit-guide">メイン通り・青春通り・裏通りの違いと料亭直営求人の選び方</a></li>
           </ul>
         </section>
       </article>
@@ -2704,13 +2704,16 @@ export function injectSeoMetadata(originalHtml: string, reqUrl: string): { html:
       html = html.replace(/<\/head>/i, `  ${ssrCriticalCss}\n</head>`);
     }
     const ssrShell = `<div id="root"><div data-ssr-content="true">\n${customNoscript}\n</div></div>`;
+    const bodyNoscriptRe = /<noscript\b[^>]*data-body-fallback=["']true["'][^>]*>[\s\S]*?<\/noscript>/i;
     if (/<div\s+id=["']root["']\s*><\/div>/i.test(html)) {
       html = html.replace(/<div\s+id=["']root["']\s*><\/div>/i, ssrShell);
-      html = html.replace(/<noscript>[\s\S]*?<\/noscript>/i, '');
-    } else if (/<noscript>[\s\S]*?<\/noscript>/i.test(html)) {
-      html = html.replace(/<noscript>[\s\S]*?<\/noscript>/i, `<noscript>\n${customNoscript}\n</noscript>`);
+      if (bodyNoscriptRe.test(html)) {
+        html = html.replace(bodyNoscriptRe, '');
+      }
+    } else if (bodyNoscriptRe.test(html)) {
+      html = html.replace(bodyNoscriptRe, `<noscript data-body-fallback="true">\n${customNoscript}\n</noscript>`);
     } else {
-      html = html.replace(/<\/body>/i, `  <noscript>\n${customNoscript}\n</noscript>\n</body>`);
+      html = html.replace(/<\/body>/i, `  <noscript data-body-fallback="true">\n${customNoscript}\n</noscript>\n</body>`);
     }
   }
 
