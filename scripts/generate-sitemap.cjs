@@ -41,7 +41,7 @@ function escapeXml(str) {
 }
 
 const staticRoutes = [
-  { path: '', priority: '1.0', freq: 'daily', lastmod: STABLE_UPDATED_LASTMOD, img: '/images/home_hero_ryotei_1795337037663.jpg', title: '飛田新地求人・バイト【未経験OK・即日日払い】｜飛田ガールズ公式' },
+  { path: '', priority: '1.0', freq: 'daily', lastmod: STABLE_UPDATED_LASTMOD, img: '/images/home_hero_ryotei_1795337037663.jpg', title: '飛田新地求人・バイト【料亭直営・売上50%即日日払い】｜飛田ガールズ公式' },
   { path: '/about', priority: '0.8', freq: 'weekly', lastmod: DEFAULT_STATIC_LASTMOD, img: '/images/col_beginner_guide_art_1787803245812.jpg', title: '運営者情報・店舗体制' },
   { path: '/glossary', priority: '0.85', freq: 'weekly', lastmod: DEFAULT_STATIC_LASTMOD, img: '/images/col_beginner_guide_art_1787803245812.jpg', title: '飛田新地 用語集・用語辞典' },
   { path: '/site-compare', priority: '0.9', freq: 'weekly', lastmod: STABLE_UPDATED_LASTMOD, img: '/images/col_beginner_guide_art_1787803245812.jpg', title: '飛田新地のおすすめ求人・他業種比較｜料亭直営とスカウト・口コミの違い｜飛田ガールズ' },
@@ -72,7 +72,7 @@ const staticRoutes = [
   { path: '/faq/support', priority: '0.75', freq: 'weekly', lastmod: STABLE_UPDATED_LASTMOD, img: '/images/col_beginner_guide_art_1787803245812.jpg', title: '不安・トラブル・退店・相談に関するFAQ' },
   { path: '/blog', priority: '0.85', freq: 'weekly', lastmod: STABLE_UPDATED_LASTMOD, img: '/images/blog_hero_editorial_guide_1795658839229.jpg', title: '飛田新地のお仕事コラム｜給料・仕事内容・採用基準・未経験ガイド｜飛田ガールズ' },
   { path: '/job', priority: '0.85', freq: 'weekly', lastmod: STABLE_UPDATED_LASTMOD, img: '/images/tobita_job_guide_tea_1788153000519.jpg', title: '飛田新地の仕事内容は何する？未経験バイトの1日の流れ' },
-  { path: '/salary', priority: '0.85', freq: 'weekly', lastmod: STABLE_UPDATED_LASTMOD, img: '/images/tobita_salary_calculator_1788153012478.jpg', title: '飛田新地の給料・1日いくら稼げる？時給換算・即日日払い' },
+  { path: '/salary', priority: '0.85', freq: 'weekly', lastmod: STABLE_UPDATED_LASTMOD, img: '/images/tobita_salary_calculator_1788153012478.jpg', title: '飛田新地の給料・手取り計算｜15分5,000円〜売上50%即日日払い｜飛田ガールズ' },
   { path: '/beginner', priority: '0.85', freq: 'weekly', lastmod: STABLE_UPDATED_LASTMOD, img: '/images/tobita_beginner_support_1788153037569.jpg', title: '未経験スタート完全マニュアル' },
   { path: '/experienced', priority: '0.85', freq: 'weekly', lastmod: STABLE_UPDATED_LASTMOD, img: '/images/experienced_hero_woman_1794551773329.jpg', title: '飛田新地への移籍・経験者向け案内' },
   { path: '/requirements', priority: '0.85', freq: 'weekly', lastmod: STABLE_UPDATED_LASTMOD, img: '/images/tobita_interview_flow_1788153075249.jpg', title: '飛田新地の募集要項と応募条件' },

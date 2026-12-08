@@ -53,7 +53,7 @@ function getStoredAiAttribution(): AiReferralAttribution | null {
 export function initGa4IfConfigured(): void {
   if (typeof window === 'undefined' || typeof document === 'undefined' || ga4Initialized) return;
   try {
-    const measurementId = (import.meta as any)?.env?.VITE_GA4_MEASUREMENT_ID as string | undefined;
+    const measurementId: string | undefined = import.meta.env.VITE_GA4_MEASUREMENT_ID;
     if (!measurementId || !/^G-[A-Z0-9]+$/i.test(measurementId.trim())) return;
 
     const cleanId = measurementId.trim();

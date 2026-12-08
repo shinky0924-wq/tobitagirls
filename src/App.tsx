@@ -372,10 +372,10 @@ export default function App() {
       pageDesc = '飛田新地で働く前に知っておきたい仕事内容・給料・応募条件・身バレ対策などの疑問をQ&A形式で分かりやすくまとめました。未経験・経験者どちらも確認できます。';
       canonicalUrl = selectedFaqCategory ? `https://tobitashinchi-recruit.com/faq/${selectedFaqCategory}` : 'https://tobitashinchi-recruit.com/faq';
     } else if (currentTab === 'recruit') {
-      pageTitle = '飛田新地求人・バイト【未経験OK・即日日払い】｜飛田ガールズ公式';
-      pageDesc = '大阪・飛田新地の料亭直営公式求人・バイト窓口「飛田ガールズ」。未経験歓迎・売上50%バック（15分5,000円〜）即日全額現金日払い、週1日・短時間・昼シフトの自由出勤、Web顔出しなし身バレ対策。満20歳以上・LINE無料相談受付中。';
-      ogTitleText = '飛田新地求人・バイト【未経験OK・即日日払い】｜飛田ガールズ公式';
-      ogDescText = '大阪・飛田新地の料亭直営公式求人・バイト窓口「飛田ガールズ」。未経験歓迎・売上50%バック（15分5,000円〜）即日全額現金日払い、週1日・短時間・昼シフトの自由出勤、Web顔出しなし身バレ対策をご案内しています。';
+      pageTitle = '飛田新地求人・バイト【料亭直営・売上50%即日日払い】｜飛田ガールズ公式';
+      pageDesc = '大阪・飛田新地（メイン・青春・裏通り）の複数料亭直営グループ公式求人窓口「飛田ガールズ」。紹介料0円・未経験歓迎・売上50%バック（15分5,000円〜）即日全額現金日払い、雑費天引きなし・Web顔出しなし。満20歳以上・LINE無料相談受付中。';
+      ogTitleText = '飛田新地求人・バイト【料亭直営・売上50%即日日払い】｜飛田ガールズ公式';
+      ogDescText = '大阪・飛田新地（メイン・青春・裏通り）の複数料亭直営グループ公式求人窓口「飛田ガールズ」。紹介料0円・未経験歓迎・売上50%バック（15分5,000円〜）即日全額現金日払い、雑費天引きなし・Web顔出しなしをご案内しています。';
       canonicalUrl = 'https://tobitashinchi-recruit.com/';
     } else if (currentTab === 'admin') {
       pageTitle = '管理パネル｜飛田ガールズ';

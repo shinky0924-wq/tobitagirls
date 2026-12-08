@@ -10,10 +10,15 @@ export const OFFICIAL_LINE_URL = 'https://lin.ee/phFZoea';
 
 function getEnvSocialSameAsUrls(): string[] {
   try {
-    const raw =
-      ((typeof import.meta !== 'undefined' && (import.meta as any)?.env?.VITE_OFFICIAL_SOCIAL_SAME_AS) ||
-        (typeof process !== 'undefined' && (process.env?.VITE_OFFICIAL_SOCIAL_SAME_AS || process.env?.OFFICIAL_SOCIAL_SAME_AS)) ||
-        '') as string;
+    let raw = '';
+    try {
+      raw = (import.meta.env.VITE_OFFICIAL_SOCIAL_SAME_AS as string) || '';
+    } catch {
+      // Node/tsx runtime fallback below
+    }
+    if (!raw && typeof process !== 'undefined') {
+      raw = process.env?.VITE_OFFICIAL_SOCIAL_SAME_AS || process.env?.OFFICIAL_SOCIAL_SAME_AS || '';
+    }
     if (!raw) return [];
     return raw
       .split(',')
