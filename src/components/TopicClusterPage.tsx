@@ -24,6 +24,7 @@ import { LINE_OFFICIAL_URL } from '../data';
 import { updatePageJsonLd } from '../utils/jsonLd';
 import { FAQ_LAST_UPDATED_ISO } from '../faq100Data';
 import { getWebpUrlIfAvailable } from '../utils/webpManifest';
+import LineQuickTemplateBox, { type TemplateContext } from './LineQuickTemplateBox';
 
 interface TopicClusterPageProps {
   topicId: string;
@@ -731,11 +732,15 @@ export default function TopicClusterPage({
             </p>
           </div>
 
-          <div className="pt-2">
+          <div className="pt-2 flex flex-col items-center gap-3">
+            <p className="text-xs sm:text-[13px] font-bold text-[#9D3B5E]">
+              ＼ 相談・質問だけでもOK！初回は本名・顔写真不要・無理な勧誘なし ／
+            </p>
             <a
               href={LINE_OFFICIAL_URL}
               target="_blank"
               rel="noopener noreferrer"
+              data-cta-location={`cluster_${topicId}_bottom`}
               className="inline-flex items-center justify-center gap-2.5 bg-[#06C755] hover:bg-[#05b34c] text-white font-extrabold text-sm sm:text-base px-8 py-4 rounded-2xl shadow-md hover:shadow-lg transition-all duration-200 transform hover:-translate-y-0.5 cursor-pointer w-full sm:w-auto min-h-[48px]"
             >
               <LucideIcon name="MessageCircle" size={22} className="text-white" />
@@ -744,9 +749,17 @@ export default function TopicClusterPage({
             </a>
           </div>
 
+          <LineQuickTemplateBox
+            context={
+              (['requirements', 'dekasegi', 'safety', 'beginner', 'salary', 'flow', 'shops', 'workstyle'].includes(topicId)
+                ? topicId
+                : 'blog') as TemplateContext
+            }
+          />
+
           <div className="pt-2 text-[11px] sm:text-xs text-[#85818A] space-y-1">
             <p>24時間受付中 / 相談無料 / 無理な勧誘・引き止めは一切ありません</p>
-            <p>※匿名でのご相談OK・友達追加後すぐにメッセージいただけます</p>
+            <p>※匿名でのご相談OK・初回は本名や顔写真の送信不要です</p>
           </div>
 
           {/* 4つの安心・信頼バッジ */}

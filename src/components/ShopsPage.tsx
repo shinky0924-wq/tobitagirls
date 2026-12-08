@@ -9,6 +9,7 @@ import LucideIcon from './LucideIcon';
 import { LINE_OFFICIAL_URL } from '../data';
 import { updatePageJsonLd } from '../utils/jsonLd';
 import WebpPicture from './WebpPicture';
+import LineQuickTemplateBox from './LineQuickTemplateBox';
 
 interface ShopsPageProps {
   onNavigateHome: () => void;
@@ -547,6 +548,7 @@ export default function ShopsPage({
                   href={LINE_OFFICIAL_URL}
                   target="_blank"
                   rel="noopener noreferrer"
+                  data-cta-location="shops_hero"
                   onClick={(e) => {
                     e.preventDefault();
                     handleLineClick(
@@ -1264,6 +1266,7 @@ export default function ShopsPage({
               href={LINE_OFFICIAL_URL}
               target="_blank"
               rel="noopener noreferrer"
+              data-cta-location="shops_faq"
               onClick={(e) => {
                 e.preventDefault();
                 handleLineClick('【お店選びページより】お店選びについて気になる点をLINEで質問したいです。');
@@ -1306,15 +1309,19 @@ export default function ShopsPage({
               自分に合うお店を、一緒に考えてみませんか？
             </h2>
             <p className="text-[15px] sm:text-[16px] text-[#29252A]/85 leading-relaxed">
-              飛田新地の通りごとの違いを踏まえたうえで、メイン・青春通りエリアの直営料亭である当店がご自身の希望に合うかどうか、一緒に整理してみませんか？「中央が良いのかな？」と迷われる方も多いですが、お客様は複数の通りを見て回ってから選ばれるため、場所だけで決まるわけではありません。当店の雰囲気や待遇、仕事内容、向いているシフトなども事前に正直にお伝えしますので、まずはお気軽にご相談ください。
+              飛田新地の通りごとの違いを踏まえたうえで、メイン通り・青春通り・裏通りで複数の料亭を運営する当グループの中でどの通り・店舗がご自身の希望に合うか、一緒に整理してみませんか？「中央が良いのかな？」と迷われる方も多いですが、お客様は複数の通りを見て回ってから選ばれるため、場所だけで決まるわけではありません。店舗ごとの雰囲気や待遇、仕事内容、向いているシフトなども事前に正直にお伝えしますので、まずはお気軽にご相談ください。
             </p>
           </div>
 
           <div className="pt-1 flex flex-col items-center gap-3">
+            <p className="text-xs sm:text-[13px] font-bold text-[#B83B67]">
+              ＼ 相談・質問だけでもOK！初回は本名・顔写真不要・無理な勧誘なし ／
+            </p>
             <a
               href={LINE_OFFICIAL_URL}
               target="_blank"
               rel="noopener noreferrer"
+              data-cta-location="shops_bottom"
               onClick={(e) => {
                 e.preventDefault();
                 handleLineClick('【お店選びページより】自分に合うお店についてLINEで相談したいです。');
@@ -1325,6 +1332,8 @@ export default function ShopsPage({
               <span>LINEでお店選びを相談する</span>
             </a>
           </div>
+
+          <LineQuickTemplateBox context="shops" />
 
           <div className="max-w-3xl mx-auto grid grid-cols-1 sm:grid-cols-3 gap-3 pt-2 text-left">
             <div className="bg-[#FFF8FA] rounded-xl p-4 border border-[#F0E4E9] space-y-1">

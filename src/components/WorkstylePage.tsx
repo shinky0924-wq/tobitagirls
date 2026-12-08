@@ -9,6 +9,7 @@ import LucideIcon from './LucideIcon';
 import { LINE_OFFICIAL_URL } from '../data';
 import { updatePageJsonLd } from '../utils/jsonLd';
 import WebpPicture from './WebpPicture';
+import LineQuickTemplateBox from './LineQuickTemplateBox';
 
 interface WorkstylePageProps {
   onNavigateHome: () => void;
@@ -503,6 +504,7 @@ export default function WorkstylePage({
                   href={LINE_OFFICIAL_URL}
                   target="_blank"
                   rel="noopener noreferrer"
+                  data-cta-location="workstyle_hero"
                   onClick={(e) => {
                     e.preventDefault();
                     handleLineClick(
@@ -1340,6 +1342,7 @@ export default function WorkstylePage({
               href={LINE_OFFICIAL_URL}
               target="_blank"
               rel="noopener noreferrer"
+              data-cta-location="workstyle_faq"
               onClick={(e) => {
                 e.preventDefault();
                 handleLineClick('【働き方ページより】働き方や勤務時間について気になることをLINEで質問したいです。');
@@ -1386,10 +1389,14 @@ export default function WorkstylePage({
           </div>
 
           <div className="pt-1 flex flex-col items-center gap-3">
+            <p className="text-xs sm:text-[13px] font-bold text-[#B83B67]">
+              ＼ 相談・質問だけでもOK！初回は本名・顔写真不要・無理な勧誘なし ／
+            </p>
             <a
               href={LINE_OFFICIAL_URL}
               target="_blank"
               rel="noopener noreferrer"
+              data-cta-location="workstyle_bottom"
               onClick={(e) => {
                 e.preventDefault();
                 handleLineClick('【働き方ページより】希望の働き方や勤務条件についてLINEで相談したいです。');
@@ -1400,6 +1407,8 @@ export default function WorkstylePage({
               <span>LINEで働き方を相談する</span>
             </a>
           </div>
+
+          <LineQuickTemplateBox context="workstyle" />
 
           <div className="max-w-3xl mx-auto grid grid-cols-1 sm:grid-cols-3 gap-3 pt-2 text-left">
             <div className="bg-white rounded-xl p-4 border border-[#F0E4E9] space-y-1">
