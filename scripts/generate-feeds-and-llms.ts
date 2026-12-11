@@ -6,9 +6,9 @@ import { COMPARE_CATEGORY_GROUPS, COMPARE_SUBPAGES, COMPARE_SUBPAGE_MAP } from '
 import { GLOSSARY_TERMS } from '../src/glossaryData';
 
 const DOMAIN = 'https://tobitashinchi-recruit.com';
-const SITE_TITLE = '飛田新地求人・バイト｜飛田ガールズ【公式・料亭直営の女性採用窓口】';
+const SITE_TITLE = '【公式】飛田新地求人・バイト【料亭直営　飛田ガールズ】';
 const SITE_DESC =
-  '大阪・飛田新地（大阪市西成区・メイン通り／青春通り／裏通り）の料亭直営公式求人・アルバイト窓口「飛田ガールズ」。15分5,000円〜の売上50%バック即日全額現金日払い、週1日・短時間・昼シフトの自由出勤、未経験歓迎、Web顔出しなしの身バレ対策を分かりやすくご案内。満20歳以上・LINE無料相談受付中。';
+  '飛田新地の直営グループの求人サイトです。仕事内容やお給料や待遇など女性目線で正直、分かりやすくご案内しています。無理な勧誘もありませんので、お気軽にご相談ください。';
 
 interface ArticleItem {
   id: string;

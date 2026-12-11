@@ -305,10 +305,10 @@ export default function App() {
     if (typeof document === 'undefined') return;
     trackAiSearchPageView(cleanPath || '/');
 
-    let pageTitle = '飛田新地求人・バイト｜飛田ガールズ【公式・料亭直営の女性採用窓口】';
-    let pageDesc = '大阪・飛田新地（メイン通り・青春通り・裏通り）の料亭直営公式求人・アルバイト窓口「飛田ガールズ」。15分5,000円〜・売上50%バック即日全額現金日払い、週1日・短時間・昼シフトの自由出勤、未経験歓迎、Web顔出しなしの身バレ対策を分かりやすくご案内。満20歳以上・LINE無料相談受付中。';
-    let ogTitleText: string | null = '飛田新地求人・バイト｜飛田ガールズ公式採用サイト【料亭直営】';
-    let ogDescText: string | null = '大阪・飛田新地（メイン通り・青春通り・裏通り）の料亭直営公式求人・アルバイト窓口「飛田ガールズ」。15分5,000円〜・売上50%バック即日全額日払い・週1日自由シフト・未経験歓迎・Web顔出しなしのサポート体制をご案内しています。';
+    let pageTitle = '【公式】飛田新地求人・バイト【料亭直営　飛田ガールズ】';
+    let pageDesc = '飛田新地の直営グループの求人サイトです。仕事内容やお給料や待遇など女性目線で正直、分かりやすくご案内しています。無理な勧誘もありませんので、お気軽にご相談ください。';
+    let ogTitleText: string | null = '【公式】飛田新地求人・バイト【料亭直営　飛田ガールズ】';
+    let ogDescText: string | null = '飛田新地の直営グループの求人サイトです。仕事内容やお給料や待遇など女性目線で正直、分かりやすくご案内しています。無理な勧誘もありませんので、お気軽にご相談ください。';
     let canonicalUrl = 'https://tobitashinchi-recruit.com/';
     const defaultOgImg = 'https://tobitashinchi-recruit.com/images/home_hero_ryotei_1795337037663.jpg';
 
